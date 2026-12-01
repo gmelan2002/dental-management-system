@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Lead Webhook Simulator | Dr. VJ DENTAL STUDIO (Local Demo)</title>
+  <link rel="icon" type="image/x-icon" href="https://img.icons8.com/color/48/tooth.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { "primary": "#004d6a", "primary-container": "#00668b", "surface": "#f8f9fa" },
+          fontFamily: { "body": ["Manrope"] }
+        }
+      }
+    }
+  </script>
+  <style>
+    @media (max-width: 480px) { input, select, textarea, button { font-size: 16px !important; } }
+  </style>
+</head>
+<body class="bg-surface font-body text-slate-900 flex min-h-screen" style="display: none;">
+  <aside class="w-64 bg-white border-r border-slate-200 flex-col hidden md:flex shrink-0">
+    <div class="p-6 border-b border-slate-100 font-extrabold text-xl text-primary leading-tight">
+      <span class="material-symbols-outlined align-middle">dentistry</span> VJ DENTAL
+    </div>
+    <nav class="flex-1 p-4 space-y-2 overflow-y-auto">
+      <a href="dashboard.html" class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 rounded-xl transition-all">
+        <span class="material-symbols-outlined">dashboard</span> Dashboard
+      </a>
+      <a href="leads.html" class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 rounded-xl transition-all">
+        <span class="material-symbols-outlined">headset_mic</span> Leads (CRM)
+      </a>
+      <a href="hq_leads.html" class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 rounded-xl transition-all">
+        <span class="material-symbols-outlined">admin_panel_settings</span> HQ Master CRM
+      </a>
+      <a href="webhook-receiver.html" class="flex items-center gap-3 px-4 py-3 bg-primary text-white rounded-xl shadow-md font-bold">
+        <span class="material-symbols-outlined">webhook</span> Webhook Simulator
+      </a>
+    </nav>
+    <div class="p-4 border-t border-slate-100">
+      <button id="logoutBtn" class="flex items-center gap-3 px-4 py-3 text-red-500 hover:bg-red-50 w-full rounded-xl font-bold transition-all">
+        <span class="material-symbols-outlined">logout</span> Logout
+      </button>
+    </div>
+  </aside>
+
+  <main class="flex-1 flex flex-col h-screen overflow-y-auto w-full relative">
+    <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-4 md:px-8 sticky top-0 z-20 gap-3">
+      <div class="flex items-center gap-3">
+        <a href="leads.html" class="text-slate-400 hover:text-primary transition-all">
+          <span class="material-symbols-outlined">arrow_back</span>
+        </a>
+        <h1 class="text-base md:text-xl font-bold uppercase tracking-tight">Inbound Lead Webhook Simulator</h1>
+      </div>
+      <a href="leads.html" class="text-xs font-extrabold text-primary hover:underline">Open Leads CRM</a>
+    </header>
+
+    <div class="p-4 md:p-8 max-w-5xl mx-auto w-full space-y-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
+        <!-- Simulate Payload -->
+        <div class="bg-white p-6 md:p-8 rounded-[2rem] border border-slate-200 shadow-sm space-y-4">
+          <h2 class="text-lg font-black text-primary flex items-center gap-2">
+            <span class="material-symbols-outlined">send</span> Simulate Incoming Lead Payload
+          </h2>
+          <p class="text-xs font-semibold text-slate-500">
+            Tests how incoming ad/form leads (Instagram, Google, WhatsApp) are categorized and injected directly into <code class="px-1.5 py-0.5 bg-slate-100 rounded">localStorage</code> (`leads` collection).
+          </p>
+
+          <form id="webhookSimForm" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="text-[10px] font-bold text-slate-400 uppercase ml-2">Lead Name</label>
+                <input type="text" id="whName" value="Kavya Natarajan" class="w-full px-4 py-3 bg-slate-50 border border-slate-100 rounded-2xl font-bold text-sm outline-none" required>
+              </div>
+              <div>
+                <label class="text-[10px] font-bold text-slate-400 uppercase ml-2">Phone</label>
+                <input type="tel" id="whPhone" value="9876543299" class="w-full px-4 py-3 bg-slate-50 border border-slate-100 rounded-2xl font-bold text-sm outline-none" required>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="text-[10px] font-bold text-slate-400 uppercase ml-2">Source</label>
+                <select id="whSource" class="w-full px-4 py-3 bg-slate-50 border border-slate-100 rounded-2xl font-bold text-sm outline-none">
+                  <option value="Instagram">Instagram</option>
+                  <option value="Google">Google</option>
+                  <option value="Facebook">Facebook</option>
+                  <option value="WhatsApp">WhatsApp</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-[10px] font-bold text-slate-400 uppercase ml-2">Branch</label>
+                <select id="whBranch" class="w-full px-4 py-3 bg-slate-50 border border-slate-100 rounded-2xl font-bold text-sm outline-none"></select>
+              </div>
+            </div>
+
+            <div>
+              <label class="text-[10px] font-bold text-slate-400 uppercase ml-2">Concern Text</label>
+              <input type="text" id="whConcern" value="Interested in clear aligners for spacing" class="w-full px-4 py-3 bg-slate-50 border border-slate-100 rounded-2xl font-bold text-sm outline-none" required>
+            </div>
+
+            <button type="submit" class="w-full bg-primary hover:bg-primary-container text-white font-extrabold py-3.5 rounded-2xl shadow-lg text-sm transition-all">
+              Dispatch Test Webhook Event
+            </button>
+          </form>
+        </div>
+
+        <!-- Event Log Viewer -->
+        <div class="bg-white p-6 md:p-8 rounded-[2rem] border border-slate-200 shadow-sm flex flex-col">
+          <div class="flex justify-between items-center mb-4">
+            <h3 class="text-lg font-black text-slate-800">Recent Simulated Payloads</h3>
+            <button onclick="clearWhLogs()" class="text-xs font-bold text-red-500 hover:underline">Clear Logs</button>
+          </div>
+          <div id="whLogBox" class="space-y-3 flex-1 max-h-96 overflow-y-auto">
+            <p class="text-xs font-bold text-slate-400 italic">No simulated webhook events yet.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="demo-db.js"></script>
+  <script>
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+    const WH_LOG_KEY = "VJ_DMS_WEBHOOK_LOGS_V1";
+
+    auth.onAuthStateChanged((user) => {
+      if (!user) window.location.href = "login.html";
+      else { document.body.style.display = "flex"; initWebhookSim(); }
+    });
+
+    function classifyLead(text) {
+      const t = (text || '').toLowerCase();
+      if (t.match(/aligner|brace|clip|gap|space|smile/)) return 'Aligner';
+      if (t.match(/implant|missing|tooth|crown|root/)) return 'Implant';
+      return 'General';
+    }
+
+    function getLogs() {
+      return JSON.parse(localStorage.getItem(WH_LOG_KEY) || "[]");
+    }
+
+    function initWebhookSim() {
+      db.collection("branches").onSnapshot(snap => {
+        const sel = document.getElementById('whBranch');
+        sel.innerHTML = '';
+        snap.forEach(doc => {
+          sel.innerHTML += `<option value="${doc.id}">${doc.data().name}</option>`;
+        });
+      });
+
+      renderLogs();
+
+      document.getElementById('webhookSimForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name = document.getElementById('whName').value.trim();
+        const phone = document.getElementById('whPhone').value.trim();
+        const source = document.getElementById('whSource').value;
+        const branchId = document.getElementById('whBranch').value || 'salem';
+        const concern = document.getElementById('whConcern').value.trim();
+        const category = classifyLead(concern);
+
+        const created = await db.collection("leads").add({
+          name,
+          phone,
+          source,
+          branchId,
+          concern,
+          category,
+          status: 'Pending',
+          notes: `Ingested via ${source} webhook simulator.`,
+          timestamp: firebase.firestore.FieldValue.serverTimestamp()
+        });
+
+        const logs = getLogs();
+        logs.unshift({
+          id: created.id,
+          receivedAt: new Date().toLocaleTimeString(),
+          payload: { name, phone, source, branchId, concern, category }
+        });
+        localStorage.setItem(WH_LOG_KEY, JSON.stringify(logs));
+        renderLogs();
+      });
+    }
+
+    function renderLogs() {
+      const box = document.getElementById('whLogBox');
+      const logs = getLogs();
+      if (!logs.length) {
+        box.innerHTML = '<p class="text-xs font-bold text-slate-400 italic">No simulated webhook events yet.</p>';
+        return;
+      }
+      box.innerHTML = '';
+      logs.forEach(item => {
+        box.innerHTML += `
+          <div class="p-4 rounded-2xl bg-slate-900 text-emerald-300 font-mono text-[11px] overflow-x-auto">
+            <div class="text-slate-400 mb-1">[${item.receivedAt}] Lead ID: ${item.id}</div>
+            <pre>${JSON.stringify(item.payload, null, 2)}</pre>
+          </div>`;
+      });
+    }
+
+    window.clearWhLogs = () => {
+      localStorage.removeItem(WH_LOG_KEY);
+      renderLogs();
+    };
+
+    document.getElementById('logoutBtn').onclick = () => auth.signOut().then(() => window.location.href = "login.html");
+  </script>
+</body>
+</html>

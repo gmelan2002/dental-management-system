@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>404 Page Not Found | Dr. VJ DENTAL STUDIO</title>
+  <link rel="icon" type="image/x-icon" href="https://img.icons8.com/color/48/tooth.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { "primary": "#004d6a", "primary-container": "#00668b", "surface": "#f8f9fa" },
+          fontFamily: { "body": ["Manrope"] }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface font-body text-slate-900 flex items-center justify-center min-h-screen p-4 sm:p-6 lg:p-8">
+  <div class="text-center max-w-[280px] sm:max-w-md md:max-w-lg lg:max-w-xl xl:max-w-2xl w-full px-2 sm:px-0">
+    <div class="relative inline-block mb-6 md:mb-8 lg:mb-10">
+      <span class="material-symbols-outlined text-[80px] md:text-[120px] lg:text-[140px] xl:text-[160px] text-slate-200">dentistry</span>
+      <span class="material-symbols-outlined text-[40px] md:text-[60px] lg:text-[70px] xl:text-[80px] text-red-400 absolute -bottom-1 -right-1 md:-bottom-2 md:-right-2 lg:-bottom-3 lg:-right-3 bg-surface rounded-full border-[3px] md:border-4 lg:border-[5px] border-surface">search_off</span>
+    </div>
+    <h1 class="text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-extrabold text-primary tracking-tighter mb-3 md:mb-4 lg:mb-5">404</h1>
+    <h2 class="text-xl md:text-2xl lg:text-3xl font-bold text-slate-800 mb-2 md:mb-3 lg:mb-4">Oops! This page got extracted.</h2>
+    <p class="text-slate-500 text-sm md:text-base lg:text-lg font-medium mb-8 md:mb-10 lg:mb-12 leading-relaxed px-2 sm:px-0">
+      The page you are looking for might have been removed, had its name changed, or is temporarily unavailable. Let's get you back to the clinic.
+    </p>
+    <a href="dashboard.html" class="inline-flex items-center justify-center gap-2 md:gap-3 lg:gap-4 bg-primary hover:bg-primary-container text-white font-bold py-3 px-6 md:py-4 md:px-8 lg:py-5 lg:px-10 xl:py-6 xl:px-12 rounded-xl md:rounded-2xl lg:rounded-3xl shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all text-sm md:text-base lg:text-lg w-full sm:w-auto">
+      <span class="material-symbols-outlined text-[20px] md:text-[24px] lg:text-[28px] xl:text-[32px]">home</span>
+      Return to Dashboard
+    </a>
+    <div class="mt-8 md:mt-12 lg:mt-14">
+      <a href="javascript:history.back()" class="text-xs md:text-sm lg:text-base font-bold text-slate-400 hover:text-primary transition-colors flex items-center justify-center gap-1">
+        <span class="material-symbols-outlined text-[16px] md:text-[18px] lg:text-[20px]">arrow_back</span>
+        Go back to previous page
+      </a>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>HQ Command Overview | VJ DENTAL STUDIO (Local Demo)</title>
+  <link rel="icon" type="image/x-icon" href="https://img.icons8.com/color/48/tooth.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { "primary": "#004d6a", "surface": "#f0f4f8" },
+          fontFamily: { "body": ["Manrope"] }
+        }
+      }
+    }
+  </script>
+  <style>
+    @media (max-width: 480px) { input, select, button { font-size: 16px !important; } }
+  </style>
+</head>
+<body class="bg-surface font-body text-slate-900 min-h-screen flex" style="display: none;">
+  <aside class="w-64 bg-slate-900 text-white flex-col hidden md:flex transition-all duration-300 shadow-2xl z-20 shrink-0">
+    <div class="h-20 flex items-center px-6 border-b border-slate-800">
+      <span class="material-symbols-outlined text-3xl text-blue-400">admin_panel_settings</span>
+      <span class="ml-3 font-black text-xl tracking-tight">HQ COMMAND</span>
+    </div>
+    <nav class="flex-1 py-6 space-y-1 overflow-y-auto px-4">
+      <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2 px-2">Main Console</p>
+      <a href="superadmin_dashboard.html" class="flex items-center gap-3 px-4 py-3 bg-primary/40 text-blue-300 rounded-xl border border-blue-500/30 font-bold mb-4">
+        <span class="material-symbols-outlined">monitoring</span> Global Overview
+      </a>
+      <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2 px-2">Clinical Network</p>
+      <a href="hq_patients.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all font-bold">
+        <span class="material-symbols-outlined">group</span> Patients List
+      </a>
+      <a href="hq_doctors.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all font-bold">
+        <span class="material-symbols-outlined">medical_services</span> Doctors List
+      </a>
+      <a href="hq_staff.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all font-bold">
+        <span class="material-symbols-outlined">badge</span> Staff Members
+      </a>
+      <a href="hq_daily_summaries.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all font-bold">
+        <span class="material-symbols-outlined">summarize</span> Daily Summaries
+      </a>
+      <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest mt-6 mb-2 px-2">Operations</p>
+      <a href="hq_leads.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all font-bold">
+        <span class="material-symbols-outlined">headset_mic</span> Master CRM
+      </a>
+      <a href="hq_lab_orders.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all font-bold">
+        <span class="material-symbols-outlined">biotech</span> Master Lab Orders
+      </a>
+      <a href="hq_inventory.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all font-bold">
+        <span class="material-symbols-outlined">inventory_2</span> Global Stock
+      </a>
+      <a href="hq_reports.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all font-bold">
+        <span class="material-symbols-outlined">payments</span> Master Revenues
+      </a>
+    </nav>
+    <div class="p-4 border-t border-slate-800 space-y-2">
+      <a href="hq_settings.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white font-bold transition-all">
+        <span class="material-symbols-outlined">settings</span> System Settings
+      </a>
+      <button id="logoutBtn" class="flex items-center gap-3 px-4 py-3 text-red-400 hover:bg-red-500/10 w-full rounded-xl transition-all font-bold">
+        <span class="material-symbols-outlined">logout</span> End Session
+      </button>
+    </div>
+  </aside>
+
+  <main class="flex-1 flex flex-col h-screen overflow-hidden">
+    <header class="h-20 bg-white border-b border-slate-200 px-8 flex items-center justify-between sticky top-0 z-10 shadow-sm">
+      <div>
+        <h1 class="text-2xl font-black text-slate-800 tracking-tight">HQ Global Command</h1>
+        <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mt-1">Multi-Branch Executive Overview (Local Demo)</p>
+      </div>
+      <div class="flex items-center gap-6">
+        <div class="flex items-center gap-2 bg-slate-50 px-4 py-2 rounded-xl border border-slate-200 shadow-sm">
+          <span class="material-symbols-outlined text-[20px] text-primary">public</span>
+          <select id="branchSelector" class="bg-transparent border-none outline-none text-sm font-black text-slate-800 cursor-pointer">
+            <option value="global">GLOBAL (ALL BRANCHES)</option>
+          </select>
+        </div>
+        <div class="w-10 h-10 bg-slate-900 text-white rounded-full flex items-center justify-center font-bold border-2 border-primary shadow-lg" id="adminAvatar">VJ</div>
+      </div>
+    </header>
+
+    <div class="flex-1 overflow-y-auto p-8 bg-slate-50/50 space-y-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-white p-6 rounded-[2rem] border border-slate-200 shadow-sm">
+          <p class="text-slate-400 text-[10px] font-black uppercase tracking-widest mb-1">Total Patients</p>
+          <h2 class="text-3xl font-black text-slate-800" id="hqPatients">0</h2>
+        </div>
+        <div class="bg-white p-6 rounded-[2rem] border border-slate-200 shadow-sm">
+          <p class="text-slate-400 text-[10px] font-black uppercase tracking-widest mb-1">Total Leads</p>
+          <h2 class="text-3xl font-black text-primary" id="hqLeads">0</h2>
+        </div>
+        <div class="bg-white p-6 rounded-[2rem] border border-slate-200 shadow-sm">
+          <p class="text-slate-400 text-[10px] font-black uppercase tracking-widest mb-1">Gross Revenue</p>
+          <h2 class="text-3xl font-black text-green-600" id="hqRevenue">₹0</h2>
+        </div>
+        <div class="bg-slate-900 text-white p-6 rounded-[2rem] shadow-lg">
+          <p class="text-blue-300 text-[10px] font-black uppercase tracking-widest mb-1">Net Surplus</p>
+          <h2 class="text-3xl font-black" id="hqNet">₹0</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div class="bg-white p-6 md:p-8 rounded-[2rem] border border-slate-200 shadow-sm">
+          <h3 class="text-base font-black text-slate-800 mb-5 flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary">apartment</span> Branch Performance Breakdown
+          </h3>
+          <div id="branchBreakdownList" class="space-y-4">
+            <p class="text-xs font-bold text-slate-400">Loading branch metrics...</p>
+          </div>
+        </div>
+
+        <div class="bg-white p-6 md:p-8 rounded-[2rem] border border-slate-200 shadow-sm">
+          <h3 class="text-base font-black text-slate-800 mb-5 flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary">bolt</span> HQ Quick Modules
+          </h3>
+          <div class="grid grid-cols-2 gap-3">
+            <a href="hq_leads.html" class="p-4 rounded-2xl bg-slate-50 hover:bg-blue-50/60 border border-slate-100 font-extrabold text-xs text-slate-700">Master CRM</a>
+            <a href="hq_lab_orders.html" class="p-4 rounded-2xl bg-slate-50 hover:bg-blue-50/60 border border-slate-100 font-extrabold text-xs text-slate-700">Master Lab Orders</a>
+            <a href="hq_inventory.html" class="p-4 rounded-2xl bg-slate-50 hover:bg-blue-50/60 border border-slate-100 font-extrabold text-xs text-slate-700">Global Inventory</a>
+            <a href="hq_reports.html" class="p-4 rounded-2xl bg-slate-50 hover:bg-blue-50/60 border border-slate-100 font-extrabold text-xs text-slate-700">Master Revenues</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="demo-db.js"></script>
+  <script>
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+    let activeFilter = 'global';
+    let branches = [], patients = [], leads = [], bills = [], expenses = [];
+
+    auth.onAuthStateChanged(async (user) => {
+      if (!user) window.location.href = "login.html";
+      else {
+        document.body.style.display = "flex";
+        const uDoc = await db.collection("users").doc(user.uid).get();
+        if (uDoc.exists && uDoc.data().name) {
+          document.getElementById('adminAvatar').innerText = uDoc.data().name.substring(0, 2).toUpperCase();
+        }
+        initHqOverview();
+      }
+    });
+
+    function initHqOverview() {
+      db.collection("branches").onSnapshot(snap => {
+        branches = [];
+        const sel = document.getElementById('branchSelector');
+        const currentVal = sel.value;
+        sel.innerHTML = '<option value="global">GLOBAL (ALL BRANCHES)</option>';
+        snap.forEach(d => {
+          const b = { id: d.id, ...d.data() };
+          branches.push(b);
+          sel.innerHTML += `<option value="${b.id}" ${currentVal === b.id ? 'selected' : ''}>${b.name.toUpperCase()}</option>`;
+        });
+        renderHqOverview();
+      });
+
+      db.collection("patients").onSnapshot(snap => {
+        patients = [];
+        snap.forEach(d => patients.push(d.data()));
+        renderHqOverview();
+      });
+
+      db.collection("leads").onSnapshot(snap => {
+        leads = [];
+        snap.forEach(d => leads.push(d.data()));
+        renderHqOverview();
+      });
+
+      db.collection("billings").onSnapshot(snap => {
+        bills = [];
+        snap.forEach(d => bills.push(d.data()));
+        renderHqOverview();
+      });
+
+      db.collection("expenses").onSnapshot(snap => {
+        expenses = [];
+        snap.forEach(d => expenses.push(d.data()));
+        renderHqOverview();
+      });
+
+      document.getElementById('branchSelector').addEventListener('change', (e) => {
+        activeFilter = e.target.value;
+        renderHqOverview();
+      });
+    }
+
+    function renderHqOverview() {
+      const match = (item) => activeFilter === 'global' || item.branchId === activeFilter;
+
+      const fPatients = patients.filter(match);
+      const fLeads = leads.filter(match);
+      const fBills = bills.filter(match);
+      const fExp = expenses.filter(match);
+
+      const rev = fBills.reduce((s, b) => s + (parseFloat(b.total) || 0), 0);
+      const exp = fExp.reduce((s, e) => s + (parseFloat(e.amount) || 0), 0);
+
+      document.getElementById('hqPatients').innerText = fPatients.length;
+      document.getElementById('hqLeads').innerText = fLeads.length;
+      document.getElementById('hqRevenue').innerText = '₹' + rev.toLocaleString();
+      document.getElementById('hqNet').innerText = '₹' + (rev - exp).toLocaleString();
+
+      const bBox = document.getElementById('branchBreakdownList');
+      if (branches.length === 0) {
+        bBox.innerHTML = '<p class="text-xs font-bold text-slate-400">No branches configured.</p>';
+        return;
+      }
+      bBox.innerHTML = '';
+      branches.forEach(b => {
+        const bRev = bills.filter(x => x.branchId === b.id).reduce((s, x) => s + (parseFloat(x.total) || 0), 0);
+        const bExp = expenses.filter(x => x.branchId === b.id).reduce((s, x) => s + (parseFloat(x.amount) || 0), 0);
+        const bPat = patients.filter(x => x.branchId === b.id).length;
+        bBox.innerHTML += `
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 flex flex-wrap justify-between items-center gap-3">
+            <div>
+              <h4 class="font-black text-slate-800 text-sm">${b.name}</h4>
+              <p class="text-[11px] font-bold text-slate-500">Patients: ${bPat} • Expense: ₹${bExp.toLocaleString()}</p>
+            </div>
+            <span class="text-sm font-black text-green-700">Rev: ₹${bRev.toLocaleString()}</span>
+          </div>`;
+      });
+    }
+
+    document.getElementById('logoutBtn').onclick = () => auth.signOut().then(() => {
+      localStorage.removeItem('portalRole');
+      window.location.href = "index.html";
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Leads CRM | Dr. VJ DENTAL STUDIO (Local Demo)</title>
+  <link rel="icon" type="image/x-icon" href="https://img.icons8.com/color/48/tooth.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { "primary": "#004d6a", "primary-container": "#00668b", "surface": "#f8f9fa" },
+          fontFamily: { "body": ["Manrope"] }
+        }
+      }
+    }
+  </script>
+  <style>
+    @media (max-width: 480px) { input, select, textarea, button { font-size: 16px !important; } }
+  </style>
+</head>
+<body class="bg-surface font-body text-slate-900 flex min-h-screen" style="display: none;">
+  <aside class="w-64 bg-white border-r border-slate-200 flex-col hidden md:flex shrink-0">
+    <div class="p-6 border-b border-slate-100 font-extrabold text-xl text-primary leading-tight">
+      <span class="material-symbols-outlined align-middle">dentistry</span> VJ DENTAL
+    </div>
+    <nav class="flex-1 p-4 space-y-2 overflow-y-auto">
+      <a href="dashboard.html" class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 rounded-xl transition-all">
+        <span class="material-symbols-outlined">dashboard</span> Dashboard
+      </a>
+      <a href="calendar.html" class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 rounded-xl transition-all">
+        <span class="material-symbols-outlined">calendar_month</span> Appointments
+      </a>
+      <a href="leads.html" class="flex items-center gap-3 px-4 py-3 bg-primary text-white rounded-xl shadow-md font-bold">
+        <span class="material-symbols-outlined">headset_mic</span> Leads (CRM)
+      </a>
+      <a href="aligner.html" class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 rounded-xl transition-all">
+        <span class="material-symbols-outlined">auto_fix_high</span> Aligner Tracker
+      </a>
+      <a href="billing.html" class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 rounded-xl transition-all">
+        <span class="material-symbols-outlined">payments</span> Billing
+      </a>
+      <a href="expenses.html" class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 rounded-xl transition-all">
+        <span class="material-symbols-outlined">account_balance_wallet</span> Expenses
+      </a>
+    </nav>
+    <div class="p-4 border-t border-slate-100">
+      <button id="logoutBtn" class="flex items-center gap-3 px-4 py-3 text-red-500 hover:bg-red-50 w-full rounded-xl font-bold transition-all">
+        <span class="material-symbols-outlined">logout</span> Logout
+      </button>
+    </div>
+  </aside>
+
+  <main class="flex-1 flex flex-col h-screen overflow-y-auto w-full relative">
+    <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-4 md:px-8 sticky top-0 z-20 gap-3">
+      <div class="flex items-center gap-3">
+        <a href="dashboard.html" class="text-slate-400 hover:text-primary transition-all md:hidden">
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </a>
+        <h1 class="text-base md:text-xl font-bold uppercase tracking-tight">Lead Command Center</h1>
+        <div class="flex items-center gap-1.5 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-100">
+          <span class="material-symbols-outlined text-[16px] text-primary">location_on</span>
+          <select id="branchSelector" class="bg-transparent border-none outline-none text-xs font-bold text-slate-700 cursor-pointer">
+            <option value="all">Global (All Branches)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button onclick="openNewLeadModal()" class="bg-primary text-white px-4 py-2 rounded-xl text-xs font-bold shadow-md hover:scale-105 transition-all flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[18px]">person_add</span> Add Lead
+        </button>
+        <button id="profileBtn" class="w-9 h-9 bg-primary text-white rounded-full text-xs font-bold shadow-md shrink-0">VJ</button>
+      </div>
+    </header>
+
+    <div class="p-4 md:p-8 space-y-6">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+        <div class="bg-white p-5 rounded-[2rem] border border-slate-200 shadow-sm">
+          <p class="text-slate-400 text-[10px] font-bold uppercase">Total Leads</p>
+          <h2 class="text-2xl md:text-3xl font-black text-slate-800" id="statTotalLeads">0</h2>
+        </div>
+        <div class="bg-white p-5 rounded-[2rem] border border-slate-200 shadow-sm">
+          <p class="text-[10px] font-bold uppercase text-orange-500">Pending / RNR</p>
+          <h2 class="text-2xl md:text-3xl font-black text-orange-500" id="statPendingLeads">0</h2>
+        </div>
+        <div class="bg-white p-5 rounded-[2rem] border border-slate-200 shadow-sm">
+          <p class="text-[10px] font-bold uppercase text-blue-600">Aligner Enquiries</p>
+          <h2 class="text-2xl md:text-3xl font-black text-blue-600" id="statAlignerLeads">0</h2>
+        </div>
+        <div class="bg-green-50 p-5 rounded-[2rem] border border-green-100 shadow-sm">
+          <p class="text-[10px] font-bold uppercase text-green-700">Appointed / Visited</p>
+          <h2 class="text-2xl md:text-3xl font-black text-green-700" id="statConvertedLeads">0</h2>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3 justify-between items-stretch sm:items-center">
+        <div class="relative w-full sm:w-80">
+          <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-[20px]">search</span>
+          <input type="text" id="searchInput" placeholder="Search lead name, phone, concern..." class="w-full pl-11 pr-4 py-3 bg-white border border-slate-200 rounded-2xl outline-none focus:ring-2 focus:ring-primary text-sm font-bold">
+        </div>
+        <select id="statusFilter" class="px-4 py-3 bg-white border border-slate-200 rounded-2xl text-xs font-bold text-slate-700 outline-none">
+          <option value="all">All Statuses</option>
+          <option value="Pending">Pending</option>
+          <option value="RNR">RNR</option>
+          <option value="Appointed">Appointed</option>
+          <option value="Visited">Visited</option>
+          <option value="Not Interested">Not Interested</option>
+        </select>
+      </div>
+
+      <div class="bg-white rounded-[2rem] border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left min-w-[820px]">
+            <thead class="bg-slate-50 border-b border-slate-100 text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+              <tr>
+                <th class="px-6 py-4">Lead &amp; Contact</th>
+                <th class="px-6 py-4">Concern &amp; Category</th>
+                <th class="px-6 py-4">Branch &amp; Source</th>
+                <th class="px-6 py-4">Status</th>
+                <th class="px-6 py-4">Follow-up Notes</th>
+                <th class="px-6 py-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="leadsTableBody" class="divide-y divide-slate-50">
+              <tr><td colspan="6" class="p-12 text-center text-slate-400 font-bold">Loading local leads...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Lead Modal -->
+    <div id="newLeadModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden flex items-center justify-center z-50 p-4">
+      <div class="bg-white rounded-[2.5rem] p-8 w-full max-w-md shadow-2xl relative">
+        <button type="button" onclick="closeNewLeadModal()" class="absolute top-6 right-6 text-slate-400 hover:text-slate-800">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+        <h3 class="text-2xl font-black text-primary mb-6">Add New Lead</h3>
+        <form id="newLeadForm" class="space-y-4">
+          <input type="text" id="nlName" placeholder="Lead Full Name" class="w-full px-5 py-3.5 bg-slate-50 border border-slate-100 rounded-2xl font-bold outline-none" required>
+          <input type="tel" id="nlPhone" placeholder="Mobile / WhatsApp" class="w-full px-5 py-3.5 bg-slate-50 border border-slate-100 rounded-2xl font-bold outline-none" required>
+          <select id="nlSource" class="w-full px-5 py-3.5 bg-slate-50 border border-slate-100 rounded-2xl font-bold text-slate-700 outline-none" required>
+            <option value="Google">Google</option>
+            <option value="Instagram">Instagram</option>
+            <option value="Facebook">Facebook</option>
+            <option value="WhatsApp">WhatsApp</option>
+            <option value="Referral">Referral</option>
+          </select>
+          <select id="nlBranch" class="w-full px-5 py-3.5 bg-slate-50 border border-slate-100 rounded-2xl font-bold text-slate-700 outline-none" required></select>
+          <textarea id="nlConcern" rows="3" placeholder="Main dental concern (e.g. aligners, implant, root canal)..." class="w-full px-5 py-3 bg-slate-50 border border-slate-100 rounded-2xl font-bold outline-none" required></textarea>
+          <button type="submit" class="w-full bg-primary text-white font-extrabold py-4 rounded-2xl shadow-lg">Save Lead</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Update Status & Notes Modal -->
+    <div id="editLeadModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden flex items-center justify-center z-50 p-4">
+      <div class="bg-white rounded-[2.5rem] p-8 w-full max-w-md shadow-2xl relative">
+        <button type="button" onclick="closeEditLeadModal()" class="absolute top-6 right-6 text-slate-400 hover:text-slate-800">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+        <h3 class="text-xl font-black text-primary mb-4">Update Lead Follow-up</h3>
+        <form id="editLeadForm" class="space-y-4">
+          <input type="hidden" id="elId">
+          <p id="elLeadLabel" class="text-xs font-extrabold text-slate-500 uppercase"></p>
+          <div>
+            <label class="text-[10px] font-bold text-slate-400 uppercase ml-2">Status</label>
+            <select id="elStatus" class="w-full px-5 py-3.5 bg-slate-50 border border-slate-100 rounded-2xl font-bold text-slate-700 outline-none">
+              <option value="Pending">Pending</option>
+              <option value="RNR">RNR</option>
+              <option value="Appointed">Appointed</option>
+              <option value="Visited">Visited</option>
+              <option value="Not Interested">Not Interested</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-[10px] font-bold text-slate-400 uppercase ml-2">Follow-up Notes</label>
+            <textarea id="elNotes" rows="3" class="w-full px-5 py-3 bg-slate-50 border border-slate-100 rounded-2xl font-bold outline-none"></textarea>
+          </div>
+          <button type="submit" class="w-full bg-primary text-white font-extrabold py-4 rounded-2xl shadow-lg">Update Lead</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script src="demo-db.js"></script>
+  <script>
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+    let activeBranchId = localStorage.getItem('activeBranchId') || 'all';
+    let branchMap = {};
+    let allLeads = [];
+
+    auth.onAuthStateChanged((user) => {
+      if (!user) window.location.href = "login.html";
+      else { document.body.style.display = "flex"; initLeadsPage(); }
+    });
+
+    function detectCategory(text) {
+      const t = (text || '').toLowerCase();
+      if (t.match(/aligner|brace|clip|gap|space|smile/)) return 'Aligner';
+      if (t.match(/implant|missing|tooth|crown|root/)) return 'Implant';
+      return 'General';
+    }
+
+    function initLeadsPage() {
+      db.collection("branches").onSnapshot(snap => {
+        const sel = document.getElementById('branchSelector');
+        const nlSel = document.getElementById('nlBranch');
+        sel.innerHTML = '<option value="all">Global (All Branches)</option>';
+        nlSel.innerHTML = '<option value="" disabled selected>Select Branch...</option>';
+        snap.forEach(doc => {
+          branchMap[doc.id] = doc.data().name;
+          sel.innerHTML += `<option value="${doc.id}" ${activeBranchId === doc.id ? 'selected' : ''}>${doc.data().name}</option>`;
+          nlSel.innerHTML += `<option value="${doc.id}">${doc.data().name}</option>`;
+        });
+        if (activeBranchId !== 'all') nlSel.value = activeBranchId;
+        renderLeads();
+      });
+
+      db.collection("leads").orderBy("timestamp", "desc").onSnapshot(snap => {
+        allLeads = [];
+        snap.forEach(doc => allLeads.push({ id: doc.id, ...doc.data() }));
+        renderLeads();
+      });
+
+      document.getElementById('branchSelector').addEventListener('change', (e) => {
+        activeBranchId = e.target.value;
+        localStorage.setItem('activeBranchId', activeBranchId);
+        renderLeads();
+      });
+
+      document.getElementById('searchInput').addEventListener('input', renderLeads);
+      document.getElementById('statusFilter').addEventListener('change', renderLeads);
+
+      document.getElementById('newLeadForm').onsubmit = async (e) => {
+        e.preventDefault();
+        const concern = document.getElementById('nlConcern').value.trim();
+        await db.collection("leads").add({
+          name: document.getElementById('nlName').value.trim(),
+          phone: document.getElementById('nlPhone').value.trim(),
+          source: document.getElementById('nlSource').value,
+          branchId: document.getElementById('nlBranch').value,
+          concern,
+          category: detectCategory(concern),
+          status: 'Pending',
+          notes: 'Created in local demo CRM.',
+          timestamp: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        closeNewLeadModal();
+        e.target.reset();
+      };
+
+      document.getElementById('editLeadForm').onsubmit = async (e) => {
+        e.preventDefault();
+        const id = document.getElementById('elId').value;
+        const status = document.getElementById('elStatus').value;
+        const notes = document.getElementById('elNotes').value.trim();
+        const patch = { status, notes };
+        if (status === 'RNR') patch.rnrTime = Date.now();
+        await db.collection("leads").doc(id).update(patch);
+        closeEditLeadModal();
+      };
+    }
+
+    function renderLeads() {
+      const term = document.getElementById('searchInput').value.toLowerCase().trim();
+      const statusVal = document.getElementById('statusFilter').value;
+
+      const scoped = activeBranchId === 'all' ? allLeads : allLeads.filter(l => l.branchId === activeBranchId);
+
+      document.getElementById('statTotalLeads').innerText = scoped.length;
+      document.getElementById('statPendingLeads').innerText = scoped.filter(l => (l.status || 'Pending') === 'Pending' || l.status === 'RNR').length;
+      document.getElementById('statAlignerLeads').innerText = scoped.filter(l => l.category === 'Aligner').length;
+      document.getElementById('statConvertedLeads').innerText = scoped.filter(l => l.status === 'Appointed' || l.status === 'Visited').length;
+
+      let filtered = scoped;
+      if (statusVal !== 'all') filtered = filtered.filter(l => (l.status || 'Pending') === statusVal);
+      if (term) {
+        filtered = filtered.filter(l =>
+          (l.name && l.name.toLowerCase().includes(term)) ||
+          (l.phone && l.phone.includes(term)) ||
+          (l.concern && l.concern.toLowerCase().includes(term))
+        );
+      }
+
+      const tbody = document.getElementById('leadsTableBody');
+      tbody.innerHTML = '';
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="p-12 text-center text-slate-400 font-bold italic">No leads found for this filter.</td></tr>`;
+        return;
+      }
+
+      filtered.forEach(l => {
+        const st = l.status || 'Pending';
+        let badge = 'bg-slate-100 text-slate-600';
+        if (st === 'Appointed' || st === 'Visited') badge = 'bg-green-50 text-green-700';
+        else if (st === 'RNR') badge = 'bg-orange-50 text-orange-600';
+        else if (st === 'Not Interested') badge = 'bg-red-50 text-red-600';
+
+        const safeName = (l.name || '').replace(/'/g, "\\'");
+        const safeNotes = (l.notes || '').replace(/'/g, "\\'").replace(/\n/g, " ");
+
+        tbody.innerHTML += `
+          <tr class="hover:bg-slate-50 transition-colors">
+            <td class="px-6 py-4">
+              <p class="font-extrabold text-slate-800 text-sm">${l.name || ''}</p>
+              <p class="font-mono text-xs font-bold text-primary">${l.phone || ''}</p>
+            </td>
+            <td class="px-6 py-4">
+              <p class="text-xs font-bold text-slate-700">${l.concern || '--'}</p>
+              <span class="text-[10px] font-black uppercase text-blue-600">${l.category || 'General'}</span>
+            </td>
+            <td class="px-6 py-4">
+              <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-primary text-[10px] font-black uppercase">${branchMap[l.branchId] || l.branchId || 'Branch'}</span>
+              <p class="text-[10px] font-bold text-slate-400 mt-1">${l.source || 'Direct'}</p>
+            </td>
+            <td class="px-6 py-4">
+              <span class="px-3 py-1 rounded-full text-[10px] font-black uppercase ${badge}">${st}</span>
+            </td>
+            <td class="px-6 py-4 text-xs font-bold text-slate-600 max-w-[220px]">${l.notes || '--'}</td>
+            <td class="px-6 py-4 text-right">
+              <div class="inline-flex items-center gap-1.5">
+                <button onclick="openEditLead('${l.id}', '${safeName}', '${st}', '${safeNotes}')" class="px-3 py-1.5 rounded-xl bg-primary/10 text-primary hover:bg-primary hover:text-white text-[10px] font-black uppercase transition-all">Update</button>
+                <button onclick="bookFromLead('${l.id}', '${safeName}', '${l.phone || ''}', '${l.branchId || 'salem'}')" class="px-3 py-1.5 rounded-xl bg-green-50 text-green-700 hover:bg-green-600 hover:text-white text-[10px] font-black uppercase transition-all">+ Appt</button>
+                <button onclick="deleteLead('${l.id}')" class="p-1.5 text-slate-400 hover:text-red-500 transition-all" title="Delete">
+                  <span class="material-symbols-outlined text-[18px]">delete</span>
+                </button>
+              </div>
+            </td>
+          </tr>`;
+      });
+    }
+
+    window.openNewLeadModal = () => document.getElementById('newLeadModal').classList.remove('hidden');
+    window.closeNewLeadModal = () => document.getElementById('newLeadModal').classList.add('hidden');
+
+    window.openEditLead = (id, name, status, notes) => {
+      document.getElementById('elId').value = id;
+      document.getElementById('elLeadLabel').innerText = `Lead: ${name}`;
+      document.getElementById('elStatus').value = status;
+      document.getElementById('elNotes').value = notes;
+      document.getElementById('editLeadModal').classList.remove('hidden');
+    };
+
+    window.closeEditLeadModal = () => document.getElementById('editLeadModal').classList.add('hidden');
+
+    window.bookFromLead = async (leadId, name, phone, branchId) => {
+      const todayStr = new Date().toISOString().split('T')[0];
+      await db.collection("appointments").add({
+        patientName: name,
+        patientPhone: phone,
+        branchId,
+        date: todayStr,
+        time: "11:30",
+        status: "Pending",
+        timestamp: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      await db.collection("leads").doc(leadId).update({ status: "Appointed" });
+      alert(`Appointment created for ${name} on ${todayStr} at 11:30!`);
+    };
+
+    window.deleteLead = async (id) => {
+      if (confirm("Delete this lead from local demo storage?")) await db.collection("leads").doc(id).delete();
+    };
+
+    document.getElementById('logoutBtn').onclick = () => auth.signOut().then(() => window.location.href = "login.html");
+  </script>
+</body>
+</html>

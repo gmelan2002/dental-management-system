@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Digital Prescription | Dr. VJ DENTAL STUDIO (Local Demo)</title>
+  <link rel="icon" type="image/x-icon" href="https://img.icons8.com/color/48/tooth.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { "primary": "#004d6a", "primary-container": "#00668b", "surface": "#f8f9fa" },
+          fontFamily: { "body": ["Manrope"] }
+        }
+      }
+    }
+  </script>
+  <style>
+    @media print {
+      @page { margin: 1.5cm; }
+      aside, header, .no-print { display: none !important; }
+      body, main { background: #ffffff !important; height: auto !important; overflow: visible !important; }
+      .print-card { border: 1px solid #cbd5e1 !important; box-shadow: none !important; }
+    }
+    @media (max-width: 480px) { input, select, textarea, button { font-size: 16px !important; } }
+  </style>
+</head>
+<body class="bg-surface font-body text-slate-900 flex min-h-screen" style="display: none;">
+  <aside class="w-64 bg-white border-r border-slate-200 flex-col hidden md:flex shrink-0">
+    <div class="p-6 border-b border-slate-100 font-extrabold text-xl text-primary leading-tight">
+      <span class="material-symbols-outlined align-middle">dentistry</span> VJ DENTAL
+    </div>
+    <nav class="flex-1 p-4 space-y-2 overflow-y-auto">
+      <a href="dashboard.html" class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 rounded-xl transition-all">
+        <span class="material-symbols-outlined">dashboard</span> Dashboard
+      </a>
+      <a href="calendar.html" class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 rounded-xl transition-all">
+        <span class="material-symbols-outlined">calendar_month</span> Appointments
+      </a>
+      <a href="patient_search.html" class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 rounded-xl transition-all">
+        <span class="material-symbols-outlined">group</span> Patients
+      </a>
+      <a href="prescription.html" class="flex items-center gap-3 px-4 py-3 bg-primary text-white rounded-xl shadow-md font-bold">
+        <span class="material-symbols-outlined">medication</span> Prescriptions
+      </a>
+      <a href="billing.html" class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 rounded-xl transition-all">
+        <span class="material-symbols-outlined">payments</span> Billing
+      </a>
+    </nav>
+    <div class="p-4 border-t border-slate-100">
+      <button id="logoutBtn" class="flex items-center gap-3 px-4 py-3 text-red-500 hover:bg-red-50 w-full rounded-xl font-bold transition-all">
+        <span class="material-symbols-outlined">logout</span> Logout
+      </button>
+    </div>
+  </aside>
+
+  <main class="flex-1 flex flex-col h-screen overflow-y-auto w-full relative">
+    <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-4 md:px-8 sticky top-0 z-20 gap-3">
+      <div class="flex items-center gap-3">
+        <a href="dashboard.html" class="text-slate-400 hover:text-primary transition-all md:hidden">
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </a>
+        <h1 class="text-base md:text-xl font-bold uppercase tracking-tight">Rx Prescription Pad</h1>
+        <div class="flex items-center gap-1.5 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-100">
+          <span class="material-symbols-outlined text-[16px] text-primary">location_on</span>
+          <select id="branchSelector" class="bg-transparent border-none outline-none text-xs font-bold text-slate-700 cursor-pointer">
+            <option value="all">Global (All Branches)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 no-print">
+        <button onclick="window.print()" class="bg-primary text-white px-4 py-2 rounded-xl text-xs font-extrabold shadow-md hover:scale-105 transition-all flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[18px]">print</span> Print Rx
+        </button>
+      </div>
+    </header>
+
+    <div class="p-4 md:p-8 max-w-5xl mx-auto w-full space-y-8">
+      <div class="bg-white p-6 md:p-8 rounded-[2.5rem] border border-slate-200 shadow-sm print-card no-print">
+        <h2 class="text-xl font-black text-primary mb-6">Create Prescription (Local Demo)</h2>
+        <form id="rxForm" class="space-y-5">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label class="text-[10px] font-bold text-slate-400 uppercase ml-2">Date</label>
+              <input type="date" id="rxDate" class="w-full px-4 py-3 bg-slate-50 border border-slate-100 rounded-2xl font-bold text-sm outline-none" required>
+            </div>
+            <div>
+              <label class="text-[10px] font-bold text-slate-400 uppercase ml-2">Patient Name</label>
+              <input type="text" id="rxPatient" list="demoPatientList" placeholder="Select or type patient name..." class="w-full px-4 py-3 bg-slate-50 border border-slate-100 rounded-2xl font-bold text-sm outline-none" required>
+              <datalist id="demoPatientList"></datalist>
+            </div>
+            <div>
+              <label class="text-[10px] font-bold text-slate-400 uppercase ml-2">Doctor Name</label>
+              <input type="text" id="rxDoctor" value="Dr. Karthik" class="w-full px-4 py-3 bg-slate-50 border border-slate-100 rounded-2xl font-bold text-sm outline-none" required>
+            </div>
+          </div>
+
+          <div>
+            <label class="text-[10px] font-bold text-slate-400 uppercase ml-2">Branch</label>
+            <select id="rxBranch" class="w-full px-4 py-3 bg-slate-50 border border-slate-100 rounded-2xl font-bold text-sm text-slate-700 outline-none" required></select>
+          </div>
+
+          <div id="medRows" class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 med-row">
+              <input type="text" placeholder="Medicine (e.g., Amoxicillin 500mg)" class="sm:col-span-5 px-4 py-3 bg-slate-50 border border-slate-100 rounded-2xl font-bold text-sm med-name outline-none" required>
+              <input type="text" placeholder="Dosage (e.g., 1-0-1)" class="sm:col-span-3 px-4 py-3 bg-slate-50 border border-slate-100 rounded-2xl font-bold text-sm med-dose outline-none" required>
+              <input type="text" placeholder="Duration (e.g., 5 days)" class="sm:col-span-3 px-4 py-3 bg-slate-50 border border-slate-100 rounded-2xl font-bold text-sm med-days outline-none" required>
+              <button type="button" onclick="removeMedRow(this)" class="sm:col-span-1 py-2 text-red-400 hover:text-red-600 flex items-center justify-center">
+                <span class="material-symbols-outlined">delete</span>
+              </button>
+            </div>
+          </div>
+
+          <button type="button" onclick="addMedRow()" class="px-4 py-2.5 rounded-xl bg-blue-50 text-primary font-extrabold text-xs hover:bg-blue-100 transition-all inline-flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[18px]">add_circle</span> Add Medicine Row
+          </button>
+
+          <div>
+            <label class="text-[10px] font-bold text-slate-400 uppercase ml-2">Clinical Advice / Precautions</label>
+            <textarea id="rxAdvice" rows="2" placeholder="Take after meals, warm saline rinse, follow-up visit..." class="w-full px-4 py-3 bg-slate-50 border border-slate-100 rounded-2xl font-bold text-sm outline-none"></textarea>
+          </div>
+
+          <button type="submit" class="w-full bg-primary hover:bg-primary-container text-white font-extrabold py-4 rounded-2xl shadow-lg transition-all text-sm">
+            Save Prescription to Local Demo
+          </button>
+        </form>
+      </div>
+
+      <div class="space-y-4">
+        <h3 class="text-lg font-black text-slate-800 px-2">Saved Prescriptions</h3>
+        <div id="rxHistoryList" class="space-y-4">
+          <p class="text-xs font-bold text-slate-400 px-2">Loading prescriptions...</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="demo-db.js"></script>
+  <script>
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+    const RX_KEY = "VJ_DMS_DEMO_PRESCRIPTIONS_V1";
+    let activeBranchId = localStorage.getItem('activeBranchId') || 'all';
+    let branchMap = {};
+
+    auth.onAuthStateChanged((user) => {
+      if (!user) window.location.href = "login.html";
+      else { document.body.style.display = "flex"; initPrescriptionPad(); }
+    });
+
+    function loadRxList() {
+      return JSON.parse(localStorage.getItem(RX_KEY) || "[]");
+    }
+
+    function saveRxList(items) {
+      localStorage.setItem(RX_KEY, JSON.stringify(items));
+    }
+
+    window.addMedRow = () => {
+      const container = document.getElementById('medRows');
+      const div = document.createElement('div');
+      div.className = "grid grid-cols-1 sm:grid-cols-12 gap-3 med-row";
+      div.innerHTML = `
+        <input type="text" placeholder="Medicine name & strength" class="sm:col-span-5 px-4 py-3 bg-slate-50 border border-slate-100 rounded-2xl font-bold text-sm med-name outline-none" required>
+        <input type="text" placeholder="Dosage (e.g., 1-0-1)" class="sm:col-span-3 px-4 py-3 bg-slate-50 border border-slate-100 rounded-2xl font-bold text-sm med-dose outline-none" required>
+        <input type="text" placeholder="Duration (e.g., 5 days)" class="sm:col-span-3 px-4 py-3 bg-slate-50 border border-slate-100 rounded-2xl font-bold text-sm med-days outline-none" required>
+        <button type="button" onclick="removeMedRow(this)" class="sm:col-span-1 py-2 text-red-400 hover:text-red-600 flex items-center justify-center">
+          <span class="material-symbols-outlined">delete</span>
+        </button>`;
+      container.appendChild(div);
+    };
+
+    window.removeMedRow = (btn) => {
+      const rows = document.querySelectorAll('.med-row');
+      if (rows.length > 1) btn.closest('.med-row').remove();
+    };
+
+    function initPrescriptionPad() {
+      document.getElementById('rxDate').value = new Date().toISOString().split('T')[0];
+
+      db.collection("branches").onSnapshot(snap => {
+        const sel = document.getElementById('branchSelector');
+        const rSel = document.getElementById('rxBranch');
+        const currentVal = sel.value;
+        sel.innerHTML = '<option value="all">Global (All Branches)</option>';
+        rSel.innerHTML = '<option value="" disabled selected>Select Branch...</option>';
+        snap.forEach(doc => {
+          branchMap[doc.id] = doc.data().name;
+          sel.innerHTML += `<option value="${doc.id}" ${currentVal === doc.id ? 'selected' : ''}>${doc.data().name}</option>`;
+          rSel.innerHTML += `<option value="${doc.id}">${doc.data().name}</option>`;
+        });
+        if (activeBranchId !== 'all') rSel.value = activeBranchId;
+        renderRxList();
+      });
+
+      db.collection("patients").onSnapshot(snap => {
+        const dl = document.getElementById('demoPatientList');
+        dl.innerHTML = '';
+        snap.forEach(doc => {
+          const p = doc.data();
+          if (p.name) dl.innerHTML += `<option value="${p.name}">`;
+        });
+      });
+
+      document.getElementById('branchSelector').addEventListener('change', (e) => {
+        activeBranchId = e.target.value;
+        localStorage.setItem('activeBranchId', activeBranchId);
+        renderRxList();
+      });
+
+      document.getElementById('rxForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const meds = [];
+        document.querySelectorAll('.med-row').forEach(row => {
+          const name = row.querySelector('.med-name').value.trim();
+          const dose = row.querySelector('.med-dose').value.trim();
+          const days = row.querySelector('.med-days').value.trim();
+          if (name) meds.push({ name, dose, days });
+        });
+
+        const list = loadRxList();
+        list.unshift({
+          id: "rx_" + Date.now(),
+          date: document.getElementById('rxDate').value,
+          patientName: document.getElementById('rxPatient').value.trim(),
+          doctorName: document.getElementById('rxDoctor').value.trim(),
+          branchId: document.getElementById('rxBranch').value,
+          medicines: meds,
+          advice: document.getElementById('rxAdvice').value.trim()
+        });
+        saveRxList(list);
+        e.target.reset();
+        document.getElementById('rxDate').value = new Date().toISOString().split('T')[0];
+        renderRxList();
+      });
+    }
+
+    function renderRxList() {
+      const all = loadRxList();
+      const filtered = activeBranchId === 'all' ? all : all.filter(r => r.branchId === activeBranchId);
+      const box = document.getElementById('rxHistoryList');
+      if (filtered.length === 0) {
+        box.innerHTML = '<div class="bg-white p-8 rounded-[2rem] border border-slate-200 text-center text-slate-400 font-bold text-xs italic">No prescriptions saved yet.</div>';
+        return;
+      }
+      box.innerHTML = '';
+      filtered.forEach(rx => {
+        const medItems = (rx.medicines || []).map(m =>
+          `<li class="text-xs font-bold text-slate-700 flex justify-between py-1.5 border-b border-slate-100"><span>${m.name}</span><span class="text-primary">${m.dose} • ${m.days}</span></li>`
+        ).join('');
+
+        box.innerHTML += `
+          <div class="bg-white p-6 md:p-8 rounded-[2rem] border border-slate-200 shadow-sm print-card space-y-4">
+            <div class="flex flex-wrap justify-between items-start gap-2 border-b border-slate-100 pb-4">
+              <div>
+                <h4 class="text-lg font-black text-slate-800">${rx.patientName}</h4>
+                <p class="text-xs font-bold text-slate-500">Prescribed by ${rx.doctorName} • ${branchMap[rx.branchId] || rx.branchId}</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="px-3 py-1 rounded-full bg-blue-50 text-primary text-[10px] font-black uppercase">${rx.date}</span>
+                <button onclick="deleteRx('${rx.id}')" class="p-1.5 text-slate-400 hover:text-red-500 no-print" title="Delete">
+                  <span class="material-symbols-outlined text-[18px]">delete</span>
+                </button>
+              </div>
+            </div>
+            <ul class="space-y-1">${medItems}</ul>
+            ${rx.advice ? `<p class="text-xs font-bold text-slate-600 bg-slate-50 p-3.5 rounded-xl">Advice: ${rx.advice}</p>` : ''}
+          </div>`;
+      });
+    }
+
+    window.deleteRx = (id) => {
+      if (confirm("Delete this prescription from local demo storage?")) {
+        saveRxList(loadRxList().filter(r => r.id !== id));
+        renderRxList();
+      }
+    };
+
+    document.getElementById('logoutBtn').onclick = () => auth.signOut().then(() => window.location.href = "login.html");
+  </script>
+</body>
+</html>

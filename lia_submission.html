@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>LIA Case Submission | VJ DENTAL (Local Demo)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+  <script>tailwind.config={theme:{extend:{colors:{"primary":"#004d6a"},fontFamily:{"body":["Manrope"]}}}}</script>
+</head>
+<body class="bg-[#f8f9fa] font-body text-slate-900 min-h-screen p-4 md:p-8">
+  <main class="max-w-4xl mx-auto">
+    <div class="flex items-center gap-4 mb-8">
+      <a href="dashboard.html" class="w-10 h-10 bg-white rounded-full shadow-sm flex items-center justify-center text-slate-500 hover:text-primary transition-all"><span class="material-symbols-outlined">arrow_back</span></a>
+      <div>
+        <h1 class="text-2xl font-extrabold text-primary tracking-tight">LIA Case Submission</h1>
+        <p class="text-sm font-bold text-slate-400">Local Demo Auto-Save Mode</p>
+      </div>
+    </div>
+
+    <form id="liaForm" class="space-y-8">
+      <div class="bg-white p-8 rounded-[2rem] shadow-sm border border-slate-100">
+        <h2 class="text-sm font-extrabold text-slate-400 uppercase mb-6">Clinic & Doctor Info</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <input type="text" id="Hospital_Name" placeholder="Practice / Hospital Name" class="w-full px-5 py-3 bg-slate-50 border border-slate-100 rounded-xl" required>
+          <input type="text" id="Doctor_Name" placeholder="Doctor Name" class="w-full px-5 py-3 bg-slate-50 border border-slate-100 rounded-xl" required>
+          <input type="tel" id="Hospital_Mobile" placeholder="Hospital Mobile" class="w-full px-5 py-3 bg-slate-50 border border-slate-100 rounded-xl" required>
+          <input type="tel" id="Doctor_Mobile" placeholder="Doctor Mobile" class="w-full px-5 py-3 bg-slate-50 border border-slate-100 rounded-xl" required>
+          <input type="email" id="Hospital_Email" placeholder="Hospital Email" class="w-full px-5 py-3 bg-slate-50 border border-slate-100 rounded-xl md:col-span-2" required>
+        </div>
+      </div>
+
+      <div class="bg-white p-8 rounded-[2rem] shadow-sm border border-slate-100">
+        <h2 class="text-sm font-extrabold text-slate-400 uppercase mb-6">Patient Profile</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <input type="text" id="Patient_Name" placeholder="Patient Name" class="md:col-span-2 px-5 py-3 bg-slate-50 border border-slate-100 rounded-xl" required>
+          <div class="flex gap-4">
+            <input type="number" id="Patient_Age" placeholder="Age" class="w-1/2 px-5 py-3 bg-slate-50 border border-slate-100 rounded-xl" required>
+            <select id="Patient_Gender" class="w-1/2 px-5 py-3 bg-slate-50 border border-slate-100 rounded-xl">
+              <option value="Male">Male</option><option value="Female">Female</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white p-8 rounded-[2rem] shadow-sm border border-slate-100">
+        <h2 class="text-sm font-extrabold text-slate-400 uppercase mb-6">Clinical Details</h2>
+        <div class="space-y-6">
+          <select id="Treatment_Mode" class="w-full px-5 py-3 bg-slate-50 border border-slate-100 rounded-xl">
+            <option value="Salem">Salem</option><option value="Chennai">Chennai</option>
+          </select>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <textarea id="Chief_Complaint" placeholder="Chief Complaint" rows="3" class="w-full px-5 py-3 bg-slate-50 border border-slate-100 rounded-xl"></textarea>
+            <textarea id="Treatment_Goal" placeholder="Treatment Goal" rows="3" class="w-full px-5 py-3 bg-slate-50 border border-slate-100 rounded-xl"></textarea>
+          </div>
+          <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100">
+            <p class="text-xs font-bold text-slate-500 uppercase mb-4">Treatment Preference</p>
+            <div class="grid grid-cols-2 gap-4">
+              <label class="flex items-center gap-3 text-sm font-bold text-slate-700"><input type="checkbox" name="Treatment_Preference" value="Extraction"> Okay of Extraction</label>
+              <label class="flex items-center gap-3 text-sm font-bold text-slate-700"><input type="checkbox" name="Treatment_Preference" value="Non-Extraction"> Non - Extraction</label>
+              <label class="flex items-center gap-3 text-sm font-bold text-slate-700"><input type="checkbox" name="Treatment_Preference" value="IPR"> IPR</label>
+              <label class="flex items-center gap-3 text-sm font-bold text-slate-700"><input type="checkbox" name="Treatment_Preference" value="Posterior"> Posterior Attachment</label>
+              <label class="flex items-center gap-3 text-sm font-bold text-slate-700"><input type="checkbox" name="Treatment_Preference" value="Anterior"> Anterior Attachment</label>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <textarea id="Clinical_Notes" placeholder="Notes" class="w-full px-5 py-3 bg-slate-50 border border-slate-100 rounded-xl"></textarea>
+            <input type="date" id="Delivery_Date" class="w-full px-5 py-3 bg-slate-50 border border-slate-100 rounded-xl" required>
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" id="submitBtn" class="w-full bg-primary text-white text-lg font-extrabold py-5 rounded-[1.5rem] shadow-xl flex justify-center items-center gap-3">
+        <span class="material-symbols-outlined">send</span> <span>SUBMIT LIA CASE (LOCAL DEMO)</span>
+      </button>
+    </form>
+
+    <div id="successModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center hidden z-50 p-6">
+      <div class="bg-white rounded-[3rem] p-10 max-w-sm w-full text-center shadow-2xl">
+        <div class="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6">
+          <span class="material-symbols-outlined text-[40px]">check_circle</span>
+        </div>
+        <h3 class="text-2xl font-extrabold text-slate-800 mb-2">Saved Locally!</h3>
+        <p class="text-slate-500 font-bold mb-8">LIA Case saved to local demo storage successfully.</p>
+        <button onclick="document.getElementById('successModal').classList.add('hidden')" class="w-full bg-slate-900 text-white font-bold py-4 rounded-2xl">Close</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="demo-db.js"></script>
+  <script>
+    const db = firebase.firestore();
+    const auth = firebase.auth();
+    let loggedInBranch = 'salem';
+
+    auth.onAuthStateChanged(async (user) => {
+      if (user) {
+        const doc = await db.collection("users").doc(user.uid).get();
+        if (doc.exists) loggedInBranch = doc.data().branchId || 'salem';
+      }
+    });
+
+    document.getElementById('liaForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const prefs = Array.from(document.querySelectorAll('input[name="Treatment_Preference"]:checked')).map(cb => cb.value);
+
+      await db.collection("case_submissions").add({
+        type: "LIA Case",
+        patientName: document.getElementById('Patient_Name').value,
+        doctorName: document.getElementById('Doctor_Name').value,
+        hospitalName: document.getElementById('Hospital_Name').value,
+        deliveryDate: document.getElementById('Delivery_Date').value,
+        preferences: prefs.join(', '),
+        status: "Saved (Local Demo)",
+        branchId: loggedInBranch,
+        timestamp: firebase.firestore.FieldValue.serverTimestamp()
+      });
+
+      document.getElementById('successModal').classList.remove('hidden');
+      document.getElementById('liaForm').reset();
+    });
+  </script>
+</body>
+</html>

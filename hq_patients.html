@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Master Patients | VJ DENTAL STUDIO (Local Demo)</title>
+  <link rel="icon" type="image/x-icon" href="https://img.icons8.com/color/48/tooth.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { "primary": "#004d6a", "surface": "#f0f4f8" },
+          fontFamily: { "body": ["Manrope"] }
+        }
+      }
+    }
+  </script>
+  <style>
+    @media (max-width: 480px) { input, select, button { font-size: 16px !important; } }
+  </style>
+</head>
+<body class="bg-surface font-body text-slate-900 min-h-screen flex" style="display: none;">
+  <aside class="w-64 bg-slate-900 text-white flex-col hidden md:flex transition-all duration-300 shadow-2xl z-20 shrink-0">
+    <div class="h-20 flex items-center px-6 border-b border-slate-800">
+      <span class="material-symbols-outlined text-3xl text-blue-400">admin_panel_settings</span>
+      <span class="ml-3 font-black text-xl tracking-tight">HQ COMMAND</span>
+    </div>
+    <nav class="flex-1 py-6 space-y-1 overflow-y-auto px-4">
+      <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2 px-2">Main Console</p>
+      <a href="dashboard.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all font-bold mb-4">
+        <span class="material-symbols-outlined">monitoring</span> Clinic Dashboard
+      </a>
+      <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2 px-2">Clinical Network</p>
+      <a href="hq_patients.html" class="flex items-center gap-3 px-4 py-3 bg-primary/40 text-blue-300 rounded-xl border border-blue-500/30 font-bold">
+        <span class="material-symbols-outlined">group</span> Patients List
+      </a>
+      <a href="hq_doctors.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all font-bold">
+        <span class="material-symbols-outlined">medical_services</span> Doctors List
+      </a>
+      <a href="hq_daily_summaries.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all font-bold">
+        <span class="material-symbols-outlined">summarize</span> Daily Summaries
+      </a>
+      <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest mt-6 mb-2 px-2">Operations</p>
+      <a href="hq_leads.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all font-bold">
+        <span class="material-symbols-outlined">headset_mic</span> Master CRM
+      </a>
+      <a href="hq_lab_orders.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all font-bold">
+        <span class="material-symbols-outlined">biotech</span> Master Lab Orders
+      </a>
+      <a href="hq_inventory.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all font-bold">
+        <span class="material-symbols-outlined">inventory_2</span> Global Stock
+      </a>
+    </nav>
+    <div class="p-4 border-t border-slate-800 space-y-2">
+      <button id="logoutBtn" class="flex items-center gap-3 px-4 py-3 text-red-400 hover:bg-red-500/10 w-full rounded-xl transition-all font-bold">
+        <span class="material-symbols-outlined">logout</span> End Session
+      </button>
+    </div>
+  </aside>
+
+  <main class="flex-1 flex flex-col h-screen overflow-hidden">
+    <header class="h-20 bg-white border-b border-slate-200 px-8 flex items-center justify-between sticky top-0 z-10 shadow-sm">
+      <div>
+        <h1 class="text-2xl font-black text-slate-800 tracking-tight">Master Patients List</h1>
+        <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mt-1">Cross-Branch Patient Directory (Local Demo)</p>
+      </div>
+      <div class="flex items-center gap-6">
+        <div class="flex items-center gap-2 bg-slate-50 px-4 py-2 rounded-xl border border-slate-200 shadow-sm">
+          <span class="material-symbols-outlined text-[20px] text-primary">public</span>
+          <select id="branchSelector" class="bg-transparent border-none outline-none text-sm font-black text-slate-800 cursor-pointer">
+            <option value="global">GLOBAL (ALL BRANCHES)</option>
+          </select>
+        </div>
+        <div class="w-10 h-10 bg-slate-900 text-white rounded-full flex items-center justify-center font-bold border-2 border-primary shadow-lg" id="adminAvatar">VJ</div>
+      </div>
+    </header>
+
+    <div class="flex-1 overflow-y-auto p-8 bg-slate-50/50">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        <div class="bg-white p-6 rounded-[2rem] border border-slate-200 shadow-sm">
+          <p class="text-slate-400 text-[10px] font-black uppercase tracking-widest mb-1">Total Patients</p>
+          <h2 class="text-3xl font-black text-slate-800" id="metricTotalPatients">0</h2>
+        </div>
+        <div class="bg-white p-6 rounded-[2rem] border border-slate-200 shadow-sm">
+          <p class="text-slate-400 text-[10px] font-black uppercase tracking-widest mb-1">Active Profiles</p>
+          <h2 class="text-3xl font-black text-primary" id="metricActivePatients">0</h2>
+        </div>
+      </div>
+
+      <div class="flex flex-col md:flex-row gap-4 justify-between items-center mb-8">
+        <div class="relative w-full md:w-[400px]">
+          <span class="material-symbols-outlined absolute left-4 top-3.5 text-slate-400">search</span>
+          <input type="text" id="searchInput" placeholder="Search by name, phone or ID..." class="w-full pl-12 pr-4 py-4 bg-white border border-slate-200 rounded-[1.5rem] shadow-sm outline-none focus:ring-2 focus:ring-primary font-bold text-sm">
+        </div>
+        <button onclick="openPatientModal()" class="bg-primary text-white px-6 py-4 rounded-2xl font-bold shadow-lg shadow-primary/20 hover:scale-105 transition-all flex items-center gap-2 text-sm w-full md:w-auto justify-center">
+          <span class="material-symbols-outlined text-[18px]">person_add</span> Add New Patient
+        </button>
+      </div>
+
+      <div class="bg-white rounded-[2.5rem] border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[750px]">
+            <thead class="bg-slate-50/80 border-b border-slate-100">
+              <tr>
+                <th class="p-5 text-[10px] font-black text-slate-400 uppercase tracking-widest">Patient Info</th>
+                <th class="p-5 text-[10px] font-black text-slate-400 uppercase tracking-widest">Contact</th>
+                <th class="p-5 text-[10px] font-black text-slate-400 uppercase tracking-widest">Branch</th>
+                <th class="p-5 text-[10px] font-black text-slate-400 uppercase tracking-widest">Address</th>
+                <th class="p-5 text-[10px] font-black text-slate-400 uppercase tracking-widest text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="patientsTableBody" class="divide-y divide-slate-50">
+              <tr><td colspan="5" class="p-10 text-center text-slate-400 font-bold italic">Loading local patient records...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Patient Modal -->
+    <div id="patientModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden flex items-center justify-center z-50 p-4">
+      <div class="bg-white rounded-[2.5rem] p-8 w-full max-w-lg shadow-2xl relative">
+        <button type="button" onclick="closePatientModal()" class="absolute top-6 right-6 text-slate-400 hover:text-slate-700 p-1 bg-slate-100 rounded-full">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+        <h3 class="text-2xl font-extrabold text-primary mb-6">Add Patient (Local Demo)</h3>
+        <form id="patientForm" class="space-y-4">
+          <input type="text" id="pFullName" placeholder="Patient Full Name" class="w-full px-5 py-3.5 bg-slate-50 border border-slate-100 rounded-2xl outline-none font-bold" required>
+          <input type="tel" id="pMobile" placeholder="Mobile Number" class="w-full px-5 py-3.5 bg-slate-50 border border-slate-100 rounded-2xl outline-none font-bold" required>
+          <input type="number" id="pAge" placeholder="Age" class="w-full px-5 py-3.5 bg-slate-50 border border-slate-100 rounded-2xl outline-none font-bold" required>
+          <select id="pBranch" class="w-full px-5 py-3.5 bg-slate-50 border border-slate-100 rounded-2xl outline-none font-bold text-slate-700" required>
+            <option value="" disabled selected>Select Branch...</option>
+          </select>
+          <input type="text" id="pAddress" placeholder="Address / Locality" class="w-full px-5 py-3.5 bg-slate-50 border border-slate-100 rounded-2xl outline-none font-bold" required>
+          <button type="submit" class="w-full bg-primary text-white font-extrabold py-4 rounded-2xl shadow-lg">Save Patient</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script src="demo-db.js"></script>
+  <script>
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+    let activeFilter = 'global';
+    let branchMap = {};
+    let allPatients = [];
+
+    auth.onAuthStateChanged((user) => {
+      if (!user) window.location.href = "login.html";
+      else { document.body.style.display = "flex"; initPatientsPage(); }
+    });
+
+    function initPatientsPage() {
+      db.collection("branches").onSnapshot(snap => {
+        const sel = document.getElementById('branchSelector');
+        const pSel = document.getElementById('pBranch');
+        const currentVal = sel.value;
+        sel.innerHTML = '<option value="global">GLOBAL (ALL BRANCHES)</option>';
+        pSel.innerHTML = '<option value="" disabled selected>Select Branch...</option>';
+        snap.forEach(doc => {
+          branchMap[doc.id] = doc.data().name;
+          sel.innerHTML += `<option value="${doc.id}" ${currentVal === doc.id ? 'selected' : ''}>${doc.data().name.toUpperCase()}</option>`;
+          pSel.innerHTML += `<option value="${doc.id}">${doc.data().name}</option>`;
+        });
+        loadPatients();
+      });
+
+      document.getElementById('branchSelector').addEventListener('change', (e) => {
+        activeFilter = e.target.value;
+        renderPatients();
+      });
+
+      document.getElementById('searchInput').addEventListener('input', renderPatients);
+
+      document.getElementById('patientForm').onsubmit = async (e) => {
+        e.preventDefault();
+        const bId = document.getElementById('pBranch').value;
+        const prefix = (branchMap[bId] || 'gen').slice(0, 1).toLowerCase();
+        const customId = `vjds-${prefix}-${Date.now().toString().slice(-5)}`;
+        await db.collection("patients").doc(customId).set({
+          id: customId,
+          name: document.getElementById('pFullName').value,
+          phone: document.getElementById('pMobile').value,
+          age: parseInt(document.getElementById('pAge').value, 10) || null,
+          branchId: bId,
+          address: document.getElementById('pAddress').value,
+          status: 'Active'
+        });
+        closePatientModal();
+        e.target.reset();
+      };
+    }
+
+    function loadPatients() {
+      db.collection("patients").onSnapshot(snap => {
+        allPatients = [];
+        snap.forEach(doc => allPatients.push({ id: doc.id, ...doc.data() }));
+        renderPatients();
+      });
+    }
+
+    function renderPatients() {
+      const tbody = document.getElementById('patientsTableBody');
+      const term = document.getElementById('searchInput').value.toLowerCase().trim();
+      let list = activeFilter === 'global' ? allPatients : allPatients.filter(p => p.branchId === activeFilter);
+      if (term) {
+        list = list.filter(p =>
+          (p.name && p.name.toLowerCase().includes(term)) ||
+          (p.phone && p.phone.includes(term)) ||
+          (p.id && p.id.toLowerCase().includes(term))
+        );
+      }
+
+      document.getElementById('metricTotalPatients').innerText = list.length;
+      document.getElementById('metricActivePatients').innerText = list.filter(p => (p.status || 'Active') === 'Active').length;
+
+      tbody.innerHTML = '';
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="p-10 text-center text-slate-400 font-bold italic">No patients found.</td></tr>`;
+        return;
+      }
+
+      list.forEach(p => {
+        tbody.innerHTML += `
+          <tr class="hover:bg-slate-50 transition-colors border-b border-slate-50">
+            <td class="p-5">
+              <p class="font-extrabold text-slate-800 text-sm">${p.name || ''}</p>
+              <p class="text-[10px] font-bold text-slate-400 uppercase">${p.id} ${p.age ? '• ' + p.age + ' yrs' : ''}</p>
+            </td>
+            <td class="p-5 font-mono text-xs font-bold text-primary">${p.phone || '--'}</td>
+            <td class="p-5"><span class="px-3 py-1 rounded-full text-[10px] font-black uppercase bg-blue-50 text-primary">${branchMap[p.branchId] || p.branchId || 'Branch'}</span></td>
+            <td class="p-5 text-xs font-bold text-slate-600">${p.address || '--'}</td>
+            <td class="p-5 text-right flex justify-end gap-2">
+              <a href="hq_patient_view.html?id=${encodeURIComponent(p.id)}" class="px-3 py-1.5 rounded-xl bg-primary/10 text-primary font-bold text-xs hover:bg-primary hover:text-white transition-all">View</a>
+              <button onclick="deletePatient('${p.id}')" class="p-1.5 text-slate-400 hover:text-red-500 transition-all" title="Delete">
+                <span class="material-symbols-outlined text-[18px]">delete</span>
+              </button>
+            </td>
+          </tr>`;
+      });
+    }
+
+    window.openPatientModal = () => document.getElementById('patientModal').classList.remove('hidden');
+    window.closePatientModal = () => document.getElementById('patientModal').classList.add('hidden');
+    window.deletePatient = async (id) => {
+      if (confirm("Remove this patient from local demo storage?")) await db.collection("patients").doc(id).delete();
+    };
+
+    document.getElementById('logoutBtn').onclick = () => auth.signOut().then(() => window.location.href = "login.html");
+  </script>
+</body>
+</html>

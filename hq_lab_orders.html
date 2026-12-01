@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Global Lab Orders | VJ DENTAL STUDIO (Local Demo)</title>
+  <link rel="icon" type="image/x-icon" href="https://img.icons8.com/color/48/tooth.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { "primary": "#004d6a", "surface": "#f0f4f8" },
+          fontFamily: { "body": ["Manrope"] }
+        }
+      }
+    }
+  </script>
+  <style>
+    @media (max-width: 480px) { input, select, button { font-size: 16px !important; } }
+  </style>
+</head>
+<body class="bg-surface font-body text-slate-900 min-h-screen flex" style="display: none;">
+  <aside class="w-64 bg-slate-900 text-white flex-col hidden md:flex transition-all duration-300 shadow-2xl z-20 shrink-0">
+    <div class="h-20 flex items-center px-6 border-b border-slate-800">
+      <span class="material-symbols-outlined text-3xl text-blue-400">admin_panel_settings</span>
+      <span class="ml-3 font-black text-xl tracking-tight">HQ COMMAND</span>
+    </div>
+    <nav class="flex-1 py-6 space-y-1 overflow-y-auto px-4">
+      <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2 px-2">Main Console</p>
+      <a href="dashboard.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all font-bold mb-4">
+        <span class="material-symbols-outlined">monitoring</span> Clinic Dashboard
+      </a>
+      <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2 px-2">Clinical Network</p>
+      <a href="hq_doctors.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all font-bold">
+        <span class="material-symbols-outlined">medical_services</span> Doctors List
+      </a>
+      <a href="hq_daily_summaries.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all font-bold">
+        <span class="material-symbols-outlined">summarize</span> Daily Summaries
+      </a>
+      <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest mt-6 mb-2 px-2">Operations</p>
+      <a href="hq_leads.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all font-bold">
+        <span class="material-symbols-outlined">headset_mic</span> Master CRM
+      </a>
+      <a href="hq_lab_orders.html" class="flex items-center gap-3 px-4 py-3 bg-primary/40 text-blue-300 rounded-xl border border-blue-500/30 font-bold">
+        <span class="material-symbols-outlined">biotech</span> Master Lab Orders
+      </a>
+      <a href="hq_inventory.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all font-bold">
+        <span class="material-symbols-outlined">inventory_2</span> Global Stock
+      </a>
+    </nav>
+    <div class="p-4 border-t border-slate-800 space-y-2">
+      <button id="logoutBtn" class="flex items-center gap-3 px-4 py-3 text-red-400 hover:bg-red-500/10 w-full rounded-xl transition-all font-bold">
+        <span class="material-symbols-outlined">logout</span> End Session
+      </button>
+    </div>
+  </aside>
+
+  <main class="flex-1 flex flex-col h-screen overflow-hidden">
+    <header class="h-20 bg-white border-b border-slate-200 px-8 flex items-center justify-between sticky top-0 z-10 shadow-sm">
+      <div>
+        <h1 class="text-2xl font-black text-slate-800 tracking-tight">Global Lab Orders</h1>
+        <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mt-1">Network CDL & LIA Tracking (Local Demo)</p>
+      </div>
+      <div class="flex items-center gap-6">
+        <div class="flex items-center gap-2 bg-slate-50 px-4 py-2 rounded-xl border border-slate-200 shadow-sm">
+          <span class="material-symbols-outlined text-[20px] text-primary">public</span>
+          <select id="branchSelector" class="bg-transparent border-none outline-none text-sm font-black text-slate-800 cursor-pointer">
+            <option value="global">GLOBAL (ALL BRANCHES)</option>
+          </select>
+        </div>
+        <div class="w-10 h-10 bg-slate-900 text-white rounded-full flex items-center justify-center font-bold border-2 border-primary shadow-lg" id="adminAvatar">VJ</div>
+      </div>
+    </header>
+
+    <div class="flex-1 overflow-y-auto p-8 bg-slate-50/50">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+        <div class="bg-white p-6 rounded-[2rem] border border-slate-200 shadow-sm">
+          <p class="text-slate-400 text-[10px] font-black uppercase tracking-widest mb-1">Total Cases Sent</p>
+          <h2 class="text-3xl font-black text-slate-800" id="metricTotal">0</h2>
+        </div>
+        <div class="bg-white p-6 rounded-[2rem] border border-slate-200 shadow-sm">
+          <p class="text-slate-400 text-[10px] font-black uppercase tracking-widest mb-1">Crown & Bridge (CDL)</p>
+          <h2 class="text-3xl font-black text-purple-600" id="metricCdl">0</h2>
+        </div>
+        <div class="bg-white p-6 rounded-[2rem] border border-slate-200 shadow-sm">
+          <p class="text-slate-400 text-[10px] font-black uppercase tracking-widest mb-1">Aligners (LIA)</p>
+          <h2 class="text-3xl font-black text-blue-600" id="metricLia">0</h2>
+        </div>
+        <div class="bg-white p-6 rounded-[2rem] border border-slate-200 shadow-sm">
+          <p class="text-slate-400 text-[10px] font-black uppercase tracking-widest mb-1">General Lab (WA)</p>
+          <h2 class="text-3xl font-black text-green-600" id="metricGen">0</h2>
+        </div>
+      </div>
+
+      <div class="flex flex-col md:flex-row gap-4 justify-between items-center mb-8">
+        <div class="relative w-full md:w-[400px]">
+          <span class="material-symbols-outlined absolute left-4 top-3.5 text-slate-400">search</span>
+          <input type="text" id="searchInput" placeholder="Search by Patient or Doctor..." class="w-full pl-12 pr-4 py-4 bg-white border border-slate-200 rounded-[1.5rem] shadow-sm outline-none focus:ring-2 focus:ring-primary font-bold text-sm">
+        </div>
+        <div class="flex gap-3 w-full md:w-auto">
+          <select id="typeFilter" class="w-full md:w-auto bg-white border border-slate-200 text-slate-600 px-4 py-3 rounded-2xl font-bold shadow-sm outline-none focus:ring-2 focus:ring-primary cursor-pointer">
+            <option value="all">All Submissions</option>
+            <option value="CDL Case">Crown & Bridge (CDL)</option>
+            <option value="LIA Case">Aligners (LIA)</option>
+            <option value="Lab Order">General Lab (WhatsApp)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-[2.5rem] border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[750px]">
+            <thead class="bg-slate-50/80 border-b border-slate-100">
+              <tr>
+                <th class="p-5 text-[10px] font-black text-slate-400 uppercase tracking-widest">Date</th>
+                <th class="p-5 text-[10px] font-black text-slate-400 uppercase tracking-widest">Patient Details</th>
+                <th class="p-5 text-[10px] font-black text-slate-400 uppercase tracking-widest">Lab/Hospital Info</th>
+                <th class="p-5 text-[10px] font-black text-slate-400 uppercase tracking-widest">Case Type</th>
+                <th class="p-5 text-[10px] font-black text-slate-400 uppercase tracking-widest">Status</th>
+              </tr>
+            </thead>
+            <tbody id="labOrdersTableBody" class="divide-y divide-slate-50">
+              <tr><td colspan="5" class="p-10 text-center text-slate-400 font-bold italic">Loading local lab submissions...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="demo-db.js"></script>
+  <script>
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+    let activeBranchFilter = 'global';
+    let activeTypeFilter = 'all';
+    let branchMap = {};
+    let allLabOrders = [];
+    let unsubOrders = null;
+
+    auth.onAuthStateChanged(async (user) => {
+      if (!user) window.location.href = "login.html";
+      else {
+        document.body.style.display = "flex";
+        const userDoc = await db.collection("users").doc(user.uid).get();
+        if (userDoc.exists && userDoc.data().name) {
+          document.getElementById('adminAvatar').innerText = userDoc.data().name.substring(0, 2).toUpperCase();
+        }
+        fetchDynamicBranches();
+      }
+    });
+
+    function fetchDynamicBranches() {
+      db.collection("branches").onSnapshot(snap => {
+        const selector = document.getElementById('branchSelector');
+        const currentVal = selector.value;
+        selector.innerHTML = '<option value="global">GLOBAL (ALL BRANCHES)</option>';
+        snap.forEach(doc => {
+          branchMap[doc.id] = doc.data().name;
+          selector.innerHTML += `<option value="${doc.id}" ${currentVal === doc.id ? 'selected' : ''}>${doc.data().name.toUpperCase()}</option>`;
+        });
+        loadLabOrders();
+      });
+    }
+
+    document.getElementById('branchSelector').addEventListener('change', (e) => {
+      activeBranchFilter = e.target.value;
+      loadLabOrders();
+    });
+
+    document.getElementById('typeFilter').addEventListener('change', (e) => {
+      activeTypeFilter = e.target.value;
+      applyFilters();
+    });
+
+    function loadLabOrders() {
+      if (unsubOrders) unsubOrders();
+      const ref = activeBranchFilter === 'global'
+        ? db.collection("case_submissions")
+        : db.collection("case_submissions").where("branchId", "==", activeBranchFilter);
+
+      unsubOrders = ref.orderBy("timestamp", "desc").limit(200).onSnapshot(snap => {
+        allLabOrders = [];
+        let cdlCount = 0;
+        let liaCount = 0;
+        let genCount = 0;
+
+        snap.forEach(doc => {
+          const data = doc.data();
+          if (data.type === 'CDL Case') cdlCount++;
+          else if (data.type === 'LIA Case') liaCount++;
+          else if (data.type === 'Lab Order') genCount++;
+          allLabOrders.push({ id: doc.id, ...data });
+        });
+
+        document.getElementById('metricTotal').innerText = allLabOrders.length;
+        document.getElementById('metricCdl').innerText = cdlCount;
+        document.getElementById('metricLia').innerText = liaCount;
+        document.getElementById('metricGen').innerText = genCount;
+        applyFilters();
+      });
+    }
+
+    function applyFilters() {
+      let filtered = allLabOrders;
+      if (activeTypeFilter !== 'all') {
+        filtered = filtered.filter(order => order.type === activeTypeFilter);
+      }
+      const term = document.getElementById('searchInput').value.toLowerCase().trim();
+      if (term !== '') {
+        filtered = filtered.filter(order =>
+          (order.patientName && order.patientName.toLowerCase().includes(term)) ||
+          (order.doctorName && order.doctorName.toLowerCase().includes(term)) ||
+          (order.hospitalName && order.hospitalName.toLowerCase().includes(term))
+        );
+      }
+      renderTable(filtered);
+    }
+
+    document.getElementById('searchInput').addEventListener('input', applyFilters);
+
+    function renderTable(dataArray) {
+      const tbody = document.getElementById('labOrdersTableBody');
+      tbody.innerHTML = '';
+      if (dataArray.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="p-10 text-center text-slate-400 font-bold italic">No lab submissions found.</td></tr>`;
+        return;
+      }
+
+      dataArray.forEach(order => {
+        const branchName = branchMap[order.branchId] || 'Unknown Branch';
+        const date = order.timestamp && order.timestamp.toDate
+          ? order.timestamp.toDate().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })
+          : 'Local Demo';
+
+        let typeStyle = 'bg-slate-100 text-slate-600 border-slate-200';
+        if (order.type === 'CDL Case') typeStyle = 'bg-purple-50 text-purple-600 border-purple-100';
+        else if (order.type === 'LIA Case') typeStyle = 'bg-blue-50 text-blue-600 border-blue-100';
+        else if (order.type === 'Lab Order') typeStyle = 'bg-green-50 text-green-600 border-green-100';
+
+        const statusStyle = order.status === 'Completed'
+          ? 'bg-green-50 text-green-600 border-green-100'
+          : 'bg-orange-50 text-orange-600 border-orange-100';
+
+        tbody.innerHTML += `
+          <tr class="hover:bg-slate-50 transition-colors border-b border-slate-50">
+            <td class="p-5 text-slate-500 font-bold text-xs">${date}</td>
+            <td class="p-5">
+              <p class="font-black text-slate-800 text-sm">${order.patientName || ''}</p>
+              <p class="text-[9px] font-black text-primary uppercase mt-1 tracking-widest">${branchName}</p>
+            </td>
+            <td class="p-5">
+              <p class="font-bold text-slate-700 text-sm">${order.hospitalName || order.doctorName || 'General Lab'}</p>
+            </td>
+            <td class="p-5"><span class="px-3 py-1 rounded text-[10px] font-black uppercase tracking-widest border ${typeStyle}">${order.type || 'Case'}</span></td>
+            <td class="p-5"><span class="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider border ${statusStyle}">${order.status || 'Sent'}</span></td>
+          </tr>`;
+      });
+    }
+
+    document.getElementById('logoutBtn').onclick = () => auth.signOut().then(() => {
+      localStorage.removeItem('portalRole');
+      window.location.href = "index.html";
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>CDL Case Submission | VJ DENTAL (Local Demo)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { "primary": "#004d6a" }, fontFamily: { "body": ["Manrope"] } } } }
+  </script>
+  <style>
+    @media (max-width: 480px) { input, select, textarea, button { font-size: 16px !important; } }
+  </style>
+</head>
+<body class="bg-[#f8f9fa] font-body text-slate-900 min-h-screen p-4 md:p-8">
+  <main class="max-w-4xl mx-auto">
+    <div class="flex items-center gap-4 mb-8">
+      <a href="dashboard.html" class="w-10 h-10 bg-white rounded-full shadow-sm flex items-center justify-center text-slate-500 hover:text-primary transition-all shrink-0">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </a>
+      <div>
+        <h1 class="text-xl md:text-2xl font-extrabold text-primary tracking-tight">CDL Case Submission</h1>
+        <p class="text-[10px] md:text-sm font-bold text-slate-400">Creative Dental Lab Local Demo Save Mode</p>
+      </div>
+    </div>
+
+    <form id="cdlForm" class="space-y-6 md:space-y-8">
+      <div class="bg-white p-6 md:p-8 rounded-[2rem] shadow-sm border border-slate-100">
+        <h2 class="text-[10px] md:text-sm font-extrabold text-slate-400 uppercase mb-6 flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary text-[20px]">local_hospital</span> Clinic & Doctor Info
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+          <input type="text" id="Hospital_Name" placeholder="Practice / Hospital Name" class="w-full px-5 py-3 bg-slate-50 border border-slate-100 rounded-xl outline-none focus:ring-2 focus:ring-primary/20" required>
+          <input type="text" id="Doctor_Name" placeholder="Doctor Name" class="w-full px-5 py-3 bg-slate-50 border border-slate-100 rounded-xl outline-none focus:ring-2 focus:ring-primary/20" required>
+          <input type="tel" id="Hospital_Mobile" placeholder="Practice / Hospital Mobile" class="w-full px-5 py-3 bg-slate-50 border border-slate-100 rounded-xl outline-none focus:ring-2 focus:ring-primary/20" required>
+          <input type="tel" id="Doctor_Mobile" placeholder="Doctor Mobile" class="w-full px-5 py-3 bg-slate-50 border border-slate-100 rounded-xl outline-none focus:ring-2 focus:ring-primary/20" required>
+          <input type="email" id="Hospital_Email" placeholder="Practice / Hospital Email" class="w-full px-5 py-3 bg-slate-50 border border-slate-100 rounded-xl md:col-span-2 outline-none focus:ring-2 focus:ring-primary/20" required>
+        </div>
+      </div>
+
+      <div class="bg-white p-6 md:p-8 rounded-[2rem] shadow-sm border border-slate-100">
+        <h2 class="text-[10px] md:text-sm font-extrabold text-slate-400 uppercase mb-6 flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary text-[20px]">person</span> Patient Profile
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+          <input type="text" id="Patient_Name" placeholder="Patient Name" class="md:col-span-2 px-5 py-3 bg-slate-50 border border-slate-100 rounded-xl outline-none focus:ring-2 focus:ring-primary/20" required>
+          <div class="flex gap-4">
+            <input type="text" id="Patient_Age" placeholder="Age" class="w-1/2 px-5 py-3 bg-slate-50 border border-slate-100 rounded-xl outline-none focus:ring-2 focus:ring-primary/20" required>
+            <select id="Patient_Gender" class="w-1/2 px-5 py-3 bg-slate-50 border border-slate-100 rounded-xl outline-none focus:ring-2 focus:ring-primary/20">
+              <option value="Male">Male</option><option value="Female">Female</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white p-6 md:p-8 rounded-[2rem] shadow-sm border border-slate-100">
+        <h2 class="text-[10px] md:text-sm font-extrabold text-slate-400 uppercase mb-6 flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary text-[20px]">medical_information</span> Clinical Details
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 mb-6">
+          <textarea id="Chief_Complaint" placeholder="Chief Complaint" rows="3" class="w-full px-5 py-3 bg-slate-50 border border-slate-100 rounded-xl outline-none focus:ring-2 focus:ring-primary/20"></textarea>
+          <textarea id="Treatment_Goals" placeholder="Treatment Goals" rows="3" class="w-full px-5 py-3 bg-slate-50 border border-slate-100 rounded-xl outline-none focus:ring-2 focus:ring-primary/20"></textarea>
+        </div>
+
+        <div class="bg-slate-50 p-4 md:p-6 rounded-2xl border border-slate-100 mb-6">
+          <p class="text-[10px] font-bold text-primary uppercase mb-4 tracking-wide">Treatment Options</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="flex items-center gap-3 text-xs md:text-sm font-bold text-slate-700"><input type="checkbox" name="Treatment_Options" value="Smile Design Planning" class="w-4 h-4 text-primary shrink-0"> Smile Design Planning</label>
+            <label class="flex items-center gap-3 text-xs md:text-sm font-bold text-slate-700"><input type="checkbox" name="Treatment_Options" value="Smile Design - Model Fabrications" class="w-4 h-4 text-primary shrink-0"> Smile Design - Model Fabrications</label>
+            <label class="flex items-center gap-3 text-xs md:text-sm font-bold text-slate-700"><input type="checkbox" name="Treatment_Options" value="PMMA_Temp Crown(s)" class="w-4 h-4 text-primary shrink-0"> PMMA_Temp Crown(s)</label>
+            <label class="flex items-center gap-3 text-xs md:text-sm font-bold text-slate-700"><input type="checkbox" name="Treatment_Options" value="E-max Crown(s)" class="w-4 h-4 text-primary shrink-0"> E-max Crown(s)</label>
+            <label class="flex items-center gap-3 text-xs md:text-sm font-bold text-slate-700"><input type="checkbox" name="Treatment_Options" value="Zirconium Crown(s)" class="w-4 h-4 text-primary shrink-0"> Zirconium Crown(s)</label>
+            <label class="flex items-center gap-3 text-xs md:text-sm font-bold text-slate-700"><input type="checkbox" name="Treatment_Options" value="Implant Crown(s)" class="w-4 h-4 text-primary shrink-0"> Implant Crown(s)</label>
+            <label class="flex items-center gap-3 text-xs md:text-sm font-bold text-slate-700"><input type="checkbox" name="Treatment_Options" value="E-max Veneer(s)" class="w-4 h-4 text-primary shrink-0"> E-max Veneer(s)</label>
+            <label class="flex items-center gap-3 text-xs md:text-sm font-bold text-slate-700"><input type="checkbox" name="Treatment_Options" value="Other Work" class="w-4 h-4 text-primary shrink-0"> Other Work</label>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 p-4 md:p-6 rounded-2xl border border-slate-100 mb-6">
+          <p class="text-[10px] font-bold text-primary uppercase mb-4 tracking-wide">Treatment Preference</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="flex items-center gap-3 text-xs md:text-sm font-bold text-slate-700"><input type="checkbox" name="Treatment_Preference" value="Putty - Impression (U & L)" class="w-4 h-4 text-primary shrink-0"> Putty - Impression (U & L)</label>
+            <label class="flex items-center gap-3 text-xs md:text-sm font-bold text-slate-700"><input type="checkbox" name="Treatment_Preference" value="Wax Bite" class="w-4 h-4 text-primary shrink-0"> Wax Bite</label>
+            <label class="flex items-center gap-3 text-xs md:text-sm font-bold text-slate-700"><input type="checkbox" name="Treatment_Preference" value="Intra-Oral Digital scan Full Mouth (U & L)" class="w-4 h-4 text-primary shrink-0"> Intra-Oral Digital scan Full Mouth (U & L)</label>
+            <label class="flex items-center gap-3 text-xs md:text-sm font-bold text-slate-700"><input type="checkbox" name="Treatment_Preference" value="Intra-Oral Scan Segmental (U & L)" class="w-4 h-4 text-primary shrink-0"> Intra-Oral Scan Segmental (U & L)</label>
+            <label class="flex items-center gap-3 text-xs md:text-sm font-bold text-slate-700"><input type="checkbox" name="Treatment_Preference" value="Digital Analog" class="w-4 h-4 text-primary shrink-0"> Digital Analog</label>
+            <label class="flex items-center gap-3 text-xs md:text-sm font-bold text-slate-700"><input type="checkbox" name="Treatment_Preference" value="Impression Post (Manual)" class="w-4 h-4 text-primary shrink-0"> Impression Post (Manual)</label>
+            <label class="flex items-center gap-3 text-xs md:text-sm font-bold text-slate-700"><input type="checkbox" name="Treatment_Preference" value="Straight Abutment (Bone Level)" class="w-4 h-4 text-primary shrink-0"> Straight Abutment (Bone Level)</label>
+            <label class="flex items-center gap-3 text-xs md:text-sm font-bold text-slate-700"><input type="checkbox" name="Treatment_Preference" value="Angulated Abutment (Bone Level)" class="w-4 h-4 text-primary shrink-0"> Angulated Abutment (Bone Level)</label>
+            <label class="flex items-center gap-3 text-xs md:text-sm font-bold text-slate-700"><input type="checkbox" name="Treatment_Preference" value="Multi-Unit Abutment (Straight)" class="w-4 h-4 text-primary shrink-0"> Multi-Unit Abutment (Straight)</label>
+            <label class="flex items-center gap-3 text-xs md:text-sm font-bold text-slate-700"><input type="checkbox" name="Treatment_Preference" value="Multi-Unit Abutment (Angulated)" class="w-4 h-4 text-primary shrink-0"> Multi-Unit Abutment (Angulated)</label>
+            <label class="flex items-center gap-3 text-xs md:text-sm font-bold text-slate-700"><input type="checkbox" name="Treatment_Preference" value="Temp. Cylinder(s)" class="w-4 h-4 text-primary shrink-0"> Temp. Cylinder(s)</label>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+          <textarea id="Notes" placeholder="Additional Notes" class="w-full px-5 py-3 bg-slate-50 border border-slate-100 rounded-xl outline-none focus:ring-2 focus:ring-primary/20"></textarea>
+          <div>
+            <label class="text-[10px] font-bold text-slate-400 uppercase mb-2 block ml-2">Case Delivery Date</label>
+            <input type="date" id="Delivery_Date" class="w-full px-5 py-3 bg-slate-50 border border-slate-100 rounded-xl outline-none focus:ring-2 focus:ring-primary/20" required>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-primary/5 p-6 md:p-8 rounded-[2rem] border border-primary/20">
+        <h2 class="text-[10px] md:text-sm font-extrabold text-primary uppercase mb-6 flex items-center gap-2">
+          <span class="material-symbols-outlined">attach_file</span> File Attachments (Demo Reference)
+        </h2>
+        <div class="space-y-4">
+          <div>
+            <label class="text-[10px] font-bold text-slate-500 uppercase mb-2 block ml-2">WeTransfer URL</label>
+            <input type="url" id="WeTransfer_URL" placeholder="Paste WeTransfer URL here" class="w-full px-5 py-4 bg-white border border-primary/20 rounded-xl outline-none focus:ring-2 focus:ring-primary text-sm">
+          </div>
+          <div>
+            <label class="text-[10px] font-bold text-slate-500 uppercase mb-2 block ml-2">Direct File Reference (ZIP, RAR, PDF, STL, PLY)</label>
+            <input type="file" id="Attachment_File" accept=".zip,.rar,.pdf,.stl,.ply,.jpg,.png" class="w-full px-3 py-3 bg-white border border-primary/20 rounded-xl outline-none focus:ring-2 focus:ring-primary text-[10px]">
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" id="submitBtn" class="w-full bg-primary text-white font-extrabold py-4 md:py-5 rounded-[1.5rem] shadow-xl hover:scale-[1.01] transition-all flex justify-center items-center gap-3 text-sm md:text-lg">
+        <span class="material-symbols-outlined" id="btnIcon">send</span> <span id="btnText">SUBMIT CDL CASE (LOCAL DEMO)</span>
+      </button>
+    </form>
+
+    <div id="successModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center hidden z-50 p-6">
+      <div class="bg-white rounded-[2rem] p-8 max-w-sm w-full text-center shadow-2xl">
+        <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6">
+          <span class="material-symbols-outlined text-[32px]">check_circle</span>
+        </div>
+        <h3 class="text-xl font-extrabold text-slate-800 mb-2">Saved Locally!</h3>
+        <p class="text-slate-500 font-bold mb-6 text-sm">CDL Case details saved to local demo storage successfully.</p>
+        <button onclick="document.getElementById('successModal').classList.add('hidden')" class="w-full bg-slate-900 text-white font-bold py-3 rounded-xl hover:bg-slate-800 transition-colors">Close</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="demo-db.js"></script>
+  <script>
+    const db = firebase.firestore();
+    const auth = firebase.auth();
+    let loggedInBranch = 'salem';
+
+    auth.onAuthStateChanged(async (user) => {
+      if (user) {
+        const doc = await db.collection("users").doc(user.uid).get();
+        if (doc.exists) loggedInBranch = doc.data().branchId || 'salem';
+      }
+    });
+
+    document.getElementById('cdlForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      const btnIcon = document.getElementById('btnIcon');
+      const btnText = document.getElementById('btnText');
+
+      btnIcon.innerText = "autorenew";
+      btnIcon.classList.add("animate-spin");
+      btnText.innerText = "SAVING LOCALLY...";
+      btn.classList.add("opacity-80");
+      btn.disabled = true;
+
+      const options = Array.from(document.querySelectorAll('input[name="Treatment_Options"]:checked')).map(cb => cb.value);
+      const preferences = Array.from(document.querySelectorAll('input[name="Treatment_Preference"]:checked')).map(cb => cb.value);
+      const fileInput = document.getElementById('Attachment_File');
+      const fileName = fileInput && fileInput.files && fileInput.files[0] ? fileInput.files[0].name : '';
+
+      await db.collection("case_submissions").add({
+        type: "CDL Case",
+        patientName: document.getElementById('Patient_Name').value,
+        doctorName: document.getElementById('Doctor_Name').value,
+        hospitalName: document.getElementById('Hospital_Name').value,
+        deliveryDate: document.getElementById('Delivery_Date').value,
+        options: options.join(', '),
+        preferences: preferences.join(', '),
+        weTransferUrl: document.getElementById('WeTransfer_URL').value,
+        attachmentName: fileName,
+        status: "Saved (Local Demo)",
+        branchId: loggedInBranch,
+        timestamp: firebase.firestore.FieldValue.serverTimestamp()
+      });
+
+      document.getElementById('successModal').classList.remove('hidden');
+      document.getElementById('cdlForm').reset();
+
+      btnIcon.innerText = "send";
+      btnIcon.classList.remove("animate-spin");
+      btnText.innerText = "SUBMIT CDL CASE (LOCAL DEMO)";
+      btn.classList.remove("opacity-80");
+      btn.disabled = false;
+    });
+  </script>
+</body>
+</html>

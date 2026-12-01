@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Contact Us | VJ DENTAL STUDIO (Local Demo)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { "primary": "#004d6a", "surface": "#f8f9fa" }, fontFamily: { "body": ["Manrope"] } } } }
+  </script>
+  <style>
+    @media (max-width: 480px) { input, textarea, button { font-size: 16px !important; } }
+  </style>
+</head>
+<body class="bg-surface font-body text-slate-900 min-h-screen flex flex-col">
+  <header class="bg-white border-b border-slate-200 px-4 md:px-8 py-4 flex items-center gap-4 sticky top-0 z-20">
+    <a href="javascript:history.back()" class="text-slate-400 hover:text-primary transition-all"><span class="material-symbols-outlined">arrow_back</span></a>
+    <h1 class="text-lg md:text-2xl font-black text-primary flex items-center gap-2"><span class="material-symbols-outlined">dentistry</span> VJ DENTAL STUDIO</h1>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto p-4 md:p-8">
+    <div class="text-center mb-8 md:mb-10">
+      <h2 class="text-3xl md:text-4xl font-black text-slate-800 mb-2 md:mb-4">Get in Touch</h2>
+      <p class="text-slate-500 font-bold text-sm md:text-base">Have questions? We're here to help you smile brighter.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10">
+      <div class="bg-white p-6 md:p-8 rounded-2xl md:rounded-[2rem] border border-slate-200 shadow-sm">
+        <form id="contactForm" class="space-y-4 md:space-y-6">
+          <div>
+            <label class="text-[10px] font-bold text-slate-400 uppercase ml-2">Full Name</label>
+            <input type="text" id="cName" class="w-full px-5 py-3 md:py-4 bg-slate-50 border border-slate-100 rounded-xl md:rounded-2xl outline-none focus:ring-2 focus:ring-primary font-bold text-slate-700 text-sm md:text-base" required>
+          </div>
+          <div>
+            <label class="text-[10px] font-bold text-slate-400 uppercase ml-2">Email Address</label>
+            <input type="email" id="cEmail" class="w-full px-5 py-3 md:py-4 bg-slate-50 border border-slate-100 rounded-xl md:rounded-2xl outline-none focus:ring-2 focus:ring-primary font-bold text-slate-700 text-sm md:text-base" required>
+          </div>
+          <div>
+            <label class="text-[10px] font-bold text-slate-400 uppercase ml-2">Your Message</label>
+            <textarea id="cMsg" rows="4" class="w-full px-5 py-3 md:py-4 bg-slate-50 border border-slate-100 rounded-xl md:rounded-2xl outline-none focus:ring-2 focus:ring-primary font-bold text-slate-700 text-sm md:text-base" required></textarea>
+          </div>
+          <button type="submit" class="w-full bg-primary text-white font-extrabold py-3 md:py-4 rounded-xl md:rounded-2xl shadow-lg hover:scale-[1.02] transition-all text-sm md:text-base">Send Message (Demo)</button>
+        </form>
+        <p id="contactStatus" class="mt-4 text-xs font-bold text-green-600 hidden"></p>
+      </div>
+
+      <div class="space-y-4 md:space-y-6">
+        <div class="bg-white p-6 rounded-2xl md:rounded-[2rem] border border-slate-200 shadow-sm flex items-start gap-4">
+          <div class="w-10 h-10 md:w-12 md:h-12 bg-blue-50 text-primary rounded-xl md:rounded-2xl flex items-center justify-center shrink-0"><span class="material-symbols-outlined">location_on</span></div>
+          <div>
+            <h3 class="text-base md:text-lg font-black text-slate-800">Clinic Address</h3>
+            <p class="text-slate-500 font-bold text-xs md:text-sm mt-1 leading-relaxed">
+              Hotel Vasantham Road, 22/26,<br>
+              LIC Colony Rd, opposite to Anitha Enterprise,<br>
+              Salem, Tamil Nadu 636004.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl md:rounded-[2rem] border border-slate-200 shadow-sm flex items-start gap-4">
+          <div class="w-10 h-10 md:w-12 md:h-12 bg-blue-50 text-primary rounded-xl md:rounded-2xl flex items-center justify-center shrink-0"><span class="material-symbols-outlined">call</span></div>
+          <div>
+            <h3 class="text-base md:text-lg font-black text-slate-800">Contact Number</h3>
+            <p class="text-slate-500 font-bold text-xs md:text-sm mt-1">+91 97876 77773</p>
+          </div>
+        </div>
+
+        <div class="w-full h-48 md:h-64 rounded-2xl md:rounded-[2rem] overflow-hidden border border-slate-200 shadow-sm">
+          <iframe src="https://maps.google.com/maps?q=Hotel+Vasantham+Road,+22/26,+LIC+Colony+Rd,+opposite+to+Anitha+Enterprise,+Salem,+Tamil+Nadu+636004&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const inquiries = JSON.parse(localStorage.getItem('VJ_DEMO_CONTACT_MSGS') || '[]');
+      inquiries.push({
+        name: document.getElementById('cName').value,
+        email: document.getElementById('cEmail').value,
+        message: document.getElementById('cMsg').value,
+        createdAt: new Date().toISOString()
+      });
+      localStorage.setItem('VJ_DEMO_CONTACT_MSGS', JSON.stringify(inquiries));
+      const status = document.getElementById('contactStatus');
+      status.innerText = "Message recorded in local demo storage!";
+      status.classList.remove('hidden');
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

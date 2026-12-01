@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Reports &amp; History | Dr. VJ DENTAL STUDIO (Local Demo)</title>
+  <link rel="icon" type="image/x-icon" href="https://img.icons8.com/color/48/tooth.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { "primary": "#004d6a", "primary-container": "#00668b", "surface": "#f8f9fa" },
+          fontFamily: { "body": ["Manrope"] }
+        }
+      }
+    }
+  </script>
+  <style>
+    @media print {
+      @page { margin: 1.5cm; }
+      aside, header, .no-print { display: none !important; }
+      body, main { background: #ffffff !important; height: auto !important; overflow: visible !important; }
+    }
+    @media (max-width: 480px) { input, select, button { font-size: 16px !important; } }
+  </style>
+</head>
+<body class="bg-surface font-body text-slate-900 flex min-h-screen" style="display: none;">
+  <aside class="w-64 bg-white border-r border-slate-200 flex-col hidden md:flex shrink-0">
+    <div class="p-6 border-b border-slate-100 font-extrabold text-xl text-primary leading-tight">
+      <span class="material-symbols-outlined align-middle">dentistry</span> VJ DENTAL
+    </div>
+    <nav class="flex-1 p-4 space-y-2 overflow-y-auto">
+      <a href="dashboard.html" class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 rounded-xl transition-all">
+        <span class="material-symbols-outlined">dashboard</span> Dashboard
+      </a>
+      <a href="calendar.html" class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 rounded-xl transition-all">
+        <span class="material-symbols-outlined">calendar_month</span> Appointments
+      </a>
+      <a href="billing.html" class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 rounded-xl transition-all">
+        <span class="material-symbols-outlined">payments</span> Billing
+      </a>
+      <a href="expenses.html" class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 rounded-xl transition-all">
+        <span class="material-symbols-outlined">account_balance_wallet</span> Expenses
+      </a>
+      <a href="reports.html" class="flex items-center gap-3 px-4 py-3 bg-primary text-white rounded-xl shadow-md font-bold">
+        <span class="material-symbols-outlined">analytics</span> Reports &amp; History
+      </a>
+    </nav>
+    <div class="p-4 border-t border-slate-100">
+      <button id="logoutBtn" class="flex items-center gap-3 px-4 py-3 text-red-500 hover:bg-red-50 w-full rounded-xl font-bold transition-all">
+        <span class="material-symbols-outlined">logout</span> Logout
+      </button>
+    </div>
+  </aside>
+
+  <main class="flex-1 flex flex-col h-screen overflow-y-auto w-full relative">
+    <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-4 md:px-8 sticky top-0 z-20 gap-3">
+      <div class="flex items-center gap-3">
+        <a href="dashboard.html" class="text-slate-400 hover:text-primary transition-all md:hidden">
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </a>
+        <h1 class="text-base md:text-xl font-bold uppercase tracking-tight">Clinic Reports &amp; History</h1>
+        <div class="flex items-center gap-1.5 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-100">
+          <span class="material-symbols-outlined text-[16px] text-primary">location_on</span>
+          <select id="branchSelector" class="bg-transparent border-none outline-none text-xs font-bold text-slate-700 cursor-pointer">
+            <option value="all">Global (All Branches)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 no-print">
+        <a href="month_summary.html" class="bg-blue-50 text-primary hover:bg-blue-100 px-3.5 py-2 rounded-xl text-xs font-extrabold">
+          Month Summary
+        </a>
+        <button onclick="window.print()" class="bg-primary text-white px-4 py-2 rounded-xl text-xs font-extrabold shadow-md flex items-center gap-1">
+          <span class="material-symbols-outlined text-[16px]">print</span> Print
+        </button>
+      </div>
+    </header>
+
+    <div class="p-4 md:p-8 space-y-8">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6">
+        <div class="bg-white p-6 rounded-[2rem] border border-slate-200 shadow-sm">
+          <p class="text-slate-400 text-xs font-bold uppercase">Total Invoices</p>
+          <h2 class="text-3xl font-black text-green-600 mt-1" id="repTotalRev">₹0</h2>
+        </div>
+        <div class="bg-white p-6 rounded-[2rem] border border-slate-200 shadow-sm">
+          <p class="text-slate-400 text-xs font-bold uppercase">Total Expenses</p>
+          <h2 class="text-3xl font-black text-red-600 mt-1" id="repTotalExp">₹0</h2>
+        </div>
+        <div class="bg-primary text-white p-6 rounded-[2rem] shadow-lg">
+          <p class="text-white/70 text-xs font-bold uppercase">Net Margin</p>
+          <h2 class="text-3xl font-black mt-1" id="repNet">₹0</h2>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-3 items-center justify-between no-print">
+        <div class="flex bg-white p-1 rounded-xl border border-slate-200">
+          <button onclick="setTab('all')" id="tab-all" class="px-4 py-2 rounded-lg text-xs font-bold bg-primary text-white">All Activity</button>
+          <button onclick="setTab('bills')" id="tab-bills" class="px-4 py-2 rounded-lg text-xs font-bold text-slate-500 hover:bg-slate-50">Invoices</button>
+          <button onclick="setTab('expenses')" id="tab-expenses" class="px-4 py-2 rounded-lg text-xs font-bold text-slate-500 hover:bg-slate-50">Expenses</button>
+        </div>
+        <input type="text" id="repSearch" placeholder="Filter by description, patient, or date..." class="px-4 py-2.5 bg-white border border-slate-200 rounded-2xl text-xs font-bold outline-none w-full sm:w-72">
+      </div>
+
+      <div class="bg-white rounded-[2rem] border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left min-w-[680px]">
+            <thead class="bg-slate-50 border-b border-slate-100 text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+              <tr>
+                <th class="px-6 py-4">Date</th>
+                <th class="px-6 py-4">Category</th>
+                <th class="px-6 py-4">Branch</th>
+                <th class="px-6 py-4">Summary</th>
+                <th class="px-6 py-4 text-right">Amount</th>
+              </tr>
+            </thead>
+            <tbody id="reportsTableBody" class="divide-y divide-slate-50">
+              <tr><td colspan="5" class="p-10 text-center text-slate-400 font-bold">Loading local reports...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="demo-db.js"></script>
+  <script>
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+    let activeBranchId = localStorage.getItem('activeBranchId') || 'all';
+    let activeTab = 'all';
+    let branchMap = {};
+    let bills = [], expenses = [];
+
+    auth.onAuthStateChanged((user) => {
+      if (!user) window.location.href = "login.html";
+      else { document.body.style.display = "flex"; initReportsPage(); }
+    });
+
+    function initReportsPage() {
+      db.collection("branches").onSnapshot(snap => {
+        const sel = document.getElementById('branchSelector');
+        const currentVal = sel.value;
+        sel.innerHTML = '<option value="all">Global (All Branches)</option>';
+        snap.forEach(doc => {
+          branchMap[doc.id] = doc.data().name;
+          sel.innerHTML += `<option value="${doc.id}" ${currentVal === doc.id ? 'selected' : ''}>${doc.data().name}</option>`;
+        });
+        renderReports();
+      });
+
+      db.collection("billings").onSnapshot(snap => {
+        bills = [];
+        snap.forEach(d => bills.push(d.data()));
+        renderReports();
+      });
+
+      db.collection("expenses").onSnapshot(snap => {
+        expenses = [];
+        snap.forEach(d => expenses.push(d.data()));
+        renderReports();
+      });
+
+      document.getElementById('branchSelector').addEventListener('change', (e) => {
+        activeBranchId = e.target.value;
+        localStorage.setItem('activeBranchId', activeBranchId);
+        renderReports();
+      });
+
+      document.getElementById('repSearch').addEventListener('input', renderReports);
+    }
+
+    window.setTab = (tab) => {
+      activeTab = tab;
+      ['all', 'bills', 'expenses'].forEach(k => {
+        const btn = document.getElementById('tab-' + k);
+        btn.className = k === tab
+          ? "px-4 py-2 rounded-lg text-xs font-bold bg-primary text-white"
+          : "px-4 py-2 rounded-lg text-xs font-bold text-slate-500 hover:bg-slate-50";
+      });
+      renderReports();
+    };
+
+    function renderReports() {
+      const term = document.getElementById('repSearch').value.toLowerCase().trim();
+      const sBills = activeBranchId === 'all' ? bills : bills.filter(b => b.branchId === activeBranchId);
+      const sExp = activeBranchId === 'all' ? expenses : expenses.filter(e => e.branchId === activeBranchId);
+
+      const rev = sBills.reduce((a, b) => a + (parseFloat(b.total) || 0), 0);
+      const exp = sExp.reduce((a, e) => a + (parseFloat(e.amount) || 0), 0);
+
+      document.getElementById('repTotalRev').innerText = '₹' + rev.toLocaleString();
+      document.getElementById('repTotalExp').innerText = '₹' + exp.toLocaleString();
+      document.getElementById('repNet').innerText = '₹' + (rev - exp).toLocaleString();
+
+      let rows = [];
+      if (activeTab === 'all' || activeTab === 'bills') {
+        rows.push(...sBills.map(b => ({
+          date: b.date || '',
+          kind: 'Invoice',
+          branch: branchMap[b.branchId] || b.branchId || 'Branch',
+          summary: `${b.patientName || 'Patient'} (${(b.services || []).join(', ')})`,
+          amount: parseFloat(b.total) || 0,
+          credit: true
+        })));
+      }
+      if (activeTab === 'all' || activeTab === 'expenses') {
+        rows.push(...sExp.map(e => ({
+          date: e.date || '',
+          kind: e.category || 'Expense',
+          branch: branchMap[e.branchId] || e.branchId || 'Branch',
+          summary: e.description || '--',
+          amount: parseFloat(e.amount) || 0,
+          credit: false
+        })));
+      }
+
+      if (term) {
+        rows = rows.filter(r =>
+          r.date.toLowerCase().includes(term) ||
+          r.kind.toLowerCase().includes(term) ||
+          r.summary.toLowerCase().includes(term)
+        );
+      }
+
+      rows.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+      const tbody = document.getElementById('reportsTableBody');
+      tbody.innerHTML = '';
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="p-10 text-center text-slate-400 font-bold italic">No matching records found.</td></tr>`;
+        return;
+      }
+
+      rows.forEach(r => {
+        tbody.innerHTML += `
+          <tr class="hover:bg-slate-50">
+            <td class="px-6 py-4 text-xs font-bold text-slate-500">${r.date}</td>
+            <td class="px-6 py-4"><span class="px-2.5 py-1 rounded-full text-[10px] font-black uppercase ${r.credit ? 'bg-green-50 text-green-700' : 'bg-red-50 text-red-600'}">${r.kind}</span></td>
+            <td class="px-6 py-4 text-xs font-extrabold text-primary uppercase">${r.branch}</td>
+            <td class="px-6 py-4 text-xs font-bold text-slate-700">${r.summary}</td>
+            <td class="px-6 py-4 text-right font-black text-sm ${r.credit ? 'text-green-700' : 'text-red-600'}">${r.credit ? '+' : '-'}₹${r.amount.toLocaleString()}</td>
+          </tr>`;
+      });
+    }
+
+    document.getElementById('logoutBtn').onclick = () => auth.signOut().then(() => window.location.href = "login.html");
+  </script>
+</body>
+</html>

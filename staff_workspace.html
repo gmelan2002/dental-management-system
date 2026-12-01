@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Staff Workspace | Dr. VJ DENTAL STUDIO (Local Demo)</title>
+  <link rel="icon" type="image/x-icon" href="https://img.icons8.com/color/48/tooth.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { "primary": "#004d6a", "primary-container": "#00668b", "surface": "#f8f9fa" },
+          fontFamily: { "body": ["Manrope"] }
+        }
+      }
+    }
+  </script>
+  <style>
+    @media (max-width: 480px) { input, select, textarea, button { font-size: 16px !important; } }
+  </style>
+</head>
+<body class="bg-surface font-body text-slate-900 flex min-h-screen" style="display: none;">
+  <aside class="w-64 bg-white border-r border-slate-200 flex-col hidden md:flex shrink-0">
+    <div class="p-6 border-b border-slate-100 font-extrabold text-xl text-primary leading-tight">
+      <span class="material-symbols-outlined align-middle">dentistry</span> VJ DENTAL
+    </div>
+    <nav class="flex-1 p-4 space-y-2 overflow-y-auto">
+      <a href="staff_workspace.html" class="flex items-center gap-3 px-4 py-3 bg-primary text-white rounded-xl shadow-md font-bold">
+        <span class="material-symbols-outlined">work</span> Staff Workspace
+      </a>
+      <a href="dashboard.html" class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 rounded-xl transition-all">
+        <span class="material-symbols-outlined">dashboard</span> Clinic Dashboard
+      </a>
+      <a href="calendar.html" class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 rounded-xl transition-all">
+        <span class="material-symbols-outlined">calendar_month</span> Appointments
+      </a>
+      <a href="leads.html" class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 rounded-xl transition-all">
+        <span class="material-symbols-outlined">headset_mic</span> Leads (CRM)
+      </a>
+      <a href="attendance.html" class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 rounded-xl transition-all">
+        <span class="material-symbols-outlined">fingerprint</span> Attendance
+      </a>
+      <a href="staff_daily_summary.html" class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 rounded-xl transition-all">
+        <span class="material-symbols-outlined">summarize</span> EOD Summary
+      </a>
+    </nav>
+    <div class="p-4 border-t border-slate-100">
+      <button id="logoutBtn" class="flex items-center gap-3 px-4 py-3 text-red-500 hover:bg-red-50 w-full rounded-xl font-bold transition-all">
+        <span class="material-symbols-outlined">logout</span> Logout
+      </button>
+    </div>
+  </aside>
+
+  <main class="flex-1 flex flex-col h-screen overflow-y-auto w-full relative">
+    <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-4 md:px-8 sticky top-0 z-20 gap-3">
+      <div class="flex items-center gap-3">
+        <a href="dashboard.html" class="text-slate-400 hover:text-primary transition-all md:hidden">
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </a>
+        <h1 class="text-base md:text-xl font-bold uppercase tracking-tight">Frontdesk &amp; Staff Desk</h1>
+        <div class="flex items-center gap-1.5 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-100">
+          <span class="material-symbols-outlined text-[16px] text-primary">location_on</span>
+          <select id="branchSelector" class="bg-transparent border-none outline-none text-xs font-bold text-slate-700 cursor-pointer">
+            <option value="all">Global (All Branches)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a href="patient_registration.html" class="bg-primary text-white px-4 py-2 rounded-xl text-xs font-extrabold shadow-md flex items-center gap-1">
+          <span class="material-symbols-outlined text-[16px]">person_add</span> New Patient
+        </a>
+      </div>
+    </header>
+
+    <div class="p-4 md:p-8 space-y-8">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6">
+        <div class="bg-white p-6 rounded-[2rem] border border-slate-200 shadow-sm">
+          <p class="text-slate-400 text-xs font-bold uppercase">Today's Appointments</p>
+          <h2 class="text-3xl font-black text-primary mt-1" id="wsTodayApts">0</h2>
+        </div>
+        <div class="bg-white p-6 rounded-[2rem] border border-slate-200 shadow-sm">
+          <p class="text-slate-400 text-xs font-bold uppercase">Pending Follow-ups</p>
+          <h2 class="text-3xl font-black text-orange-500 mt-1" id="wsPendingLeads">0</h2>
+        </div>
+        <div class="bg-white p-6 rounded-[2rem] border border-slate-200 shadow-sm">
+          <p class="text-slate-400 text-xs font-bold uppercase">Lab Submissions</p>
+          <h2 class="text-3xl font-black text-slate-800 mt-1" id="wsLabCount">0</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
+        <!-- Today's Queue -->
+        <div class="bg-white rounded-[2rem] border border-slate-200 shadow-sm overflow-hidden">
+          <div class="p-6 border-b border-slate-100 bg-slate-50/50 flex justify-between items-center">
+            <h3 class="font-black text-slate-800 text-sm uppercase tracking-wider">Today's Patient Queue</h3>
+            <a href="calendar.html" class="text-xs font-extrabold text-primary hover:underline">Full Calendar</a>
+          </div>
+          <div id="wsQueueBox" class="p-6 space-y-3">
+            <p class="text-xs font-bold text-slate-400">Loading queue...</p>
+          </div>
+        </div>
+
+        <!-- Quick Tasks & Shortcuts -->
+        <div class="bg-white rounded-[2rem] border border-slate-200 shadow-sm p-6 md:p-8 space-y-5">
+          <h3 class="font-black text-slate-800 text-sm uppercase tracking-wider">Daily Shift Checklist</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <a href="attendance.html" class="p-4 rounded-2xl bg-slate-50 hover:bg-blue-50/60 border border-slate-100 flex items-center gap-3 transition-all">
+              <span class="material-symbols-outlined text-primary">fingerprint</span>
+              <span class="text-xs font-extrabold text-slate-700">Mark Attendance</span>
+            </a>
+            <a href="leads.html" class="p-4 rounded-2xl bg-slate-50 hover:bg-blue-50/60 border border-slate-100 flex items-center gap-3 transition-all">
+              <span class="material-symbols-outlined text-primary">headset_mic</span>
+              <span class="text-xs font-extrabold text-slate-700">Lead Follow-ups</span>
+            </a>
+            <a href="billing.html" class="p-4 rounded-2xl bg-slate-50 hover:bg-blue-50/60 border border-slate-100 flex items-center gap-3 transition-all">
+              <span class="material-symbols-outlined text-primary">payments</span>
+              <span class="text-xs font-extrabold text-slate-700">Generate Invoice</span>
+            </a>
+            <a href="staff_daily_summary.html" class="p-4 rounded-2xl bg-slate-50 hover:bg-blue-50/60 border border-slate-100 flex items-center gap-3 transition-all">
+              <span class="material-symbols-outlined text-primary">summarize</span>
+              <span class="text-xs font-extrabold text-slate-700">Submit EOD Summary</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="demo-db.js"></script>
+  <script>
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+    let activeBranchId = localStorage.getItem('activeBranchId') || 'all';
+    let apts = [], leads = [], orders = [];
+
+    auth.onAuthStateChanged((user) => {
+      if (!user) window.location.href = "login.html";
+      else { document.body.style.display = "flex"; initWorkspace(); }
+    });
+
+    function initWorkspace() {
+      db.collection("branches").onSnapshot(snap => {
+        const sel = document.getElementById('branchSelector');
+        const currentVal = sel.value;
+        sel.innerHTML = '<option value="all">Global (All Branches)</option>';
+        snap.forEach(doc => {
+          sel.innerHTML += `<option value="${doc.id}" ${currentVal === doc.id ? 'selected' : ''}>${doc.data().name}</option>`;
+        });
+        renderWorkspace();
+      });
+
+      db.collection("appointments").onSnapshot(snap => {
+        apts = [];
+        snap.forEach(d => apts.push({ id: d.id, ...d.data() }));
+        renderWorkspace();
+      });
+
+      db.collection("leads").onSnapshot(snap => {
+        leads = [];
+        snap.forEach(d => leads.push({ id: d.id, ...d.data() }));
+        renderWorkspace();
+      });
+
+      db.collection("case_submissions").onSnapshot(snap => {
+        orders = [];
+        snap.forEach(d => orders.push({ id: d.id, ...d.data() }));
+        renderWorkspace();
+      });
+
+      document.getElementById('branchSelector').addEventListener('change', (e) => {
+        activeBranchId = e.target.value;
+        localStorage.setItem('activeBranchId', activeBranchId);
+        renderWorkspace();
+      });
+    }
+
+    function renderWorkspace() {
+      const todayStr = new Date().toISOString().split('T')[0];
+      const inBranch = (item) => activeBranchId === 'all' || item.branchId === activeBranchId;
+
+      const todayApts = apts.filter(a => inBranch(a) && a.date === todayStr);
+      const pendingLeads = leads.filter(l => inBranch(l) && ((l.status || 'Pending') === 'Pending' || l.status === 'RNR'));
+      const scopedOrders = orders.filter(inBranch);
+
+      document.getElementById('wsTodayApts').innerText = todayApts.length;
+      document.getElementById('wsPendingLeads').innerText = pendingLeads.length;
+      document.getElementById('wsLabCount').innerText = scopedOrders.length;
+
+      const qBox = document.getElementById('wsQueueBox');
+      if (todayApts.length === 0) {
+        qBox.innerHTML = '<p class="text-xs font-bold text-slate-400 italic">No appointments scheduled for today.</p>';
+        return;
+      }
+      qBox.innerHTML = '';
+      todayApts.sort((a, b) => (a.time > b.time ? 1 : -1)).forEach(a => {
+        qBox.innerHTML += `
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 flex justify-between items-center gap-3">
+            <div>
+              <p class="text-xs font-black text-slate-800">${a.patientName || ''}</p>
+              <p class="text-[11px] font-bold text-primary">${a.time || '--'} • ${a.patientPhone || ''}</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-white border border-slate-200 text-[10px] font-black uppercase text-slate-600">${a.status || 'Pending'}</span>
+          </div>`;
+      });
+    }
+
+    document.getElementById('logoutBtn').onclick = () => auth.signOut().then(() => window.location.href = "login.html");
+  </script>
+</body>
+</html>

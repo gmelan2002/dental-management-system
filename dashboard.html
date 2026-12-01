@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Dashboard | Dr. VJ DENTAL STUDIO (Local Demo)</title>
+  <link rel="icon" type="image/x-icon" href="https://img.icons8.com/color/48/tooth.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { "primary": "#004d6a", "primary-container": "#00668b", "surface": "#f8f9fa" },
+          fontFamily: { "body": ["Manrope"] }
+        }
+      }
+    }
+  </script>
+  <style>
+    @keyframes bounce-short { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+    .animate-bounce-short { animation: bounce-short 2s infinite; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-surface font-body text-slate-900 flex min-h-screen" style="display: none;">
+  <aside class="w-64 bg-white border-r border-slate-200 flex-col hidden md:flex shrink-0">
+    <div class="p-6 border-b border-slate-100 font-extrabold text-xl text-primary leading-tight">
+      <span class="material-symbols-outlined align-middle">dentistry</span> VJ DENTAL
+    </div>
+    <nav class="flex-1 p-4 space-y-2 overflow-y-auto">
+      <a href="dashboard.html" class="flex items-center gap-3 px-4 py-3 bg-primary text-white rounded-xl shadow-md">
+        <span class="material-symbols-outlined">dashboard</span> Dashboard
+      </a>
+      <a href="calendar.html" class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 rounded-xl transition-all">
+        <span class="material-symbols-outlined">calendar_month</span> Appointments
+      </a>
+      <a href="billing.html" class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 rounded-xl transition-all">
+        <span class="material-symbols-outlined">payments</span> Billing
+      </a>
+      <a href="leads.html" class="flex items-center justify-between px-4 py-3 text-slate-600 hover:bg-slate-50 rounded-xl transition-all font-bold relative">
+        <div class="flex items-center gap-3"><span class="material-symbols-outlined">headset_mic</span> Leads (CRM)</div>
+        <span id="leadsRedDotNav" class="flex h-3 w-3 relative hidden">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-3 w-3 bg-red-500 shadow-sm shadow-red-500"></span>
+        </span>
+      </a>
+      <a href="aligner.html" class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 rounded-xl transition-all">
+        <span class="material-symbols-outlined">auto_fix_high</span> Aligner Tracker
+      </a>
+      <div class="relative">
+        <button id="alignerReminderBtn" class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 w-full rounded-xl transition-all font-bold text-left">
+          <span class="material-symbols-outlined">notifications</span> Reminders
+          <span id="reminderDot" class="absolute left-7 top-3 w-2.5 h-2.5 bg-red-500 border-2 border-white rounded-full hidden animate-pulse"></span>
+        </button>
+      </div>
+      <div class="mt-8">
+        <p class="px-6 text-xs font-black text-slate-400 uppercase tracking-wider mb-4">Support & Legal</p>
+        <div class="space-y-2">
+          <a href="faq.html" class="flex items-center gap-3 px-4 py-3 text-slate-600 font-bold rounded-2xl hover:bg-blue-50 hover:text-primary transition-all">
+            <span class="material-symbols-outlined">help</span> FAQ
+          </a>
+          <a href="contact.html" class="flex items-center gap-3 px-4 py-3 text-slate-600 font-bold rounded-2xl hover:bg-blue-50 hover:text-primary transition-all">
+            <span class="material-symbols-outlined">support_agent</span> Contact Us
+          </a>
+        </div>
+      </div>
+    </nav>
+    <div class="p-4 border-t border-slate-100">
+      <button id="logoutBtn" class="flex items-center gap-3 px-4 py-3 text-red-500 hover:bg-red-50 w-full rounded-xl font-bold transition-all">
+        <span class="material-symbols-outlined">logout</span> Logout
+      </button>
+    </div>
+  </aside>
+
+  <main class="flex-1 flex flex-col h-screen overflow-y-auto w-full relative">
+    <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-8 sticky top-0 z-20">
+      <div class="flex items-center gap-4">
+        <h1 class="text-xl font-bold uppercase tracking-tight hidden lg:block">Dashboard (Local Demo)</h1>
+        <div class="flex items-center gap-2 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-100">
+          <span class="material-symbols-outlined text-[18px] text-primary">location_on</span>
+          <select id="branchSelector" class="bg-transparent border-none outline-none text-xs font-bold text-slate-700 cursor-pointer">
+            <option value="all">Global (All Branches)</option>
+          </select>
+        </div>
+      </div>
+      <div class="flex-1 max-w-xl mx-8 relative hidden md:block">
+        <span class="material-symbols-outlined absolute left-4 top-2 text-slate-400">search</span>
+        <input type="text" id="globalSearchInput" placeholder="Quick Find: Name or Mobile..." class="w-full pl-12 pr-4 py-2 bg-slate-50 border border-slate-100 rounded-xl outline-none focus:ring-2 focus:ring-primary text-sm font-bold transition-all">
+        <div id="globalSearchResults" class="absolute top-full left-0 right-0 mt-2 bg-white rounded-2xl shadow-xl border border-slate-100 hidden z-50 max-h-80 overflow-y-auto"></div>
+      </div>
+      <div class="flex items-center gap-6">
+        <button id="profileBtn" class="w-10 h-10 bg-primary text-white rounded-full font-bold shadow-md hover:scale-105 transition-all">VJ</button>
+      </div>
+    </header>
+
+    <div class="p-8 space-y-8 flex-1">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+          <p class="text-slate-400 text-xs font-bold uppercase mb-1">Total Patients</p>
+          <h2 class="text-3xl font-extrabold text-slate-800" id="totalPatients">0</h2>
+        </div>
+        <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+          <p class="text-slate-400 text-xs font-bold uppercase mb-1" id="lblAptCount">Today's Apt.</p>
+          <h2 class="text-3xl font-extrabold text-primary" id="todayAptCount">0</h2>
+        </div>
+        <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm cursor-pointer hover:shadow-md hover:border-orange-200 group" onclick="document.getElementById('lowStockPreview').classList.toggle('hidden')">
+          <p class="text-slate-400 text-xs font-bold uppercase mb-1 flex justify-between items-center">
+            Stock Alerts <span class="material-symbols-outlined text-[14px] text-orange-400 opacity-0 group-hover:opacity-100 transition-opacity">open_in_full</span>
+          </p>
+          <h2 class="text-3xl font-extrabold text-orange-500" id="lowStock">0</h2>
+        </div>
+        <div class="bg-primary p-6 rounded-3xl shadow-lg">
+          <p class="text-white/60 text-xs font-bold uppercase mb-1" id="lblRevCount">Daily Revenue</p>
+          <h2 class="text-2xl font-extrabold text-white" id="dailyRev">₹0</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-2 bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+          <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row justify-between items-center gap-4 bg-slate-50/50">
+            <div class="flex items-center gap-3">
+              <h3 class="font-extrabold text-lg text-slate-800" id="scheduleDateDisplay">Today's Schedule</h3>
+              <span id="activeBranchLabel" class="bg-primary/10 text-primary text-[10px] font-bold px-2 py-1 rounded-full uppercase">All Branches</span>
+            </div>
+            <div class="flex items-center bg-slate-200/50 rounded-xl border border-slate-200 p-1">
+              <button onclick="changeDateOffset(-1)" class="px-3 py-1.5 text-[10px] uppercase tracking-wider font-bold text-slate-500 hover:text-primary hover:bg-white rounded-lg transition-all">Yesterday</button>
+              <button onclick="changeDateOffset(0)" id="btnToday" class="px-3 py-1.5 text-[10px] uppercase tracking-wider font-bold text-primary bg-white shadow-sm rounded-lg transition-all">Today</button>
+              <button onclick="changeDateOffset(1)" class="px-3 py-1.5 text-[10px] uppercase tracking-wider font-bold text-slate-500 hover:text-primary hover:bg-white rounded-lg transition-all">Tomorrow</button>
+              <div class="h-4 w-px bg-slate-300 mx-1"></div>
+              <input type="date" id="customDateSelector" onchange="setCustomDate(this.value)" class="bg-transparent text-xs font-bold text-slate-600 outline-none cursor-pointer px-2">
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left">
+              <thead class="text-[10px] uppercase text-slate-400 font-extrabold border-b border-slate-100 bg-white">
+                <tr><th class="p-4">Time</th><th class="p-4">Patient Name</th><th class="p-4">Status</th><th class="p-4 text-center">Actions</th></tr>
+              </thead>
+              <tbody id="todayAptTable" class="divide-y divide-slate-50">
+                <tr><td colspan="4" class="p-10 text-center text-slate-400 font-bold">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="p-4 border-y border-slate-100 flex justify-between items-center bg-green-50/30 mt-auto">
+            <h3 class="font-extrabold text-sm text-green-700 uppercase tracking-wider">Completed</h3>
+          </div>
+          <div class="overflow-x-auto bg-green-50/10">
+            <table class="w-full text-left">
+              <tbody id="completedAptTable" class="divide-y divide-green-50/50">
+                <tr><td colspan="4" class="p-6 text-center text-green-600/50 font-bold italic text-sm">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="space-y-6">
+          <h3 class="font-extrabold text-lg text-slate-800 px-2">Quick Actions</h3>
+          <div class="grid grid-cols-2 gap-4">
+            <a href="billing.html" class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-all text-center flex flex-col items-center justify-center">
+              <span class="material-symbols-outlined text-primary text-[32px]">payments</span>
+              <p class="mt-2 font-bold text-slate-700 text-xs">Billing</p>
+            </a>
+            <a href="expenses.html" class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-all text-center flex flex-col items-center justify-center">
+              <span class="material-symbols-outlined text-primary text-[32px]">account_balance_wallet</span>
+              <p class="mt-2 font-bold text-slate-700 text-xs">Expenses</p>
+            </a>
+          </div>
+          <h3 class="font-extrabold text-lg text-slate-800 px-2 pt-4">Case Submissions</h3>
+          <div class="grid grid-cols-1 gap-3">
+            <a href="lia_submission.html" class="flex items-center justify-between p-6 bg-white border border-slate-100 rounded-[2rem] shadow-sm hover:scale-[1.02] transition-all group">
+              <div class="flex items-center gap-4">
+                <div class="flex items-center justify-center w-12 h-12 text-primary bg-primary/10 rounded-2xl"><span class="material-symbols-outlined">clinical_notes</span></div>
+                <div><h3 class="font-bold text-slate-800">LIA Case</h3><p class="text-xs text-green-500 font-bold">Local Demo Ready</p></div>
+              </div>
+              <span class="material-symbols-outlined text-slate-300 group-hover:text-primary transition-colors">arrow_forward_ios</span>
+            </a>
+            <a href="cdl_submission.html" class="flex items-center justify-between p-6 bg-white border border-slate-100 rounded-[2rem] shadow-sm hover:scale-[1.02] transition-all group">
+              <div class="flex items-center gap-4">
+                <div class="flex items-center justify-center w-12 h-12 text-primary bg-primary/10 rounded-2xl"><span class="material-symbols-outlined">clinical_notes</span></div>
+                <div><h3 class="font-bold text-slate-800">CDL Case</h3><p class="text-xs text-green-500 font-bold">Local Demo Ready</p></div>
+              </div>
+              <span class="material-symbols-outlined text-slate-300 group-hover:text-primary transition-colors">arrow_forward_ios</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="lowStockPreview" class="fixed right-8 top-24 w-80 bg-white rounded-[2rem] shadow-2xl border border-orange-200 hidden z-50 overflow-hidden flex flex-col">
+      <div class="p-5 bg-orange-500 text-white flex justify-between items-center">
+        <div class="flex items-center gap-2"><span class="material-symbols-outlined">warning</span><h3 class="font-extrabold text-sm uppercase tracking-wider">Critical Stock</h3></div>
+        <button onclick="document.getElementById('lowStockPreview').classList.add('hidden')"><span class="material-symbols-outlined text-[18px]">close</span></button>
+      </div>
+      <div id="lowStockItemsList" class="max-h-96 overflow-y-auto p-4 space-y-2 bg-orange-50/50"></div>
+    </div>
+
+    <div id="reminderFloatingBox" class="fixed left-72 top-24 w-80 bg-white rounded-[2rem] shadow-2xl border border-slate-200 hidden z-50 overflow-hidden flex flex-col">
+      <div class="p-5 bg-primary text-white flex justify-between items-center">
+        <div class="flex items-center gap-2"><span class="material-symbols-outlined">alarm</span><h3 class="font-extrabold text-sm uppercase tracking-wider">Due for Change</h3></div>
+        <button onclick="document.getElementById('reminderFloatingBox').classList.add('hidden')"><span class="material-symbols-outlined text-[18px]">close</span></button>
+      </div>
+      <div id="reminderListContainer" class="max-h-96 overflow-y-auto p-4 space-y-3 bg-slate-50/50"></div>
+    </div>
+  </main>
+
+  <script src="demo-db.js"></script>
+  <script>
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+    let globalUnsubscribes = [];
+    let dateUnsubscribes = [];
+    let activeBranchId = localStorage.getItem('activeBranchId') || 'all';
+    let branchMap = {};
+    let allPatientsArray = [];
+    let selectedDateObj = new Date();
+
+    function formatDateForDB(dObj) {
+      return `${dObj.getFullYear()}-${String(dObj.getMonth() + 1).padStart(2, '0')}-${String(dObj.getDate()).padStart(2, '0')}`;
+    }
+
+    auth.onAuthStateChanged((user) => {
+      if (!user) window.location.href = "login.html";
+      else { document.body.style.display = "flex"; initApp(); }
+    });
+
+    function initApp() {
+      document.getElementById('alignerReminderBtn').onclick = () => {
+        document.getElementById('reminderFloatingBox').classList.toggle('hidden');
+      };
+      document.getElementById('customDateSelector').value = formatDateForDB(selectedDateObj);
+
+      db.collection("branches").onSnapshot(snap => {
+        const selector = document.getElementById('branchSelector');
+        selector.innerHTML = '<option value="all">Global (All Branches)</option>';
+        snap.forEach(doc => {
+          branchMap[doc.id] = doc.data().name;
+          selector.innerHTML += `<option value="${doc.id}" ${activeBranchId === doc.id ? 'selected' : ''}>${doc.data().name}</option>`;
+        });
+        updateBranchLabel();
+        loadGlobalData();
+        updateDateUIAndFetch();
+        fetchAllPatientsForSearch();
+      });
+
+      document.getElementById('branchSelector').addEventListener('change', (e) => {
+        activeBranchId = e.target.value;
+        localStorage.setItem('activeBranchId', activeBranchId);
+        updateBranchLabel();
+        loadGlobalData();
+        updateDateUIAndFetch();
+      });
+    }
+
+    function updateBranchLabel() {
+      const selector = document.getElementById('branchSelector');
+      const label = document.getElementById('activeBranchLabel');
+      if (label && selector.options.length > 0) label.innerText = selector.options[selector.selectedIndex].text;
+    }
+
+    window.changeDateOffset = (offset) => {
+      selectedDateObj = new Date();
+      if (offset !== 0) selectedDateObj.setDate(selectedDateObj.getDate() + offset);
+      document.getElementById('customDateSelector').value = formatDateForDB(selectedDateObj);
+      updateDateUIAndFetch();
+    };
+
+    window.setCustomDate = (val) => {
+      if (!val) return;
+      selectedDateObj = new Date(val);
+      updateDateUIAndFetch();
+    };
+
+    function updateDateUIAndFetch() {
+      const dbDate = formatDateForDB(selectedDateObj);
+      const todayDbDate = formatDateForDB(new Date());
+      let title = dbDate === todayDbDate ? "Today's Schedule" : selectedDateObj.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+      document.getElementById('scheduleDateDisplay').innerText = title;
+      loadDateDependentData(dbDate);
+    }
+
+    function getFilteredRef(collectionName) {
+      const ref = db.collection(collectionName);
+      return activeBranchId !== 'all' ? ref.where("branchId", "==", activeBranchId) : ref;
+    }
+
+    function loadGlobalData() {
+      globalUnsubscribes.forEach(u => u());
+      globalUnsubscribes = [];
+
+      globalUnsubscribes.push(getFilteredRef("leads").onSnapshot(snap => {
+        let activeCount = 0;
+        snap.forEach(doc => {
+          const st = doc.data().status || 'Pending';
+          if (st === 'Pending' || st === 'RNR') activeCount++;
+        });
+        document.getElementById('leadsRedDotNav').classList.toggle('hidden', activeCount === 0);
+      }));
+
+      globalUnsubscribes.push(getFilteredRef("patients").onSnapshot(snap => {
+        document.getElementById('totalPatients').innerText = snap.size;
+      }));
+
+      globalUnsubscribes.push(getFilteredRef("inventory").onSnapshot(snap => {
+        let lowCount = 0;
+        const listEl = document.getElementById('lowStockItemsList');
+        listEl.innerHTML = '';
+        snap.forEach(doc => {
+          const item = doc.data();
+          if (item.stock < 10) {
+            lowCount++;
+            listEl.innerHTML += `<div class="flex justify-between items-center bg-white p-3 rounded-xl border border-orange-100"><span class="text-xs font-bold text-slate-700">${item.name}</span><span class="text-[10px] font-black text-red-500 bg-red-50 px-2 py-1 rounded-lg">${item.stock} LEFT</span></div>`;
+          }
+        });
+        document.getElementById('lowStock').innerText = lowCount;
+        if (lowCount === 0) listEl.innerHTML = '<p class="text-center py-10 text-slate-400 font-bold text-xs italic">All stock levels are normal!</p>';
+      }));
+
+      globalUnsubscribes.push(getFilteredRef("aligners").onSnapshot(snap => {
+        const list = document.getElementById('reminderListContainer');
+        const dot = document.getElementById('reminderDot');
+        const todayObj = new Date(); todayObj.setHours(0, 0, 0, 0);
+        list.innerHTML = '';
+        let dueCount = 0;
+        snap.forEach(doc => {
+          const data = doc.data();
+          const start = new Date(data.startDate);
+          const trayCycle = data.currentTray || 1;
+          const nextDate = new Date(start.getTime() + (trayCycle * 14 * 24 * 60 * 60 * 1000));
+          if (todayObj >= nextDate) {
+            dueCount++;
+            list.innerHTML += `<div class="bg-white p-4 rounded-xl border border-slate-100 shadow-sm flex justify-between items-start"><div><p class="font-extrabold text-slate-800 text-xs">${data.patientName}</p><p class="text-[10px] text-orange-500 font-bold uppercase mt-1">Tray #${trayCycle} Due</p></div></div>`;
+          }
+        });
+        dot.classList.toggle('hidden', dueCount === 0);
+        if (dueCount === 0) list.innerHTML = '<p class="text-center py-10 text-slate-400 font-bold text-xs italic">All aligners are up to date!</p>';
+      }));
+    }
+
+    function loadDateDependentData(dateStr) {
+      dateUnsubscribes.forEach(u => u());
+      dateUnsubscribes = [];
+
+      dateUnsubscribes.push(getFilteredRef("appointments").where("date", "==", dateStr).onSnapshot(snap => {
+        document.getElementById('todayAptCount').innerText = snap.size;
+        const activeTable = document.getElementById('todayAptTable');
+        const completedTable = document.getElementById('completedAptTable');
+        activeTable.innerHTML = '';
+        completedTable.innerHTML = '';
+        let apts = [];
+        snap.forEach(doc => apts.push({ id: doc.id, ...doc.data() }));
+        apts.sort((a, b) => a.time > b.time ? 1 : -1);
+        let activeCount = 0, completedCount = 0;
+
+        apts.forEach(a => {
+          const status = a.status || 'Pending';
+          const bc = status === 'Arrived' ? 'bg-blue-50 text-blue-600' : (status === 'Completed' ? 'bg-green-50 text-green-600' : 'bg-slate-50 text-slate-400');
+          const rowHTML = `<tr class="hover:bg-slate-50 transition-colors">
+            <td class="p-4 font-bold text-primary">${a.time}</td>
+            <td class="p-4 font-extrabold text-slate-700">${a.patientName}</td>
+            <td class="p-4"><span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase ${bc}">${status}</span></td>
+            <td class="p-4 text-center flex items-center justify-center gap-2">
+              <button onclick="updateAptStatus('${a.id}', 'Arrived')" class="px-2 py-1 text-xs font-bold text-blue-600 bg-blue-50 rounded-lg">Arrived</button>
+              <button onclick="updateAptStatus('${a.id}', 'Completed')" class="px-2 py-1 text-xs font-bold text-green-600 bg-green-50 rounded-lg">Done</button>
+            </td>
+          </tr>`;
+          if (status === 'Completed') { completedTable.innerHTML += rowHTML; completedCount++; }
+          else { activeTable.innerHTML += rowHTML; activeCount++; }
+        });
+
+        if (activeCount === 0) activeTable.innerHTML = `<tr><td colspan="4" class="p-10 text-center text-slate-400 font-bold italic">No active appointments for ${dateStr}.</td></tr>`;
+        if (completedCount === 0) completedTable.innerHTML = '<tr><td colspan="4" class="p-6 text-center text-green-600/50 font-bold italic text-sm">No completed appointments.</td></tr>';
+      }));
+
+      dateUnsubscribes.push(getFilteredRef("billings").where("date", "==", dateStr).onSnapshot(snap => {
+        let total = 0;
+        snap.forEach(doc => total += parseFloat(doc.data().total || 0));
+        document.getElementById('dailyRev').innerText = '₹' + total.toLocaleString();
+      }));
+    }
+
+    function fetchAllPatientsForSearch() {
+      db.collection("patients").onSnapshot(snap => {
+        allPatientsArray = [];
+        snap.forEach(doc => allPatientsArray.push({ id: doc.id, ...doc.data() }));
+      });
+    }
+
+    window.updateAptStatus = async (id, status) => {
+      await db.collection("appointments").doc(id).update({ status });
+    };
+
+    document.getElementById('logoutBtn').onclick = () => auth.signOut().then(() => window.location.href = "login.html");
+  </script>
+</body>
+</html>

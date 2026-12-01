@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Master Revenues & Reports | VJ DENTAL STUDIO (Local Demo)</title>
+  <link rel="icon" type="image/x-icon" href="https://img.icons8.com/color/48/tooth.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { "primary": "#004d6a", "surface": "#f0f4f8" },
+          fontFamily: { "body": ["Manrope"] }
+        }
+      }
+    }
+  </script>
+  <style>
+    @media print {
+      @page { margin: 1.5cm; }
+      aside, header, .no-print { display: none !important; }
+      body, main { background: #ffffff !important; height: auto !important; overflow: visible !important; }
+    }
+    @media (max-width: 480px) { input, select, button { font-size: 16px !important; } }
+  </style>
+</head>
+<body class="bg-surface font-body text-slate-900 min-h-screen flex" style="display: none;">
+  <aside class="w-64 bg-slate-900 text-white flex-col hidden md:flex transition-all duration-300 shadow-2xl z-20 shrink-0">
+    <div class="h-20 flex items-center px-6 border-b border-slate-800">
+      <span class="material-symbols-outlined text-3xl text-blue-400">admin_panel_settings</span>
+      <span class="ml-3 font-black text-xl tracking-tight">HQ COMMAND</span>
+    </div>
+    <nav class="flex-1 py-6 space-y-1 overflow-y-auto px-4">
+      <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2 px-2">Main Console</p>
+      <a href="dashboard.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all font-bold mb-4">
+        <span class="material-symbols-outlined">monitoring</span> Clinic Dashboard
+      </a>
+      <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2 px-2">Clinical Network</p>
+      <a href="hq_patients.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all font-bold">
+        <span class="material-symbols-outlined">group</span> Patients List
+      </a>
+      <a href="hq_doctors.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all font-bold">
+        <span class="material-symbols-outlined">medical_services</span> Doctors List
+      </a>
+      <a href="hq_daily_summaries.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all font-bold">
+        <span class="material-symbols-outlined">summarize</span> Daily Summaries
+      </a>
+      <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest mt-6 mb-2 px-2">Operations</p>
+      <a href="hq_leads.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all font-bold">
+        <span class="material-symbols-outlined">headset_mic</span> Master CRM
+      </a>
+      <a href="hq_lab_orders.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all font-bold">
+        <span class="material-symbols-outlined">biotech</span> Master Lab Orders
+      </a>
+      <a href="hq_inventory.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all font-bold">
+        <span class="material-symbols-outlined">inventory_2</span> Global Stock
+      </a>
+      <a href="hq_reports.html" class="flex items-center gap-3 px-4 py-3 bg-primary/40 text-blue-300 rounded-xl border border-blue-500/30 font-bold">
+        <span class="material-symbols-outlined">payments</span> Master Revenues
+      </a>
+    </nav>
+    <div class="p-4 border-t border-slate-800 space-y-2">
+      <a href="hq_settings.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white font-bold transition-all">
+        <span class="material-symbols-outlined">settings</span> System Settings
+      </a>
+      <button id="logoutBtn" class="flex items-center gap-3 px-4 py-3 text-red-400 hover:bg-red-500/10 w-full rounded-xl transition-all font-bold">
+        <span class="material-symbols-outlined">logout</span> End Session
+      </button>
+    </div>
+  </aside>
+
+  <main class="flex-1 flex flex-col h-screen overflow-hidden">
+    <header class="h-20 bg-white border-b border-slate-200 px-8 flex items-center justify-between sticky top-0 z-10 shadow-sm">
+      <div>
+        <h1 class="text-2xl font-black text-slate-800 tracking-tight">Master Revenues & Reports</h1>
+        <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mt-1">Financial Summary & Ledger (Local Demo)</p>
+      </div>
+      <div class="flex items-center gap-6">
+        <div class="flex items-center gap-2 bg-slate-50 px-4 py-2 rounded-xl border border-slate-200 shadow-sm no-print">
+          <span class="material-symbols-outlined text-[20px] text-primary">public</span>
+          <select id="branchSelector" class="bg-transparent border-none outline-none text-sm font-black text-slate-800 cursor-pointer">
+            <option value="global">GLOBAL (ALL BRANCHES)</option>
+          </select>
+        </div>
+        <div class="w-10 h-10 bg-slate-900 text-white rounded-full flex items-center justify-center font-bold border-2 border-primary shadow-lg" id="adminAvatar">VJ</div>
+      </div>
+    </header>
+
+    <div class="flex-1 overflow-y-auto p-8 bg-slate-50/50 space-y-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white p-6 rounded-[2rem] border border-slate-200 shadow-sm">
+          <p class="text-slate-400 text-[10px] font-black uppercase tracking-widest mb-1">Total Billing Revenue</p>
+          <h2 class="text-3xl font-black text-green-600" id="metricRevenue">₹0</h2>
+        </div>
+        <div class="bg-white p-6 rounded-[2rem] border border-slate-200 shadow-sm">
+          <p class="text-slate-400 text-[10px] font-black uppercase tracking-widest mb-1">Total Expenses</p>
+          <h2 class="text-3xl font-black text-red-600" id="metricExpense">₹0</h2>
+        </div>
+        <div class="bg-primary text-white p-6 rounded-[2rem] shadow-lg">
+          <p class="text-white/70 text-[10px] font-black uppercase tracking-widest mb-1">Net Balance</p>
+          <h2 class="text-3xl font-black" id="metricNet">₹0</h2>
+        </div>
+      </div>
+
+      <div class="flex flex-col md:flex-row gap-4 justify-between items-stretch md:items-center no-print">
+        <div class="flex flex-wrap gap-3 items-center">
+          <input type="month" id="monthFilter" class="px-4 py-3 bg-white border border-slate-200 rounded-2xl font-bold text-sm text-slate-700 outline-none focus:ring-2 focus:ring-primary">
+          <button onclick="clearMonthFilter()" class="px-4 py-3 bg-white border border-slate-200 rounded-2xl font-bold text-xs text-slate-600 hover:bg-slate-50">All Dates</button>
+        </div>
+        <div class="flex gap-3">
+          <button onclick="exportFinancialCsv()" class="bg-white border border-slate-200 text-slate-700 px-5 py-3 rounded-2xl font-bold text-xs flex items-center gap-2 hover:bg-slate-50">
+            <span class="material-symbols-outlined text-[18px]">download</span> Export CSV
+          </button>
+          <button onclick="window.print()" class="bg-primary text-white px-5 py-3 rounded-2xl font-bold text-xs shadow-lg flex items-center gap-2">
+            <span class="material-symbols-outlined text-[18px]">print</span> Print Report
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-[2.5rem] border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[700px]">
+            <thead class="bg-slate-50/80 border-b border-slate-100">
+              <tr>
+                <th class="p-5 text-[10px] font-black text-slate-400 uppercase tracking-widest">Date</th>
+                <th class="p-5 text-[10px] font-black text-slate-400 uppercase tracking-widest">Type</th>
+                <th class="p-5 text-[10px] font-black text-slate-400 uppercase tracking-widest">Branch</th>
+                <th class="p-5 text-[10px] font-black text-slate-400 uppercase tracking-widest">Details</th>
+                <th class="p-5 text-[10px] font-black text-slate-400 uppercase tracking-widest text-right">Amount</th>
+              </tr>
+            </thead>
+            <tbody id="ledgerTableBody" class="divide-y divide-slate-50">
+              <tr><td colspan="5" class="p-10 text-center text-slate-400 font-bold italic">Loading local financial report...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="demo-db.js"></script>
+  <script>
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+    let activeFilter = 'global';
+    let branchMap = {};
+    let allBills = [];
+    let allExpenses = [];
+    let currentRows = [];
+
+    auth.onAuthStateChanged(async (user) => {
+      if (!user) window.location.href = "login.html";
+      else {
+        document.body.style.display = "flex";
+        const userDoc = await db.collection("users").doc(user.uid).get();
+        if (userDoc.exists && userDoc.data().name) {
+          document.getElementById('adminAvatar').innerText = userDoc.data().name.substring(0, 2).toUpperCase();
+        }
+        initReports();
+      }
+    });
+
+    function initReports() {
+      db.collection("branches").onSnapshot(snap => {
+        const sel = document.getElementById('branchSelector');
+        const currentVal = sel.value;
+        sel.innerHTML = '<option value="global">GLOBAL (ALL BRANCHES)</option>';
+        snap.forEach(doc => {
+          branchMap[doc.id] = doc.data().name;
+          sel.innerHTML += `<option value="${doc.id}" ${currentVal === doc.id ? 'selected' : ''}>${doc.data().name.toUpperCase()}</option>`;
+        });
+        renderReport();
+      });
+
+      db.collection("billings").onSnapshot(snap => {
+        allBills = [];
+        snap.forEach(doc => allBills.push({ id: doc.id, ...doc.data() }));
+        renderReport();
+      });
+
+      db.collection("expenses").onSnapshot(snap => {
+        allExpenses = [];
+        snap.forEach(doc => allExpenses.push({ id: doc.id, ...doc.data() }));
+        renderReport();
+      });
+
+      document.getElementById('branchSelector').addEventListener('change', (e) => {
+        activeFilter = e.target.value;
+        renderReport();
+      });
+
+      document.getElementById('monthFilter').addEventListener('change', renderReport);
+    }
+
+    window.clearMonthFilter = () => {
+      document.getElementById('monthFilter').value = '';
+      renderReport();
+    };
+
+    function renderReport() {
+      const monthVal = document.getElementById('monthFilter').value;
+      const matchesScope = (item) => {
+        if (activeFilter !== 'global' && item.branchId !== activeFilter) return false;
+        if (monthVal && (!item.date || !item.date.startsWith(monthVal))) return false;
+        return true;
+      };
+
+      const filteredBills = allBills.filter(matchesScope);
+      const filteredExp = allExpenses.filter(matchesScope);
+
+      const totalRev = filteredBills.reduce((acc, b) => acc + (parseFloat(b.total) || 0), 0);
+      const totalExp = filteredExp.reduce((acc, e) => acc + (parseFloat(e.amount) || 0), 0);
+      const netBal = totalRev - totalExp;
+
+      document.getElementById('metricRevenue').innerText = '₹' + totalRev.toLocaleString();
+      document.getElementById('metricExpense').innerText = '₹' + totalExp.toLocaleString();
+      document.getElementById('metricNet').innerText = '₹' + netBal.toLocaleString();
+
+      currentRows = [
+        ...filteredBills.map(b => ({
+          date: b.date || '',
+          type: 'Revenue (Invoice)',
+          branch: branchMap[b.branchId] || b.branchId || 'Branch',
+          details: `${b.patientName || 'Patient'} — ${(b.services || []).join(', ')}`,
+          amount: parseFloat(b.total) || 0,
+          isCredit: true
+        })),
+        ...filteredExp.map(e => ({
+          date: e.date || '',
+          type: 'Expense',
+          branch: branchMap[e.branchId] || e.branchId || 'Branch',
+          details: `${e.category || 'General'} — ${e.description || ''}`,
+          amount: parseFloat(e.amount) || 0,
+          isCredit: false
+        }))
+      ].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+      const tbody = document.getElementById('ledgerTableBody');
+      tbody.innerHTML = '';
+      if (currentRows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="p-10 text-center text-slate-400 font-bold italic">No financial entries found for this filter.</td></tr>`;
+        return;
+      }
+
+      currentRows.forEach(r => {
+        const badge = r.isCredit
+          ? '<span class="px-3 py-1 rounded-full text-[10px] font-black uppercase bg-green-50 text-green-700 border border-green-100">Revenue</span>'
+          : '<span class="px-3 py-1 rounded-full text-[10px] font-black uppercase bg-red-50 text-red-600 border border-red-100">Expense</span>';
+
+        tbody.innerHTML += `
+          <tr class="hover:bg-slate-50 transition-colors">
+            <td class="p-5 text-xs font-bold text-slate-500">${r.date}</td>
+            <td class="p-5">${badge}</td>
+            <td class="p-5 text-xs font-extrabold text-primary uppercase">${r.branch}</td>
+            <td class="p-5 text-xs font-bold text-slate-700">${r.details}</td>
+            <td class="p-5 text-right font-black text-sm ${r.isCredit ? 'text-green-700' : 'text-red-600'}">${r.isCredit ? '+' : '-'}₹${r.amount.toLocaleString()}</td>
+          </tr>`;
+      });
+    }
+
+    window.exportFinancialCsv = () => {
+      if (!currentRows.length) return alert("No rows to export.");
+      const lines = ["Date,Type,Branch,Details,Amount"];
+      currentRows.forEach(r => {
+        lines.push(`"${r.date}","${r.type}","${r.branch}","${r.details.replace(/"/g, '""')}",${r.isCredit ? r.amount : -r.amount}`);
+      });
+      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "hq-financial-report-demo.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+
+    document.getElementById('logoutBtn').onclick = () => auth.signOut().then(() => {
+      localStorage.removeItem('portalRole');
+      window.location.href = "index.html";
+    });
+  </script>
+</body>
+</html>

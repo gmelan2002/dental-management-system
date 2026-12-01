@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Master CRM | VJ DENTAL STUDIO (Local Demo)</title>
+  <link rel="icon" type="image/x-icon" href="https://img.icons8.com/color/48/tooth.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { "primary": "#004d6a", "surface": "#f0f4f8" },
+          fontFamily: { "body": ["Manrope"] }
+        }
+      }
+    }
+  </script>
+  <style>
+    @media (max-width: 480px) { input, select, textarea, button { font-size: 16px !important; } }
+  </style>
+</head>
+<body class="bg-surface font-body text-slate-900 min-h-screen flex" style="display: none;">
+  <aside class="w-64 bg-slate-900 text-white flex-col hidden md:flex transition-all duration-300 shadow-2xl z-20 shrink-0">
+    <div class="h-20 flex items-center px-6 border-b border-slate-800">
+      <span class="material-symbols-outlined text-3xl text-blue-400">admin_panel_settings</span>
+      <span class="ml-3 font-black text-xl tracking-tight">HQ COMMAND</span>
+    </div>
+    <nav class="flex-1 py-6 space-y-1 overflow-y-auto px-4">
+      <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2 px-2">Main Console</p>
+      <a href="dashboard.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all font-bold mb-4">
+        <span class="material-symbols-outlined">monitoring</span> Clinic Dashboard
+      </a>
+      <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2 px-2">Clinical Network</p>
+      <a href="hq_doctors.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all font-bold">
+        <span class="material-symbols-outlined">medical_services</span> Doctors List
+      </a>
+      <a href="hq_daily_summaries.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all font-bold">
+        <span class="material-symbols-outlined">summarize</span> Daily Summaries
+      </a>
+      <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest mt-6 mb-2 px-2">Operations</p>
+      <a href="hq_leads.html" class="flex items-center gap-3 px-4 py-3 bg-primary/40 text-blue-300 rounded-xl border border-blue-500/30 font-bold">
+        <span class="material-symbols-outlined">headset_mic</span> Master CRM
+      </a>
+      <a href="hq_lab_orders.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all font-bold">
+        <span class="material-symbols-outlined">biotech</span> Master Lab Orders
+      </a>
+      <a href="hq_inventory.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all font-bold">
+        <span class="material-symbols-outlined">inventory_2</span> Global Stock
+      </a>
+    </nav>
+    <div class="p-4 border-t border-slate-800 space-y-2">
+      <button id="logoutBtn" class="flex items-center gap-3 px-4 py-3 text-red-400 hover:bg-red-500/10 w-full rounded-xl transition-all font-bold">
+        <span class="material-symbols-outlined">logout</span> End Session
+      </button>
+    </div>
+  </aside>
+
+  <main class="flex-1 flex flex-col h-screen overflow-hidden">
+    <header class="h-20 bg-white border-b border-slate-200 px-8 flex items-center justify-between sticky top-0 z-10 shadow-sm">
+      <div>
+        <h1 class="text-2xl font-black text-slate-800 tracking-tight">Master CRM (Leads)</h1>
+        <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mt-1 flex items-center gap-1">
+          <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> Local Storage Demo Sync
+        </p>
+      </div>
+      <div class="flex items-center gap-6">
+        <div class="flex items-center gap-2 bg-slate-50 px-4 py-2 rounded-xl border border-slate-200 shadow-sm">
+          <span class="material-symbols-outlined text-[20px] text-primary">public</span>
+          <select id="branchSelector" class="bg-transparent border-none outline-none text-sm font-black text-slate-800 cursor-pointer">
+            <option value="global">GLOBAL (ALL BRANCHES)</option>
+          </select>
+        </div>
+        <div class="w-10 h-10 bg-slate-900 text-white rounded-full flex items-center justify-center font-bold border-2 border-primary shadow-lg" id="adminAvatar">VJ</div>
+      </div>
+    </header>
+
+    <div class="flex-1 overflow-y-auto p-8 bg-slate-50/50">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8">
+        <div class="bg-white p-6 rounded-[2rem] border border-slate-200 shadow-sm">
+          <p class="text-slate-400 text-[10px] font-black uppercase tracking-widest mb-1">Total Generated</p>
+          <h2 class="text-3xl font-black text-slate-800" id="metTotal">0</h2>
+        </div>
+        <div class="bg-white p-6 rounded-[2rem] border border-slate-200 shadow-sm">
+          <p class="text-slate-400 text-[10px] font-black uppercase tracking-widest mb-1">Aligner Leads</p>
+          <h2 class="text-3xl font-black text-blue-600" id="metAligner">0</h2>
+        </div>
+        <div class="bg-white p-6 rounded-[2rem] border border-slate-200 shadow-sm">
+          <p class="text-slate-400 text-[10px] font-black uppercase tracking-widest mb-1">Implant Leads</p>
+          <h2 class="text-3xl font-black text-purple-600" id="metImplant">0</h2>
+        </div>
+        <div class="bg-green-50 p-6 rounded-[2rem] border border-green-100 shadow-sm">
+          <p class="text-green-600 text-[10px] font-black uppercase tracking-widest mb-1">Converted (Apt/Visit)</p>
+          <h2 class="text-3xl font-black text-green-700" id="metVisited">0</h2>
+        </div>
+      </div>
+
+      <div class="flex flex-col md:flex-row gap-4 justify-between items-center mb-8">
+        <div class="relative w-full md:w-[400px]">
+          <span class="material-symbols-outlined absolute left-4 top-3.5 text-slate-400">search</span>
+          <input type="text" id="searchInput" placeholder="Search by name, phone or category..." class="w-full pl-12 pr-4 py-4 bg-white border border-slate-200 rounded-[1.5rem] shadow-sm outline-none focus:ring-2 focus:ring-primary font-bold text-sm">
+        </div>
+        <button onclick="document.getElementById('addLeadModal').classList.remove('hidden')" class="bg-slate-900 text-white px-6 py-4 rounded-2xl font-bold flex items-center gap-2 shadow-lg hover:bg-slate-800 transition-all text-sm w-full md:w-auto justify-center">
+          <span class="material-symbols-outlined">person_add</span> Dispatch New Lead
+        </button>
+      </div>
+
+      <div class="bg-white rounded-[2.5rem] border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[750px]">
+            <thead class="bg-slate-50/80 border-b border-slate-100">
+              <tr>
+                <th class="p-5 text-[10px] font-black text-slate-400 uppercase tracking-widest">Date & Source</th>
+                <th class="p-5 text-[10px] font-black text-slate-400 uppercase tracking-widest">Lead Details</th>
+                <th class="p-5 text-[10px] font-black text-slate-400 uppercase tracking-widest">AI Category</th>
+                <th class="p-5 text-[10px] font-black text-slate-400 uppercase tracking-widest">Staff Status</th>
+                <th class="p-5 text-[10px] font-black text-slate-400 uppercase tracking-widest">Live Staff Notes</th>
+              </tr>
+            </thead>
+            <tbody id="leadsTableBody" class="divide-y divide-slate-50">
+              <tr><td colspan="5" class="p-10 text-center text-slate-400 font-bold italic">Loading local leads database...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Lead Modal -->
+    <div id="addLeadModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden flex items-center justify-center z-50 p-4">
+      <div class="bg-white rounded-[2rem] p-8 w-full max-w-lg shadow-2xl relative">
+        <button type="button" onclick="document.getElementById('addLeadModal').classList.add('hidden')" class="absolute top-6 right-6 text-slate-400 hover:text-slate-700 transition-colors">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+        <h2 class="text-2xl font-extrabold text-primary mb-6 flex items-center gap-2">
+          <span class="material-symbols-outlined">campaign</span> Dispatch Lead
+        </h2>
+        <form id="leadForm" class="space-y-4">
+          <input type="text" id="lName" placeholder="Lead Name" class="w-full px-5 py-3.5 bg-slate-50 border border-slate-100 rounded-xl outline-none focus:ring-2 focus:ring-primary font-bold" required>
+          <input type="tel" id="lPhone" placeholder="Mobile Number" class="w-full px-5 py-3.5 bg-slate-50 border border-slate-100 rounded-xl outline-none focus:ring-2 focus:ring-primary font-bold" required>
+          <select id="lSource" class="w-full px-5 py-3.5 bg-slate-50 border border-slate-100 rounded-xl outline-none focus:ring-2 focus:ring-primary font-bold text-slate-600" required>
+            <option value="" disabled selected>Select Source Platform...</option>
+            <option value="Instagram">Instagram</option>
+            <option value="Facebook">Facebook</option>
+            <option value="YouTube">YouTube</option>
+            <option value="WhatsApp">WhatsApp</option>
+            <option value="Google">Google</option>
+            <option value="Other Social Media">Other Social Media</option>
+            <option value="Referral">Referral / Direct</option>
+          </select>
+          <select id="lBranch" class="w-full px-5 py-3.5 bg-slate-50 border border-slate-100 rounded-xl outline-none focus:ring-2 focus:ring-primary font-bold text-slate-600" required>
+            <option value="" disabled selected>Target Branch...</option>
+          </select>
+          <textarea id="lConcern" placeholder="Patient's Main Concern (e.g. Needs clips, front teeth gap, missing teeth)..." rows="3" class="w-full px-5 py-3 bg-slate-50 border border-slate-100 rounded-xl outline-none focus:ring-2 focus:ring-primary font-bold" required></textarea>
+          <button type="submit" id="saveLeadBtn" class="w-full bg-slate-900 text-white font-extrabold py-4 rounded-xl shadow-lg hover:shadow-primary/20 hover:scale-[1.02] transition-all">
+            Send to Staff CRM
+          </button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script src="demo-db.js"></script>
+  <script>
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+    let activeFilter = 'global';
+    let branchMap = {};
+    let allLeads = [];
+    let unsubLeads = null;
+
+    auth.onAuthStateChanged(async (user) => {
+      if (!user) window.location.href = "login.html";
+      else {
+        document.body.style.display = "flex";
+        const userDoc = await db.collection("users").doc(user.uid).get();
+        if (userDoc.exists && userDoc.data().name) {
+          document.getElementById('adminAvatar').innerText = userDoc.data().name.substring(0, 2).toUpperCase();
+        }
+        fetchDynamicBranches();
+      }
+    });
+
+    function fetchDynamicBranches() {
+      db.collection("branches").onSnapshot(snap => {
+        const sSel = document.getElementById('branchSelector');
+        const mSel = document.getElementById('lBranch');
+        const currentVal = sSel.value;
+        sSel.innerHTML = '<option value="global">GLOBAL (ALL BRANCHES)</option>';
+        mSel.innerHTML = '<option value="" disabled selected>Target Branch...</option>';
+        snap.forEach(doc => {
+          branchMap[doc.id] = doc.data().name;
+          sSel.innerHTML += `<option value="${doc.id}" ${currentVal === doc.id ? 'selected' : ''}>${doc.data().name.toUpperCase()}</option>`;
+          mSel.innerHTML += `<option value="${doc.id}">${doc.data().name}</option>`;
+        });
+        loadLeads();
+      });
+    }
+
+    document.getElementById('branchSelector').addEventListener('change', (e) => {
+      activeFilter = e.target.value;
+      loadLeads();
+    });
+
+    function analyzeCategory(text) {
+      const t = (text || '').toLowerCase();
+      if (t.match(/aligner|brace|clip|forward|gap|space|crooked|uneven|smile/)) return 'Aligner';
+      if (t.match(/implant|missing|chewing|remove|replace/)) return 'Implant';
+      return 'General';
+    }
+
+    function loadLeads() {
+      if (unsubLeads) unsubLeads();
+      const ref = activeFilter === 'global'
+        ? db.collection("leads")
+        : db.collection("leads").where("branchId", "==", activeFilter);
+
+      unsubLeads = ref.orderBy("timestamp", "desc").onSnapshot(snap => {
+        allLeads = [];
+        let tot = 0, alg = 0, imp = 0, conv = 0;
+
+        snap.forEach(doc => {
+          const d = doc.data();
+          allLeads.push({ id: doc.id, ...d });
+          tot++;
+          if (d.category === 'Aligner') alg++;
+          if (d.category === 'Implant') imp++;
+          if (d.status === 'Appointed' || d.status === 'Visited') conv++;
+        });
+
+        document.getElementById('metTotal').innerText = tot;
+        document.getElementById('metAligner').innerText = alg;
+        document.getElementById('metImplant').innerText = imp;
+        document.getElementById('metVisited').innerText = conv;
+        renderTable(allLeads);
+      });
+    }
+
+    function renderTable(dataArray) {
+      const tbody = document.getElementById('leadsTableBody');
+      tbody.innerHTML = '';
+      const searchTerm = document.getElementById('searchInput').value.toLowerCase().trim();
+
+      const searchFiltered = dataArray.filter(l =>
+        (l.name && l.name.toLowerCase().includes(searchTerm)) ||
+        (l.phone && l.phone.includes(searchTerm)) ||
+        (l.category && l.category.toLowerCase().includes(searchTerm)) ||
+        (l.status && l.status.toLowerCase().includes(searchTerm))
+      );
+
+      if (searchFiltered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="p-10 text-center text-slate-400 font-bold italic">No leads found.</td></tr>`;
+        return;
+      }
+
+      searchFiltered.forEach(l => {
+        const dateObj = l.timestamp && l.timestamp.toDate ? l.timestamp.toDate() : new Date();
+        const dateStr = `${dateObj.getDate()}/${dateObj.getMonth() + 1}/${dateObj.getFullYear()}`;
+
+        let catColor = 'bg-slate-100 text-slate-600 border-slate-200';
+        if (l.category === 'Aligner') catColor = 'bg-blue-50 text-blue-600 border-blue-200';
+        else if (l.category === 'Implant') catColor = 'bg-purple-50 text-purple-600 border-purple-200';
+
+        const st = l.status || 'Pending';
+        let stStyle = 'bg-slate-100 text-slate-600 border-slate-200';
+        if (st === 'Appointed' || st === 'Visited') stStyle = 'bg-green-50 text-green-700 border-green-200';
+        else if (st === 'Not Interested' || st === 'Cancel') stStyle = 'bg-red-50 text-red-500 border-red-200';
+        else if (st === 'RNR') stStyle = 'bg-orange-50 text-orange-600 border-orange-200';
+        else if (st === 'Repeated') stStyle = 'bg-purple-50 text-purple-600 border-purple-200';
+
+        tbody.innerHTML += `
+          <tr class="hover:bg-slate-50 transition-colors border-b border-slate-50">
+            <td class="p-5">
+              <span class="text-xs font-bold text-slate-500 block mb-1">${dateStr}</span>
+              <span class="px-2 py-0.5 rounded text-[9px] font-black uppercase border bg-slate-50 text-slate-600">${l.source || 'Direct'}</span>
+            </td>
+            <td class="p-5">
+              <div class="font-extrabold text-slate-800 text-sm">${l.name || ''}</div>
+              <div class="font-mono text-xs text-primary font-bold mt-0.5">${l.phone || ''}</div>
+              <div class="text-[9px] text-slate-400 uppercase font-black tracking-widest mt-1">${branchMap[l.branchId] || 'Global'}</div>
+            </td>
+            <td class="p-5">
+              <span class="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider border ${catColor}">${l.category || 'General'}</span>
+            </td>
+            <td class="p-5">
+              <span class="px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider border ${stStyle}">${st}</span>
+            </td>
+            <td class="p-5">
+              <p class="text-xs font-bold text-slate-600 max-w-[200px] whitespace-normal break-words leading-relaxed">${l.notes || '<span class="text-slate-300 italic">No notes added yet.</span>'}</p>
+            </td>
+          </tr>`;
+      });
+    }
+
+    document.getElementById('searchInput').addEventListener('input', () => renderTable(allLeads));
+
+    document.getElementById('leadForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('saveLeadBtn');
+      btn.disabled = true;
+      btn.innerText = "Dispatching...";
+
+      const name = document.getElementById('lName').value;
+      const concern = document.getElementById('lConcern').value;
+
+      await db.collection("leads").add({
+        name,
+        phone: document.getElementById('lPhone').value,
+        source: document.getElementById('lSource').value,
+        branchId: document.getElementById('lBranch').value,
+        concern,
+        category: analyzeCategory(concern),
+        status: 'Pending',
+        notes: 'Lead assigned from HQ (Local Demo).',
+        timestamp: firebase.firestore.FieldValue.serverTimestamp()
+      });
+
+      document.getElementById('addLeadModal').classList.add('hidden');
+      document.getElementById('leadForm').reset();
+      btn.disabled = false;
+      btn.innerText = "Send to Staff CRM";
+    };
+
+    document.getElementById('logoutBtn').onclick = () => auth.signOut().then(() => {
+      localStorage.removeItem('portalRole');
+      window.location.href = "index.html";
+    });
+  </script>
+</body>
+</html>

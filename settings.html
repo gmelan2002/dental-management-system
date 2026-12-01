@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Clinic Settings | Dr. VJ DENTAL STUDIO (Local Demo)</title>
+  <link rel="icon" type="image/x-icon" href="https://img.icons8.com/color/48/tooth.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { "primary": "#004d6a", "primary-container": "#00668b", "surface": "#f8f9fa" },
+          fontFamily: { "body": ["Manrope"] }
+        }
+      }
+    }
+  </script>
+  <style>
+    @media (max-width: 480px) { input, select, button { font-size: 16px !important; } }
+  </style>
+</head>
+<body class="bg-surface font-body text-slate-900 flex min-h-screen" style="display: none;">
+  <aside class="w-64 bg-white border-r border-slate-200 flex-col hidden md:flex shrink-0">
+    <div class="p-6 border-b border-slate-100 font-extrabold text-xl text-primary leading-tight">
+      <span class="material-symbols-outlined align-middle">dentistry</span> VJ DENTAL
+    </div>
+    <nav class="flex-1 p-4 space-y-2 overflow-y-auto">
+      <a href="dashboard.html" class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 rounded-xl transition-all">
+        <span class="material-symbols-outlined">dashboard</span> Dashboard
+      </a>
+      <a href="calendar.html" class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 rounded-xl transition-all">
+        <span class="material-symbols-outlined">calendar_month</span> Appointments
+      </a>
+      <a href="billing.html" class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 rounded-xl transition-all">
+        <span class="material-symbols-outlined">payments</span> Billing
+      </a>
+      <a href="settings.html" class="flex items-center gap-3 px-4 py-3 bg-primary text-white rounded-xl shadow-md font-bold">
+        <span class="material-symbols-outlined">settings</span> Settings
+      </a>
+    </nav>
+    <div class="p-4 border-t border-slate-100">
+      <button id="logoutBtn" class="flex items-center gap-3 px-4 py-3 text-red-500 hover:bg-red-50 w-full rounded-xl font-bold transition-all">
+        <span class="material-symbols-outlined">logout</span> Logout
+      </button>
+    </div>
+  </aside>
+
+  <main class="flex-1 flex flex-col h-screen overflow-y-auto w-full relative">
+    <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-4 md:px-8 sticky top-0 z-20 gap-3">
+      <div class="flex items-center gap-3">
+        <a href="dashboard.html" class="text-slate-400 hover:text-primary transition-all md:hidden">
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </a>
+        <h1 class="text-base md:text-xl font-bold uppercase tracking-tight">Clinic &amp; Branch Settings</h1>
+      </div>
+      <button id="profileBtn" class="w-9 h-9 bg-primary text-white rounded-full text-xs font-bold shadow-md shrink-0">VJ</button>
+    </header>
+
+    <div class="p-4 md:p-8 max-w-4xl mx-auto w-full space-y-8">
+      <div class="bg-white p-6 md:p-8 rounded-[2rem] border border-slate-200 shadow-sm space-y-5">
+        <h2 class="text-xl font-black text-primary flex items-center gap-2">
+          <span class="material-symbols-outlined">apartment</span> Active Branch &amp; Profile Preferences
+        </h2>
+
+        <form id="clinicSettingsForm" class="space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="text-[10px] font-bold text-slate-400 uppercase ml-2">Display Name</label>
+              <input type="text" id="setName" class="w-full px-4 py-3 bg-slate-50 border border-slate-100 rounded-2xl font-bold text-sm outline-none focus:ring-2 focus:ring-primary" required>
+            </div>
+            <div>
+              <label class="text-[10px] font-bold text-slate-400 uppercase ml-2">Default Active Branch</label>
+              <select id="setBranch" class="w-full px-4 py-3 bg-slate-50 border border-slate-100 rounded-2xl font-bold text-sm text-slate-700 outline-none"></select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="text-[10px] font-bold text-slate-400 uppercase ml-2">Primary Clinic Phone</label>
+              <input type="text" id="setPhone" value="+91 97876 77773" class="w-full px-4 py-3 bg-slate-50 border border-slate-100 rounded-2xl font-bold text-sm outline-none">
+            </div>
+            <div>
+              <label class="text-[10px] font-bold text-slate-400 uppercase ml-2">Aligner Cycle (Days)</label>
+              <input type="number" id="setTrayCycle" min="1" max="60" value="14" class="w-full px-4 py-3 bg-slate-50 border border-slate-100 rounded-2xl font-bold text-sm outline-none">
+            </div>
+          </div>
+
+          <button type="submit" class="bg-primary hover:bg-primary-container text-white font-extrabold px-6 py-3.5 rounded-2xl shadow-lg text-sm transition-all">
+            Save Clinic Settings (Local Demo)
+          </button>
+        </form>
+        <p id="setSavedMsg" class="text-xs font-bold text-green-600 hidden">Saved to localStorage!</p>
+      </div>
+
+      <div class="bg-white p-6 md:p-8 rounded-[2rem] border border-slate-200 shadow-sm space-y-4">
+        <h3 class="text-base font-black text-slate-800 flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary">add_business</span> Add Local Demo Branch
+        </h3>
+        <form id="addBranchForm" class="flex flex-col sm:flex-row gap-3">
+          <input type="text" id="newBranchName" placeholder="e.g., Erode or Coimbatore" class="flex-1 px-4 py-3 bg-slate-50 border border-slate-100 rounded-2xl font-bold text-sm outline-none" required>
+          <button type="submit" class="bg-slate-900 text-white px-6 py-3 rounded-2xl font-extrabold text-xs hover:bg-slate-800 transition-all">
+            Add Branch
+          </button>
+        </form>
+        <div id="branchesChips" class="flex flex-wrap gap-2 pt-2"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="demo-db.js"></script>
+  <script>
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+    const STORAGE_KEY = "VJ_DMS_LOCAL_DEMO_V1";
+    const PREFS_KEY = "VJ_DMS_CLINIC_PREFS_V1";
+
+    auth.onAuthStateChanged(async (user) => {
+      if (!user) window.location.href = "login.html";
+      else { document.body.style.display = "flex"; initSettingsPage(user); }
+    });
+
+    function initSettingsPage(user) {
+      const prefs = JSON.parse(localStorage.getItem(PREFS_KEY) || "null");
+      const activeBranch = localStorage.getItem('activeBranchId') || 'all';
+
+      document.getElementById('setName').value = (prefs && prefs.name) || user.name || 'HQ Admin';
+      document.getElementById('setPhone').value = (prefs && prefs.phone) || '+91 97876 77773';
+      document.getElementById('setTrayCycle').value = (prefs && prefs.trayCycle) || 14;
+      document.getElementById('profileBtn').innerText = (document.getElementById('setName').value || 'VJ').substring(0, 2).toUpperCase();
+
+      db.collection("branches").onSnapshot(snap => {
+        const sel = document.getElementById('setBranch');
+        const chips = document.getElementById('branchesChips');
+        sel.innerHTML = '<option value="all">Global (All Branches)</option>';
+        chips.innerHTML = '';
+        snap.forEach(doc => {
+          const b = doc.data();
+          sel.innerHTML += `<option value="${doc.id}" ${activeBranch === doc.id ? 'selected' : ''}>${b.name}</option>`;
+          chips.innerHTML += `<span class="px-3 py-1 rounded-full bg-blue-50 text-primary text-xs font-extrabold uppercase">${b.name} (${doc.id})</span>`;
+        });
+      });
+
+      document.getElementById('clinicSettingsForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name = document.getElementById('setName').value.trim();
+        const branchId = document.getElementById('setBranch').value;
+        const phone = document.getElementById('setPhone').value.trim();
+        const trayCycle = parseInt(document.getElementById('setTrayCycle').value, 10) || 14;
+
+        localStorage.setItem('activeBranchId', branchId);
+        localStorage.setItem(PREFS_KEY, JSON.stringify({ name, branchId, phone, trayCycle }));
+
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const store = JSON.parse(raw);
+          if (store.sessionUser) {
+            store.sessionUser.name = name;
+            store.sessionUser.branchId = branchId;
+          }
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+        }
+
+        document.getElementById('profileBtn').innerText = (name || 'VJ').substring(0, 2).toUpperCase();
+        const msg = document.getElementById('setSavedMsg');
+        msg.classList.remove('hidden');
+        setTimeout(() => msg.classList.add('hidden'), 2500);
+      });
+
+      document.getElementById('addBranchForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const bName = document.getElementById('newBranchName').value.trim();
+        if (!bName) return;
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const store = raw ? JSON.parse(raw) : { branches: [] };
+        const id = bName.toLowerCase().replace(/[^a-z0-9]+/g, '_') + '_' + Date.now().toString().slice(-3);
+        store.branches = store.branches || [];
+        store.branches.push({ id, name: bName });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+        window.dispatchEvent(new Event("dms-local-change"));
+        e.target.reset();
+      });
+    }
+
+    document.getElementById('logoutBtn').onclick = () => auth.signOut().then(() => window.location.href = "login.html");
+  </script>
+</body>
+</html>

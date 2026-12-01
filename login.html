@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Login | Dr. VJ DENTAL STUDIO (Local Demo)</title>
+  <link rel="icon" type="image/x-icon" href="https://img.icons8.com/color/48/tooth.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { "primary": "#004d6a", "primary-container": "#00668b", "surface": "#f8f9fa" },
+          fontFamily: { "body": ["Manrope"] }
+        }
+      }
+    }
+  </script>
+  <style>
+    @media (max-width: 480px) { input, select, button { font-size: 16px !important; } }
+  </style>
+</head>
+<body class="bg-surface font-body text-slate-900 flex items-center justify-center min-h-screen p-6">
+  <div class="w-full max-w-md">
+    <div class="text-center mb-8">
+      <div class="inline-flex items-center justify-center w-16 h-16 bg-white rounded-3xl shadow-sm border border-slate-100 mb-4">
+        <span class="material-symbols-outlined text-primary text-3xl">dentistry</span>
+      </div>
+      <h1 class="text-2xl font-extrabold text-slate-800 tracking-tight">VJ Dental Studio</h1>
+      <p class="text-slate-400 text-sm mt-1 font-semibold">Local Server Portfolio Demo Login</p>
+    </div>
+
+    <div class="bg-white p-8 rounded-[2.5rem] border border-slate-200 shadow-xl shadow-primary/5 space-y-6">
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label class="block text-xs font-extrabold text-slate-400 uppercase tracking-widest mb-2 ml-1">Demo Email</label>
+          <input type="email" id="loginEmail" value="admin@vjdental-demo.local" required class="w-full px-5 py-3.5 bg-slate-50 border border-slate-100 rounded-2xl outline-none focus:ring-4 focus:ring-primary/10 focus:border-primary font-bold text-slate-700">
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold text-slate-400 uppercase tracking-widest mb-2 ml-1">Demo Password</label>
+          <input type="password" id="loginPassword" value="demo1234" required class="w-full px-5 py-3.5 bg-slate-50 border border-slate-100 rounded-2xl outline-none focus:ring-4 focus:ring-primary/10 focus:border-primary font-bold text-slate-700">
+        </div>
+        <div class="flex justify-end">
+          <a href="forgot_password.html" class="text-xs font-bold text-primary hover:underline">Forgot Password?</a>
+        </div>
+        <button type="submit" class="w-full bg-primary hover:bg-primary-container text-white font-extrabold py-4 rounded-2xl shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all">
+          Sign In to Local Demo
+        </button>
+      </form>
+
+      <div class="pt-4 border-t border-slate-100 space-y-2">
+        <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest text-center">Quick Role Switch</p>
+        <div class="grid grid-cols-2 gap-3">
+          <button type="button" onclick="quickDemoLogin('HQ Admin', 'superadmin', 'dashboard.html')" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs">
+            Clinic / HQ Admin
+          </button>
+          <button type="button" onclick="quickDemoLogin('Staff Demo', 'staff', 'leads.html')" class="py-2.5 px-3 rounded-xl bg-blue-50 hover:bg-blue-100 text-primary font-bold text-xs">
+            Frontdesk / CRM
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-6 text-center">
+      <a href="index.html" class="text-xs font-bold text-slate-400 hover:text-primary inline-flex items-center gap-1">
+        <span class="material-symbols-outlined text-[16px]">arrow_back</span> Back to Demo Home
+      </a>
+    </div>
+  </div>
+
+  <script src="demo-db.js"></script>
+  <script>
+    const STORAGE_KEY = "VJ_DMS_LOCAL_DEMO_V1";
+
+    function setDemoSession(name, email, role, redirectUrl) {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      const store = raw ? JSON.parse(raw) : {};
+      store.sessionUser = {
+        uid: "demo-user-1",
+        name,
+        email,
+        role,
+        branchId: "salem"
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+      localStorage.setItem("portalRole", role);
+      window.location.href = redirectUrl;
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim() || "admin@vjdental-demo.local";
+      const displayName = email.split("@")[0] || "Demo User";
+      setDemoSession(displayName, email, "superadmin", "dashboard.html");
+    });
+
+    window.quickDemoLogin = (name, role, target) => {
+      setDemoSession(name, "demo@vjdental-demo.local", role, target);
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Patient Profile | VJ DENTAL STUDIO (Local Demo)</title>
+  <link rel="icon" type="image/x-icon" href="https://img.icons8.com/color/48/tooth.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { "primary": "#004d6a", "surface": "#f0f4f8" },
+          fontFamily: { "body": ["Manrope"] }
+        }
+      }
+    }
+  </script>
+  <style>
+    @media print {
+      @page { margin: 1.5cm; }
+      body { background-color: white !important; }
+      aside, header, .no-print { display: none !important; }
+      main { height: auto !important; overflow: visible !important; display: block !important; }
+      .bg-slate-900 { background-color: white !important; color: black !important; border: 2px solid #e2e8f0 !important; box-shadow: none !important; }
+      .text-white { color: black !important; }
+      .shadow-sm, .shadow-xl, .shadow-2xl { box-shadow: none !important; }
+    }
+    @media (max-width: 480px) { input, select, button { font-size: 16px !important; } }
+  </style>
+</head>
+<body class="bg-surface font-body text-slate-900 flex min-h-screen" style="display: none;">
+  <aside class="w-64 bg-slate-900 text-white flex-col hidden md:flex transition-all duration-300 shadow-2xl z-20 shrink-0">
+    <div class="h-20 flex items-center px-6 border-b border-slate-800">
+      <span class="material-symbols-outlined text-3xl text-blue-400">admin_panel_settings</span>
+      <span class="ml-3 font-black text-xl tracking-tight">HQ COMMAND</span>
+    </div>
+    <nav class="flex-1 py-6 space-y-1 overflow-y-auto px-4">
+      <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2 px-2">Main Console</p>
+      <a href="dashboard.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all font-bold mb-4">
+        <span class="material-symbols-outlined">monitoring</span> Clinic Dashboard
+      </a>
+      <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2 px-2">Clinical Network</p>
+      <a href="hq_patients.html" class="flex items-center gap-3 px-4 py-3 bg-primary/40 text-blue-300 rounded-xl border border-blue-500/30 font-bold">
+        <span class="material-symbols-outlined">group</span> Patients List
+      </a>
+      <a href="hq_doctors.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all font-bold">
+        <span class="material-symbols-outlined">medical_services</span> Doctors List
+      </a>
+      <a href="hq_daily_summaries.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all font-bold">
+        <span class="material-symbols-outlined">summarize</span> Daily Summaries
+      </a>
+      <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest mt-6 mb-2 px-2">Operations</p>
+      <a href="hq_leads.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all font-bold">
+        <span class="material-symbols-outlined">headset_mic</span> Master CRM
+      </a>
+      <a href="hq_lab_orders.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all font-bold">
+        <span class="material-symbols-outlined">biotech</span> Master Lab Orders
+      </a>
+      <a href="hq_inventory.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all font-bold">
+        <span class="material-symbols-outlined">inventory_2</span> Global Stock
+      </a>
+    </nav>
+    <div class="p-4 border-t border-slate-800 space-y-2">
+      <button id="logoutBtn" class="flex items-center gap-3 px-4 py-3 text-red-400 hover:bg-red-500/10 w-full rounded-xl transition-all font-bold">
+        <span class="material-symbols-outlined">logout</span> End Session
+      </button>
+    </div>
+  </aside>
+
+  <main class="flex-1 flex flex-col h-screen overflow-y-auto w-full">
+    <header class="h-20 bg-white border-b border-slate-200 px-8 flex items-center justify-between sticky top-0 z-10 shadow-sm">
+      <div class="flex items-center gap-4">
+        <a href="hq_patients.html" class="text-slate-400 hover:text-primary transition-colors no-print">
+          <span class="material-symbols-outlined">arrow_back</span>
+        </a>
+        <div>
+          <h1 class="text-2xl font-black text-slate-800 tracking-tight">Patient Profile</h1>
+          <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mt-1">Master Record View (Local Demo)</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3 no-print">
+        <a id="clinicalChartLink" href="clinical_notes.html" class="bg-slate-100 hover:bg-slate-200 text-slate-800 px-4 py-2.5 rounded-xl font-bold text-xs flex items-center gap-2 transition-all">
+          <span class="material-symbols-outlined text-[18px]">edit_note</span> Clinical Chart
+        </a>
+        <button onclick="window.print()" class="bg-primary text-white px-5 py-2.5 rounded-xl font-bold text-xs shadow-lg shadow-primary/20 hover:scale-105 transition-all flex items-center gap-2">
+          <span class="material-symbols-outlined text-[18px]">print</span> Print Profile
+        </button>
+      </div>
+    </header>
+
+    <div class="p-8 max-w-6xl mx-auto w-full space-y-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="md:col-span-2 bg-white rounded-[2.5rem] p-8 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-start sm:items-center gap-6">
+          <div class="w-24 h-24 bg-primary/10 text-primary rounded-[2rem] flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[48px]">person</span>
+          </div>
+          <div class="space-y-2 flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="patIdBadge" class="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-[10px] font-black uppercase tracking-widest">ID</span>
+              <span id="patBranchBadge" class="px-3 py-1 rounded-full bg-blue-50 text-primary text-[10px] font-black uppercase tracking-widest">Branch</span>
+              <span id="patStatusBadge" class="px-3 py-1 rounded-full bg-green-50 text-green-600 text-[10px] font-black uppercase tracking-widest">Active</span>
+            </div>
+            <h2 id="patName" class="text-3xl font-black text-slate-800">Loading...</h2>
+            <div class="flex flex-wrap gap-4 text-xs font-bold text-slate-500 pt-1">
+              <span id="patAge">Age: --</span>
+              <span id="patAddress">Address: --</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-slate-900 text-white rounded-[2.5rem] p-8 shadow-xl flex flex-col justify-center">
+          <p class="text-[10px] font-black text-blue-300 uppercase tracking-widest">Direct Contact</p>
+          <h3 id="patPhone" class="text-xl font-black mt-2">--</h3>
+          <p class="text-sm text-slate-300 font-semibold mt-1">VJ Dental Studio Patient Directory</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-[2.5rem] p-8 border border-slate-200 shadow-sm">
+          <h3 class="text-lg font-black text-slate-800 mb-4 flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary">history</span> Clinical Notes History
+          </h3>
+          <div id="patNotesContainer" class="space-y-4">
+            <p class="text-slate-400 text-sm font-bold">Loading clinical notes...</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-[2.5rem] p-8 border border-slate-200 shadow-sm">
+          <h3 class="text-lg font-black text-slate-800 mb-4 flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary">payments</span> Billing & Appointments
+          </h3>
+          <div id="patActivityContainer" class="space-y-4">
+            <p class="text-slate-400 text-sm font-bold">Loading billing & appointments...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="demo-db.js"></script>
+  <script>
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+
+    auth.onAuthStateChanged((user) => {
+      if (!user) window.location.href = "login.html";
+      else { document.body.style.display = "flex"; loadPatientProfile(); }
+    });
+
+    async function loadPatientProfile() {
+      const pid = new URLSearchParams(window.location.search).get('id') || 'vjds-s-2026-11-001';
+      document.getElementById('clinicalChartLink').href = `clinical_notes.html?id=${encodeURIComponent(pid)}`;
+
+      const branchSnap = await db.collection("branches").get();
+      const branchMap = {};
+      branchSnap.forEach(d => { branchMap[d.id] = d.data().name; });
+
+      const pDoc = await db.collection("patients").doc(pid).get();
+      if (!pDoc.exists) {
+        document.getElementById('patName').innerText = "Patient Not Found";
+        document.getElementById('patIdBadge').innerText = pid;
+        return;
+      }
+
+      const p = pDoc.data();
+      document.getElementById('patName').innerText = p.name || 'Unnamed Patient';
+      document.getElementById('patIdBadge').innerText = p.id || pid;
+      document.getElementById('patBranchBadge').innerText = branchMap[p.branchId] || p.branchId || 'Branch';
+      document.getElementById('patStatusBadge').innerText = p.status || 'Active';
+      document.getElementById('patAge').innerText = `Age: ${p.age ?? '--'}`;
+      document.getElementById('patAddress').innerText = `Address: ${p.address || '--'}`;
+      document.getElementById('patPhone').innerText = p.phone || '--';
+
+      db.collection("patients").doc(pid).collection("notes").orderBy("timestamp", "desc").onSnapshot(snap => {
+        const box = document.getElementById('patNotesContainer');
+        if (snap.empty) {
+          box.innerHTML = '<p class="text-slate-400 text-xs font-bold italic">No clinical notes recorded yet.</p>';
+          return;
+        }
+        box.innerHTML = '';
+        snap.forEach(doc => {
+          const n = doc.data();
+          box.innerHTML += `
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+              <div class="flex justify-between items-center mb-1">
+                <span class="text-[10px] font-black uppercase text-primary">Tooth: ${n.tooth || 'General'}</span>
+              </div>
+              <p class="text-xs font-extrabold text-slate-800">${n.chiefComplaint || '--'}</p>
+              <p class="text-xs text-slate-600 font-semibold mt-1">Plan: ${n.treatmentPlan || '--'}</p>
+            </div>`;
+        });
+      });
+
+      const billsSnap = await db.collection("billings").where("patientId", "==", pid).get();
+      const aptsSnap = await db.collection("appointments").where("patientId", "==", pid).get();
+      const actBox = document.getElementById('patActivityContainer');
+      actBox.innerHTML = '';
+
+      aptsSnap.forEach(doc => {
+        const a = doc.data();
+        actBox.innerHTML += `
+          <div class="p-4 rounded-2xl bg-blue-50/50 border border-blue-100 flex justify-between items-center">
+            <div>
+              <p class="text-xs font-extrabold text-slate-800">Appointment • ${a.date || ''}</p>
+              <p class="text-[11px] font-bold text-slate-500">Time: ${a.time || ''}</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-white text-primary text-[10px] font-black uppercase">${a.status || 'Pending'}</span>
+          </div>`;
+      });
+
+      billsSnap.forEach(doc => {
+        const b = doc.data();
+        actBox.innerHTML += `
+          <div class="p-4 rounded-2xl bg-green-50/50 border border-green-100 flex justify-between items-center">
+            <div>
+              <p class="text-xs font-extrabold text-slate-800">Invoice • ${b.date || ''}</p>
+              <p class="text-[11px] font-bold text-slate-500">${(b.services || []).join(', ')}</p>
+            </div>
+            <span class="text-sm font-black text-green-700">₹${b.total || 0}</span>
+          </div>`;
+      });
+
+      if (actBox.innerHTML === '') {
+        actBox.innerHTML = '<p class="text-slate-400 text-xs font-bold italic">No billing or appointment records found.</p>';
+      }
+    }
+
+    document.getElementById('logoutBtn').onclick = () => auth.signOut().then(() => window.location.href = "login.html");
+  </script>
+</body>
+</html>

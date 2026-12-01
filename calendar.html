@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Appointments | Dr. VJ DENTAL STUDIO (Local Demo)</title>
+  <link rel="icon" type="image/x-icon" href="https://img.icons8.com/color/48/tooth.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { "primary": "#004d6a", "primary-container": "#00668b", "surface": "#f8f9fa" },
+          fontFamily: { "body": ["Manrope"] }
+        }
+      }
+    }
+  </script>
+  <style>
+    @media (max-width: 480px) { input, select, textarea, button { font-size: 16px !important; } }
+  </style>
+</head>
+<body class="bg-surface font-body text-slate-900 flex min-h-screen" style="display: none;">
+  <aside class="w-64 bg-white border-r border-slate-200 flex-col hidden md:flex shrink-0">
+    <div class="p-6 border-b border-slate-100 font-extrabold text-xl text-primary leading-tight">
+      <span class="material-symbols-outlined align-middle">dentistry</span> VJ DENTAL
+    </div>
+    <nav class="flex-1 p-4 space-y-2 overflow-y-auto">
+      <a href="dashboard.html" class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 rounded-xl transition-all">
+        <span class="material-symbols-outlined">dashboard</span> Dashboard
+      </a>
+      <a href="calendar.html" class="flex items-center gap-3 px-4 py-3 bg-primary text-white rounded-xl shadow-md">
+        <span class="material-symbols-outlined">calendar_month</span> Appointments
+      </a>
+      <a href="aligner.html" class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 rounded-xl transition-all">
+        <span class="material-symbols-outlined">auto_fix_high</span> Aligner Tracker
+      </a>
+      <a href="billing.html" class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 rounded-xl transition-all">
+        <span class="material-symbols-outlined">payments</span> Billing
+      </a>
+    </nav>
+    <div class="p-4 border-t border-slate-100">
+      <button id="logoutBtn" class="flex items-center gap-3 px-4 py-3 text-red-500 hover:bg-red-50 w-full rounded-xl font-bold transition-all">
+        <span class="material-symbols-outlined">logout</span> Logout
+      </button>
+    </div>
+  </aside>
+
+  <main class="flex-1 flex flex-col h-screen overflow-y-auto w-full relative">
+    <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-4 md:px-8 sticky top-0 z-20 gap-2 md:gap-4">
+      <div class="flex items-center gap-2 md:gap-4 shrink-0">
+        <a href="dashboard.html" class="text-slate-400 hover:text-primary transition-all md:hidden">
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </a>
+        <h1 class="text-xl font-bold uppercase tracking-tight text-slate-800 hidden lg:block">Appt. Manager</h1>
+        <div class="flex items-center gap-1 md:gap-2 bg-slate-50 px-2 md:px-3 py-1.5 rounded-xl border border-slate-100 shrink-0">
+          <span class="material-symbols-outlined text-[16px] md:text-[18px] text-primary">location_on</span>
+          <select id="branchSelector" class="bg-transparent border-none outline-none text-[10px] md:text-xs font-bold text-slate-700 cursor-pointer">
+            <option value="all">Global (All Branches)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex-1 max-w-xl mx-2 md:mx-8 relative hidden md:block">
+        <span class="material-symbols-outlined absolute left-4 top-2 text-slate-400">search</span>
+        <input type="text" id="globalSearchInput" placeholder="Quick Find: Name or Mobile..." class="w-full pl-12 pr-4 py-2 bg-slate-50 border border-slate-100 rounded-xl outline-none focus:ring-2 focus:ring-primary text-sm font-bold transition-all">
+        <div id="globalSearchResults" class="absolute top-full left-0 right-0 mt-2 bg-white rounded-2xl shadow-xl border border-slate-100 hidden z-50 max-h-80 overflow-y-auto"></div>
+      </div>
+
+      <div class="flex items-center gap-3 md:gap-6 shrink-0">
+        <div class="relative group">
+          <button id="profileBtn" class="w-8 h-8 md:w-10 md:h-10 bg-primary text-white rounded-full flex items-center justify-center font-bold text-xs md:text-base shadow-md hover:scale-105 transition-all">VJ</button>
+          <div id="profileMenu" class="absolute right-0 mt-3 w-48 bg-white rounded-2xl shadow-xl border border-slate-100 hidden py-2 z-30">
+            <button id="logoutBtnDropdown" class="w-full flex items-center gap-2 px-4 py-2 text-sm text-red-500 hover:bg-red-50 font-bold">
+              <span class="material-symbols-outlined text-[18px]">logout</span> Logout
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="p-4 md:p-8">
+      <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 mb-6 md:mb-8">
+        <div class="flex flex-col sm:flex-row flex-wrap gap-2 md:gap-3 items-stretch sm:items-center w-full lg:w-auto">
+          <div class="relative w-full sm:w-64">
+            <span class="material-symbols-outlined absolute left-3 md:left-4 top-1/2 -translate-y-1/2 text-slate-400 text-[18px] md:text-[20px]">filter_list</span>
+            <input type="text" id="patientSearch" placeholder="Filter current view..." class="w-full pl-10 md:pl-12 pr-4 py-2.5 md:py-3 bg-white border border-slate-200 rounded-xl md:rounded-2xl outline-none focus:ring-4 focus:ring-primary/5 transition-all text-sm md:text-base">
+          </div>
+          <div class="flex bg-white p-1 rounded-xl border border-slate-200 overflow-x-auto shrink-0">
+            <button onclick="filterByQuickDate('yesterday')" id="btn-yesterday" class="px-3 md:px-4 py-2 text-[10px] md:text-xs font-bold rounded-lg transition-all text-slate-500 hover:bg-slate-50 whitespace-nowrap">Yesterday</button>
+            <button onclick="filterByQuickDate('today')" id="btn-today" class="px-3 md:px-4 py-2 text-[10px] md:text-xs font-bold rounded-lg transition-all bg-primary text-white whitespace-nowrap">Today</button>
+            <button onclick="filterByQuickDate('tomorrow')" id="btn-tomorrow" class="px-3 md:px-4 py-2 text-[10px] md:text-xs font-bold rounded-lg transition-all text-slate-500 hover:bg-slate-50 whitespace-nowrap">Tomorrow</button>
+          </div>
+          <input type="date" id="customDate" onchange="filterByCustomDate()" class="px-3 md:px-4 py-2.5 md:py-2 bg-white border border-slate-200 rounded-xl outline-none font-bold text-xs md:text-sm text-primary w-full sm:w-auto">
+        </div>
+
+        <button onclick="openBookingModal()" class="bg-primary text-white px-4 md:px-6 py-3 rounded-xl md:rounded-2xl font-bold flex items-center gap-2 shadow-lg shadow-primary/20 hover:scale-105 transition-all w-full lg:w-auto justify-center text-sm md:text-base">
+          <span class="material-symbols-outlined text-[20px] md:text-[24px]">add_circle</span> Book Slot
+        </button>
+      </div>
+
+      <div id="calendarGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6 transition-all duration-300">
+        <div class="col-span-full text-center py-10 md:py-20 text-slate-400 font-bold italic text-sm md:text-base">Loading schedule...</div>
+      </div>
+    </div>
+
+    <!-- Booking / Reschedule Modal -->
+    <div id="aptModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden flex items-center justify-center z-50 p-4">
+      <div class="bg-white rounded-2xl md:rounded-[2.5rem] p-6 md:p-8 w-full max-w-md shadow-2xl relative overflow-visible max-h-[90vh] overflow-y-auto">
+        <button type="button" onclick="closeModal('aptModal')" class="absolute top-4 right-4 md:top-6 md:right-6 text-slate-400 hover:text-slate-700 transition-colors">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+        <h3 class="text-xl md:text-2xl font-extrabold text-primary mb-4 md:mb-6 mt-2 md:mt-0" id="modalTitle">Book New Slot</h3>
+        <form id="aptForm" class="space-y-3 md:space-y-4">
+          <input type="hidden" id="editAptId">
+          <div class="relative">
+            <input type="text" id="pName" placeholder="Patient Full Name" class="w-full px-4 md:px-5 py-3 md:py-4 bg-slate-50 border border-slate-100 rounded-xl md:rounded-2xl outline-none focus:ring-2 focus:ring-primary font-bold text-sm md:text-base" required autocomplete="off">
+            <div id="smartNameDropdown" class="absolute top-full left-0 right-0 mt-1 bg-white border border-slate-100 rounded-xl md:rounded-2xl shadow-lg hidden z-50 max-h-40 overflow-y-auto"></div>
+          </div>
+          <div class="relative">
+            <input type="tel" id="pPhone" placeholder="Mobile / WhatsApp Number" class="w-full px-4 md:px-5 py-3 md:py-4 bg-slate-50 border border-slate-100 rounded-xl md:rounded-2xl outline-none focus:ring-2 focus:ring-primary font-bold text-sm md:text-base" required autocomplete="off">
+            <div id="smartPhoneDropdown" class="absolute top-full left-0 right-0 mt-1 bg-white border border-slate-100 rounded-xl md:rounded-2xl shadow-lg hidden z-50 max-h-40 overflow-y-auto"></div>
+          </div>
+          <select id="aptBranch" class="w-full px-4 md:px-5 py-3 md:py-4 bg-slate-50 border border-slate-100 rounded-xl md:rounded-2xl outline-none focus:ring-2 focus:ring-primary font-bold text-slate-700 text-sm md:text-base" required>
+            <option value="" disabled selected>Select Clinic Branch...</option>
+          </select>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4">
+            <input type="date" id="aptDate" class="px-4 md:px-5 py-3 md:py-4 bg-slate-50 border border-slate-100 rounded-xl md:rounded-2xl outline-none font-bold text-sm md:text-base" required>
+            <input type="time" id="aptTime" class="px-4 md:px-5 py-3 md:py-4 bg-slate-50 border border-slate-100 rounded-xl md:rounded-2xl outline-none font-bold text-sm md:text-base" required>
+          </div>
+          <div class="pt-2 md:pt-4">
+            <button type="submit" id="btnSubmitApt" class="w-full bg-primary text-white font-extrabold py-3 md:py-4 rounded-xl md:rounded-2xl shadow-lg shadow-primary/20 hover:scale-[1.02] transition-all flex justify-center items-center gap-2 text-sm md:text-base">
+              <span class="material-symbols-outlined">event_available</span> Confirm Slot
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script src="demo-db.js"></script>
+  <script>
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+
+    auth.onAuthStateChanged((user) => {
+      if (!user) window.location.href = "login.html";
+      else { document.body.style.display = "flex"; initApp(); }
+    });
+
+    function initApp() {
+      const profileBtn = document.getElementById('profileBtn');
+      const menu = document.getElementById('profileMenu');
+      if (profileBtn && menu) profileBtn.addEventListener('click', () => menu.classList.toggle('hidden'));
+
+      let activeBranchId = localStorage.getItem('activeBranchId') || 'all';
+      let branchMap = {};
+      let allPatientsArray = [];
+      let currentDayAppointments = [];
+      let unsubApts = null;
+
+      const getFormattedDate = (dateObj) => {
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+        const d = String(dateObj.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      };
+
+      let activeDate = getFormattedDate(new Date());
+      let localFilterQuery = "";
+
+      db.collection("branches").onSnapshot(snap => {
+        const topSelector = document.getElementById('branchSelector');
+        const modalSelector = document.getElementById('aptBranch');
+        topSelector.innerHTML = '<option value="all">Global (All Branches)</option>';
+        modalSelector.innerHTML = '<option value="" disabled selected>Select Clinic Branch...</option>';
+        branchMap = {};
+        snap.forEach(doc => {
+          const b = doc.data();
+          branchMap[doc.id] = b.name;
+          topSelector.innerHTML += `<option value="${doc.id}" ${activeBranchId === doc.id ? 'selected' : ''}>${b.name}</option>`;
+          modalSelector.innerHTML += `<option value="${doc.id}">${b.name}</option>`;
+        });
+        fetchAllPatientsRealtime();
+        loadAppointmentsRealtime();
+      });
+
+      document.getElementById('branchSelector').addEventListener('change', (e) => {
+        activeBranchId = e.target.value;
+        localStorage.setItem('activeBranchId', activeBranchId);
+        renderGridInstantly();
+      });
+
+      function fetchAllPatientsRealtime() {
+        db.collection("patients").onSnapshot(snap => {
+          allPatientsArray = [];
+          snap.forEach(doc => allPatientsArray.push({ id: doc.id, ...doc.data() }));
+        });
+      }
+
+      function loadAppointmentsRealtime() {
+        if (unsubApts) unsubApts();
+        unsubApts = db.collection("appointments").where("date", "==", activeDate).onSnapshot(snap => {
+          currentDayAppointments = [];
+          snap.forEach(doc => currentDayAppointments.push({ id: doc.id, ...doc.data() }));
+          renderGridInstantly();
+        });
+      }
+
+      function renderGridInstantly() {
+        const grid = document.getElementById('calendarGrid');
+        if (!grid) return;
+
+        let data = activeBranchId === 'all'
+          ? currentDayAppointments
+          : currentDayAppointments.filter(a => a.branchId === activeBranchId);
+
+        if (localFilterQuery) {
+          data = data.filter(a =>
+            (a.patientName && a.patientName.toLowerCase().includes(localFilterQuery)) ||
+            (a.patientPhone && a.patientPhone.includes(localFilterQuery))
+          );
+        }
+
+        data.sort((a, b) => (a.time > b.time ? 1 : -1));
+        grid.innerHTML = '';
+
+        if (data.length === 0) {
+          grid.innerHTML = '<div class="col-span-full text-center py-10 md:py-20 text-slate-400 font-bold italic text-sm md:text-base">No appointments found.</div>';
+          return;
+        }
+
+        data.forEach(a => {
+          const status = a.status || 'Pending';
+          let stStyle = "text-slate-400 bg-slate-50";
+          if (status === 'Arrived') stStyle = "text-blue-600 bg-blue-50";
+          if (status === 'Completed') stStyle = "text-green-600 bg-green-50";
+
+          const branchBadge = activeBranchId === 'all' && branchMap[a.branchId]
+            ? `<span class="bg-primary/10 text-primary text-[8px] md:text-[9px] font-extrabold px-2 py-0.5 rounded uppercase mt-2 inline-block">${branchMap[a.branchId]}</span>`
+            : '';
+          const safeName = (a.patientName || '').replace(/'/g, "\\'");
+
+          grid.innerHTML += `
+            <div class="bg-white p-5 md:p-6 rounded-2xl md:rounded-[2rem] border border-slate-200 shadow-sm hover:shadow-md transition-all relative overflow-hidden group flex flex-col">
+              <div class="flex justify-between items-center mb-2">
+                <span class="text-[10px] md:text-xs font-extrabold text-primary bg-blue-50/50 px-2 md:px-3 py-1 rounded-full">${a.time || ''}</span>
+                <span class="text-[9px] md:text-[10px] font-bold ${stStyle} px-2 md:px-3 py-1 rounded-full uppercase tracking-tighter">${status}</span>
+              </div>
+              <h4 class="font-extrabold text-slate-800 text-base md:text-lg leading-tight mt-1 md:mt-2">${a.patientName || ''}</h4>
+              <p class="text-[10px] md:text-xs font-bold text-slate-400 mt-1">${a.patientPhone || ''}</p>
+              ${branchBadge}
+              <div class="mt-auto pt-4 md:pt-6 flex flex-wrap sm:flex-nowrap gap-2 transition-all">
+                <button onclick="openEditModal('${a.id}', '${safeName}', '${a.patientPhone || ''}', '${a.date || ''}', '${a.time || ''}', '${a.branchId || ''}')" class="flex-1 py-1.5 md:py-2 px-1 text-[9px] md:text-[10px] font-bold text-blue-500 hover:text-white hover:bg-blue-500 border border-blue-100 rounded-lg md:rounded-xl transition-colors text-center">Reschedule</button>
+                <button onclick="deleteApt('${a.id}')" class="flex-1 py-1.5 md:py-2 px-1 text-[9px] md:text-[10px] font-bold text-red-400 hover:text-red-600 border border-red-50 rounded-lg md:rounded-xl transition-colors text-center">Cancel</button>
+              </div>
+            </div>`;
+        });
+      }
+
+      document.getElementById('patientSearch').addEventListener('input', (e) => {
+        localFilterQuery = e.target.value.toLowerCase().trim();
+        renderGridInstantly();
+      });
+
+      const pNameInput = document.getElementById('pName');
+      const pPhoneInput = document.getElementById('pPhone');
+      const nameDrop = document.getElementById('smartNameDropdown');
+      const phoneDrop = document.getElementById('smartPhoneDropdown');
+
+      function fillSmartData(p) {
+        pNameInput.value = p.name || '';
+        pPhoneInput.value = p.phone || '';
+        if (p.branchId && p.branchId !== 'all') document.getElementById('aptBranch').value = p.branchId;
+        nameDrop.classList.add('hidden');
+        phoneDrop.classList.add('hidden');
+      }
+
+      pNameInput.addEventListener('input', (e) => {
+        const term = e.target.value.toLowerCase().trim();
+        if (term.length < 2) { nameDrop.classList.add('hidden'); return; }
+        const filtered = allPatientsArray.filter(p => p.name && p.name.toLowerCase().includes(term));
+        nameDrop.innerHTML = '';
+        filtered.forEach(p => {
+          const div = document.createElement('div');
+          div.className = "p-3 border-b border-slate-50 hover:bg-slate-50 cursor-pointer text-xs md:text-sm font-bold text-slate-700";
+          div.innerHTML = `${p.name} <span class="text-[10px] md:text-xs text-slate-400 font-normal block">${p.phone || ''}</span>`;
+          div.onclick = () => fillSmartData(p);
+          nameDrop.appendChild(div);
+        });
+        nameDrop.classList.toggle('hidden', filtered.length === 0);
+      });
+
+      pPhoneInput.addEventListener('input', (e) => {
+        const term = e.target.value.trim();
+        if (term.length < 3) { phoneDrop.classList.add('hidden'); return; }
+        const filtered = allPatientsArray.filter(p => p.phone && p.phone.includes(term));
+        phoneDrop.innerHTML = '';
+        filtered.forEach(p => {
+          const div = document.createElement('div');
+          div.className = "p-3 border-b border-slate-50 hover:bg-slate-50 cursor-pointer text-xs md:text-sm font-bold text-slate-700";
+          div.innerHTML = `${p.phone} <span class="text-[10px] md:text-xs text-slate-400 font-normal block">${p.name || ''}</span>`;
+          div.onclick = () => fillSmartData(p);
+          phoneDrop.appendChild(div);
+        });
+        phoneDrop.classList.toggle('hidden', filtered.length === 0);
+      });
+
+      window.openBookingModal = () => {
+        document.getElementById('aptForm').reset();
+        document.getElementById('editAptId').value = '';
+        document.getElementById('modalTitle').innerText = "Book New Slot";
+        document.getElementById('btnSubmitApt').innerHTML = `<span class="material-symbols-outlined text-[18px] md:text-[24px]">event_available</span> Confirm Slot`;
+        if (activeBranchId !== 'all') document.getElementById('aptBranch').value = activeBranchId;
+        document.getElementById('aptDate').value = activeDate;
+        nameDrop.classList.add('hidden');
+        phoneDrop.classList.add('hidden');
+        document.getElementById('aptModal').classList.remove('hidden');
+      };
+
+      window.openEditModal = (id, name, phone, date, time, branch) => {
+        document.getElementById('editAptId').value = id;
+        document.getElementById('pName').value = name;
+        document.getElementById('pPhone').value = phone;
+        document.getElementById('aptDate').value = date;
+        document.getElementById('aptTime').value = time;
+        document.getElementById('aptBranch').value = branch;
+        document.getElementById('modalTitle').innerText = "Reschedule Slot";
+        document.getElementById('btnSubmitApt').innerHTML = `<span class="material-symbols-outlined text-[18px] md:text-[24px]">update</span> Update Slot`;
+        document.getElementById('aptModal').classList.remove('hidden');
+      };
+
+      window.closeModal = (id) => document.getElementById(id).classList.add('hidden');
+
+      document.getElementById('aptForm').onsubmit = async (e) => {
+        e.preventDefault();
+        const editId = document.getElementById('editAptId').value;
+        const data = {
+          patientName: document.getElementById('pName').value,
+          patientPhone: document.getElementById('pPhone').value,
+          date: document.getElementById('aptDate').value,
+          time: document.getElementById('aptTime').value,
+          branchId: document.getElementById('aptBranch').value,
+          status: 'Pending',
+          timestamp: firebase.firestore.FieldValue.serverTimestamp()
+        };
+        if (editId) {
+          await db.collection("appointments").doc(editId).update(data);
+        } else {
+          await db.collection("appointments").add(data);
+        }
+        closeModal('aptModal');
+      };
+
+      window.filterByQuickDate = (mode) => {
+        const d = new Date();
+        if (mode === 'yesterday') d.setDate(d.getDate() - 1);
+        if (mode === 'tomorrow') d.setDate(d.getDate() + 1);
+        activeDate = getFormattedDate(d);
+        ['yesterday', 'today', 'tomorrow'].forEach(id => {
+          const btn = document.getElementById('btn-' + id);
+          if (btn) btn.className = (id === mode)
+            ? "px-3 md:px-4 py-2 text-[10px] md:text-xs font-bold rounded-lg transition-all bg-primary text-white whitespace-nowrap"
+            : "px-3 md:px-4 py-2 text-[10px] md:text-xs font-bold rounded-lg transition-all text-slate-500 hover:bg-slate-50 whitespace-nowrap";
+        });
+        document.getElementById('customDate').value = '';
+        loadAppointmentsRealtime();
+      };
+
+      window.filterByCustomDate = () => {
+        activeDate = document.getElementById('customDate').value;
+        ['yesterday', 'today', 'tomorrow'].forEach(id => {
+          const btn = document.getElementById('btn-' + id);
+          if (btn) btn.className = "px-3 md:px-4 py-2 text-[10px] md:text-xs font-bold rounded-lg transition-all text-slate-500 hover:bg-slate-50 whitespace-nowrap";
+        });
+        loadAppointmentsRealtime();
+      };
+
+      window.deleteApt = async (id) => {
+        if (confirm("Confirm cancellation?")) await db.collection("appointments").doc(id).delete();
+      };
+
+      const logoutHandler = () => auth.signOut().then(() => window.location.href = "login.html");
+      document.getElementById('logoutBtn').addEventListener('click', logoutHandler);
+      document.getElementById('logoutBtnDropdown').addEventListener('click', logoutHandler);
+    }
+  </script>
+</body>
+</html>

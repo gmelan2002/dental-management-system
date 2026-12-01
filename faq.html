@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Staff FAQ | VJ DENTAL STUDIO (Local Demo)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { "primary": "#004d6a", "surface": "#f8f9fa" },
+          fontFamily: { "body": ["Manrope"] }
+        }
+      }
+    }
+  </script>
+  <style>
+    @media (max-width: 480px) { input, select, button { font-size: 16px !important; } }
+  </style>
+</head>
+<body class="bg-surface font-body text-slate-900 min-h-screen flex flex-col">
+  <header class="bg-white border-b border-slate-200 px-8 py-4 flex items-center gap-4 sticky top-0 z-20">
+    <a href="javascript:history.back()" class="text-slate-400 hover:text-primary transition-all">
+      <span class="material-symbols-outlined">arrow_back</span>
+    </a>
+    <h1 class="text-2xl font-black text-primary flex items-center gap-2">
+      <span class="material-symbols-outlined">menu_book</span> STAFF KNOWLEDGE BASE
+    </h1>
+  </header>
+
+  <main class="flex-1 max-w-4xl w-full mx-auto p-8">
+    <div class="text-center mb-10">
+      <h2 class="text-4xl font-black text-slate-800 mb-4">Internal Staff FAQ</h2>
+      <p class="text-slate-500 font-bold">Guidelines for DMS operations, Branch Coordination, and Data Privacy (Local Demo).</p>
+    </div>
+
+    <div class="space-y-6">
+      <div class="mb-4 text-xs font-black text-slate-400 uppercase tracking-wider pl-4 border-l-2 border-primary">System Access & Login</div>
+
+      <div class="bg-white p-6 rounded-[1.5rem] border border-slate-200 shadow-sm transition-all hover:border-primary/30">
+        <h3 class="text-lg font-black text-slate-800 mb-2 flex items-center gap-3">
+          <span class="material-symbols-outlined text-primary">lock_reset</span> I forgot my DMS password. What should I do?
+        </h3>
+        <p class="text-slate-600 font-semibold text-sm leading-relaxed ml-9 border-l-2 border-slate-100 pl-4">
+          Click the 'Forgot Password' link on the login screen. In the local portfolio demo, recovery works via mock local state; in a live deployment, a reset link is sent to the registered clinic email.
+        </p>
+      </div>
+
+      <div class="bg-white p-6 rounded-[1.5rem] border border-slate-200 shadow-sm transition-all hover:border-primary/30">
+        <h3 class="text-lg font-black text-slate-800 mb-2 flex items-center gap-3">
+          <span class="material-symbols-outlined text-primary">wifi_off</span> Can I log into the DMS from outside the clinic or on public WiFi?
+        </h3>
+        <p class="text-slate-600 font-semibold text-sm leading-relaxed ml-9 border-l-2 border-slate-100 pl-4">
+          For <span class="font-bold text-red-500">security reasons</span>, only authorized devices should be used to access patient records. Never use public computers for sensitive data.
+        </p>
+      </div>
+
+      <div class="mt-8 mb-4 text-xs font-black text-slate-400 uppercase tracking-wider pl-4 border-l-2 border-orange-500">Data Privacy & Legal Rules</div>
+
+      <div class="bg-white p-6 rounded-[1.5rem] border border-red-100 shadow-sm bg-red-50/30 transition-all hover:border-red-300">
+        <h3 class="text-lg font-black text-red-700 mb-2 flex items-center gap-3">
+          <span class="material-symbols-outlined text-red-500">warning</span> Can I send patient X-Rays or STL scans via my personal WhatsApp?
+        </h3>
+        <p class="text-slate-700 font-semibold text-sm leading-relaxed ml-9 border-l-2 border-red-200 pl-4">
+          <span class="font-bold text-red-600">STRICTLY NO.</span> Healthcare data privacy guidelines require routing lab submissions (CDL, LIA) through the designated internal workflow rather than personal messaging apps.
+        </p>
+      </div>
+
+      <div class="mt-8 mb-4 text-xs font-black text-slate-400 uppercase tracking-wider pl-4 border-l-2 border-green-500">Chennai & Salem Coordination</div>
+
+      <div class="bg-white p-6 rounded-[1.5rem] border border-slate-200 shadow-sm transition-all hover:border-primary/30">
+        <h3 class="text-lg font-black text-slate-800 mb-2 flex items-center gap-3">
+          <span class="material-symbols-outlined text-green-600">receipt_long</span> I made an error in a generated bill at the Chennai branch. Can I delete it?
+        </h3>
+        <p class="text-slate-600 font-semibold text-sm leading-relaxed ml-9 border-l-2 border-slate-100 pl-4">
+          In standard accounting workflows, finalized invoices are preserved for audit trails and reversed or corrected by admin review rather than silently removed.
+        </p>
+      </div>
+
+      <div class="bg-white p-6 rounded-[1.5rem] border border-slate-200 shadow-sm transition-all hover:border-primary/30">
+        <h3 class="text-lg font-black text-slate-800 mb-2 flex items-center gap-3">
+          <span class="material-symbols-outlined text-green-600">local_shipping</span> How do I know if an Aligner tray from Salem has reached the Chennai clinic?
+        </h3>
+        <p class="text-slate-600 font-semibold text-sm leading-relaxed ml-9 border-l-2 border-slate-100 pl-4">
+          Check the 'Aligner Tracker' module to monitor tray progression, start dates, and next change schedules across branches.
+        </p>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

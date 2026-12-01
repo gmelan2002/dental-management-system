@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Patient Details | Dr. VJ DENTAL STUDIO (Local Demo)</title>
+  <link rel="icon" type="image/x-icon" href="https://img.icons8.com/color/48/tooth.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { "primary": "#004d6a", "primary-container": "#00668b", "surface": "#f8f9fa" },
+          fontFamily: { "body": ["Manrope"] }
+        }
+      }
+    }
+  </script>
+  <style>
+    @media print {
+      aside, header, .no-print { display: none !important; }
+      body, main { background: #ffffff !important; height: auto !important; overflow: visible !important; }
+    }
+    @media (max-width: 480px) { input, select, button { font-size: 16px !important; } }
+  </style>
+</head>
+<body class="bg-surface font-body text-slate-900 flex min-h-screen" style="display: none;">
+  <aside class="w-64 bg-white border-r border-slate-200 flex-col hidden md:flex shrink-0">
+    <div class="p-6 border-b border-slate-100 font-extrabold text-xl text-primary leading-tight">
+      <span class="material-symbols-outlined align-middle">dentistry</span> VJ DENTAL
+    </div>
+    <nav class="flex-1 p-4 space-y-2 overflow-y-auto">
+      <a href="dashboard.html" class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 rounded-xl transition-all">
+        <span class="material-symbols-outlined">dashboard</span> Dashboard
+      </a>
+      <a href="calendar.html" class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 rounded-xl transition-all">
+        <span class="material-symbols-outlined">calendar_month</span> Appointments
+      </a>
+      <a href="patient_search.html" class="flex items-center gap-3 px-4 py-3 bg-primary text-white rounded-xl shadow-md font-bold">
+        <span class="material-symbols-outlined">group</span> Patients
+      </a>
+      <a href="billing.html" class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 rounded-xl transition-all">
+        <span class="material-symbols-outlined">payments</span> Billing
+      </a>
+    </nav>
+    <div class="p-4 border-t border-slate-100">
+      <button id="logoutBtn" class="flex items-center gap-3 px-4 py-3 text-red-500 hover:bg-red-50 w-full rounded-xl font-bold transition-all">
+        <span class="material-symbols-outlined">logout</span> Logout
+      </button>
+    </div>
+  </aside>
+
+  <main class="flex-1 flex flex-col h-screen overflow-y-auto w-full relative">
+    <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-4 md:px-8 sticky top-0 z-20 gap-3">
+      <div class="flex items-center gap-3">
+        <a href="patient_search.html" class="text-slate-400 hover:text-primary transition-all no-print">
+          <span class="material-symbols-outlined">arrow_back</span>
+        </a>
+        <h1 class="text-base md:text-xl font-bold uppercase tracking-tight">Patient Record</h1>
+      </div>
+      <div class="flex items-center gap-2 no-print">
+        <a id="openNotesBtn" href="clinical_notes.html" class="bg-slate-100 hover:bg-slate-200 text-slate-800 px-3.5 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1">
+          <span class="material-symbols-outlined text-[16px]">3d_rotation</span> Clinical Notes
+        </a>
+        <button onclick="window.print()" class="bg-primary text-white px-4 py-2 rounded-xl text-xs font-extrabold shadow-md flex items-center gap-1">
+          <span class="material-symbols-outlined text-[16px]">print</span> Print
+        </button>
+      </div>
+    </header>
+
+    <div class="p-4 md:p-8 max-w-5xl mx-auto w-full space-y-6">
+      <div class="bg-white p-6 md:p-8 rounded-[2.5rem] border border-slate-200 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
+        <div class="flex items-center gap-5">
+          <div class="w-16 h-16 bg-primary/10 text-primary rounded-3xl flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-3xl">person</span>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span id="pIdText" class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-black uppercase">ID</span>
+              <span id="pBranchText" class="px-2.5 py-0.5 rounded-full bg-blue-50 text-primary text-[10px] font-black uppercase">Branch</span>
+            </div>
+            <h2 id="pNameText" class="text-2xl md:text-3xl font-black text-slate-800">Loading...</h2>
+            <p id="pMetaText" class="text-xs font-bold text-slate-500 mt-1">--</p>
+          </div>
+        </div>
+        <div class="text-left sm:text-right">
+          <p class="text-[10px] font-black text-slate-400 uppercase">Phone</p>
+          <p id="pPhoneText" class="text-base font-black text-primary mt-0.5">--</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white p-6 md:p-8 rounded-[2rem] border border-slate-200 shadow-sm">
+          <h3 class="text-base font-black text-slate-800 mb-4 flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary">clinical_notes</span> Clinical Notes
+          </h3>
+          <div id="notesContainer" class="space-y-3">
+            <p class="text-xs font-bold text-slate-400">Loading clinical notes...</p>
+          </div>
+        </div>
+
+        <div class="bg-white p-6 md:p-8 rounded-[2rem] border border-slate-200 shadow-sm">
+          <h3 class="text-base font-black text-slate-800 mb-4 flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary">receipt_long</span> Invoices &amp; Visits
+          </h3>
+          <div id="historyContainer" class="space-y-3">
+            <p class="text-xs font-bold text-slate-400">Loading invoices and visits...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="demo-db.js"></script>
+  <script>
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+
+    auth.onAuthStateChanged((user) => {
+      if (!user) window.location.href = "login.html";
+      else { document.body.style.display = "flex"; loadPatientView(); }
+    });
+
+    async function loadPatientView() {
+      const pid = new URLSearchParams(window.location.search).get('id') || 'vjds-s-2026-11-001';
+      document.getElementById('openNotesBtn').href = `clinical_notes.html?id=${encodeURIComponent(pid)}`;
+
+      const bSnap = await db.collection("branches").get();
+      const branchMap = {};
+      bSnap.forEach(d => { branchMap[d.id] = d.data().name; });
+
+      const doc = await db.collection("patients").doc(pid).get();
+      if (!doc.exists) {
+        document.getElementById('pNameText').innerText = "Patient Not Found";
+        document.getElementById('pIdText').innerText = pid;
+        return;
+      }
+
+      const p = doc.data();
+      document.getElementById('pIdText').innerText = p.id || pid;
+      document.getElementById('pBranchText').innerText = branchMap[p.branchId] || p.branchId || 'Branch';
+      document.getElementById('pNameText').innerText = p.name || 'Unnamed';
+      document.getElementById('pPhoneText').innerText = p.phone || '--';
+      document.getElementById('pMetaText').innerText = `${p.age ? p.age + ' yrs' : 'Age N/A'} ${p.gender ? '• ' + p.gender : ''} ${p.address ? '• ' + p.address : ''}`;
+
+      db.collection("patients").doc(pid).collection("notes").orderBy("timestamp", "desc").onSnapshot(snap => {
+        const box = document.getElementById('notesContainer');
+        if (snap.empty) {
+          box.innerHTML = '<p class="text-xs font-bold text-slate-400 italic">No clinical notes found.</p>';
+          return;
+        }
+        box.innerHTML = '';
+        snap.forEach(nDoc => {
+          const n = nDoc.data();
+          box.innerHTML += `
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+              <span class="text-[10px] font-black uppercase text-primary">Tooth: ${n.tooth || 'General'}</span>
+              <p class="text-xs font-extrabold text-slate-800 mt-1">${n.chiefComplaint || '--'}</p>
+              <p class="text-xs font-semibold text-slate-600 mt-1">Plan: ${n.treatmentPlan || '--'}</p>
+            </div>`;
+        });
+      });
+
+      const billsSnap = await db.collection("billings").where("patientId", "==", pid).get();
+      const aptsSnap = await db.collection("appointments").where("patientId", "==", pid).get();
+      const hBox = document.getElementById('historyContainer');
+      hBox.innerHTML = '';
+
+      aptsSnap.forEach(aDoc => {
+        const a = aDoc.data();
+        hBox.innerHTML += `
+          <div class="p-4 rounded-2xl bg-blue-50/50 border border-blue-100 flex justify-between items-center">
+            <div>
+              <p class="text-xs font-extrabold text-slate-800">Appointment • ${a.date || ''}</p>
+              <p class="text-[11px] font-bold text-slate-500">Time: ${a.time || ''}</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-white text-primary text-[10px] font-black uppercase">${a.status || 'Pending'}</span>
+          </div>`;
+      });
+
+      billsSnap.forEach(bDoc => {
+        const b = bDoc.data();
+        hBox.innerHTML += `
+          <div class="p-4 rounded-2xl bg-green-50/50 border border-green-100 flex justify-between items-center">
+            <div>
+              <p class="text-xs font-extrabold text-slate-800">Invoice • ${b.date || ''}</p>
+              <p class="text-[11px] font-bold text-slate-500">${(b.services || []).join(', ')}</p>
+            </div>
+            <span class="text-sm font-black text-green-700">₹${b.total || 0}</span>
+          </div>`;
+      });
+
+      if (hBox.innerHTML === '') {
+        hBox.innerHTML = '<p class="text-xs font-bold text-slate-400 italic">No invoices or appointments yet.</p>';
+      }
+    }
+
+    document.getElementById('logoutBtn').onclick = () => auth.signOut().then(() => window.location.href = "login.html");
+  </script>
+</body>
+</html>

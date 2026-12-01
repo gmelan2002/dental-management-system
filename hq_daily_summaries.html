@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Network Summaries | VJ DENTAL STUDIO (Local Demo)</title>
+  <link rel="icon" type="image/x-icon" href="https://img.icons8.com/color/48/tooth.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { "primary": "#004d6a", "surface": "#f0f4f8" },
+          fontFamily: { "body": ["Manrope"] }
+        }
+      }
+    }
+  </script>
+  <style>
+    @media (max-width: 480px) { input, select, button { font-size: 16px !important; } }
+  </style>
+</head>
+<body class="bg-surface font-body text-slate-900 min-h-screen flex" style="display: none;">
+  <aside class="w-64 bg-slate-900 text-white flex-col hidden md:flex transition-all duration-300 shadow-2xl z-20 shrink-0">
+    <div class="h-20 flex items-center px-6 border-b border-slate-800">
+      <span class="material-symbols-outlined text-3xl text-blue-400">admin_panel_settings</span>
+      <span class="ml-3 font-black text-xl tracking-tight">HQ COMMAND</span>
+    </div>
+    <nav class="flex-1 py-6 space-y-1 overflow-y-auto px-4">
+      <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2 px-2">Main Console</p>
+      <a href="superadmin_dashboard.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all font-bold mb-4">
+        <span class="material-symbols-outlined">monitoring</span> Global Overview
+      </a>
+      <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2 px-2">Clinical Network</p>
+      <a href="hq_patients.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all font-bold">
+        <span class="material-symbols-outlined">group</span> Patients List
+      </a>
+      <a href="hq_doctors.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all font-bold">
+        <span class="material-symbols-outlined">medical_services</span> Doctors List
+      </a>
+      <a href="hq_staff.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all font-bold">
+        <span class="material-symbols-outlined">badge</span> Staff Members
+      </a>
+      <a href="hq_daily_summaries.html" class="flex items-center gap-3 px-4 py-3 bg-primary/40 text-blue-300 rounded-xl border border-blue-500/30 font-bold">
+        <span class="material-symbols-outlined">summarize</span> Daily Summaries
+      </a>
+      <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest mt-6 mb-2 px-2">Operations</p>
+      <a href="hq_leads.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all font-bold">
+        <span class="material-symbols-outlined">headset_mic</span> Master CRM
+      </a>
+      <a href="hq_lab_orders.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all font-bold">
+        <span class="material-symbols-outlined">biotech</span> Master Lab Orders
+      </a>
+      <a href="hq_inventory.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all font-bold">
+        <span class="material-symbols-outlined">inventory_2</span> Global Stock
+      </a>
+      <a href="hq_reports.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all font-bold">
+        <span class="material-symbols-outlined">payments</span> Master Revenues
+      </a>
+    </nav>
+    <div class="p-4 border-t border-slate-800 space-y-2">
+      <a href="hq_settings.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white font-bold transition-all">
+        <span class="material-symbols-outlined">settings</span> System Settings
+      </a>
+      <button id="logoutBtn" class="flex items-center gap-3 px-4 py-3 text-red-400 hover:bg-red-500/10 w-full rounded-xl transition-all font-bold">
+        <span class="material-symbols-outlined">logout</span> End Session
+      </button>
+    </div>
+  </aside>
+
+  <main class="flex-1 flex flex-col h-screen overflow-hidden">
+    <header class="h-20 bg-white border-b border-slate-200 px-8 flex items-center justify-between sticky top-0 z-10 shadow-sm">
+      <div>
+        <h1 class="text-2xl font-black text-slate-800 tracking-tight">EOD Summaries</h1>
+        <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mt-1">End of Day Network Reports (Local Demo)</p>
+      </div>
+      <div class="flex items-center gap-6">
+        <div class="flex items-center gap-2 bg-slate-50 px-4 py-2 rounded-xl border border-slate-200 shadow-sm">
+          <span class="material-symbols-outlined text-[20px] text-primary">public</span>
+          <select id="branchSelector" class="bg-transparent border-none outline-none text-sm font-black text-slate-800 cursor-pointer">
+            <option value="global">GLOBAL (ALL BRANCHES)</option>
+          </select>
+        </div>
+        <div class="w-10 h-10 bg-slate-900 text-white rounded-full flex items-center justify-center font-bold border-2 border-primary shadow-lg" id="adminAvatar">VJ</div>
+      </div>
+    </header>
+
+    <div class="flex-1 overflow-y-auto p-8 bg-slate-50/50">
+      <div class="flex flex-col lg:flex-row gap-6 mb-8 justify-between items-start lg:items-center">
+        <div class="bg-white p-2 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-2">
+          <div class="bg-primary/10 text-primary p-3 rounded-xl flex items-center justify-center">
+            <span class="material-symbols-outlined">calendar_month</span>
+          </div>
+          <input type="date" id="dateFilter" class="bg-transparent border-none outline-none font-bold text-slate-800 px-3 cursor-pointer">
+          <button id="todayBtn" class="bg-slate-100 text-slate-600 px-4 py-2 rounded-xl text-xs font-black hover:bg-slate-200 transition-all">Today</button>
+        </div>
+
+        <div class="flex gap-4">
+          <div class="bg-white px-6 py-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col items-center min-w-[120px]">
+            <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Submissions</p>
+            <h2 class="text-2xl font-black text-primary" id="metricSubmitted">0</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-[2.5rem] border border-slate-200 shadow-sm overflow-hidden flex flex-col min-h-[400px]">
+        <div class="p-6 border-b border-slate-100 bg-slate-50/50 flex flex-col sm:flex-row gap-4 justify-between items-center sticky top-0">
+          <h3 class="font-black text-slate-800 flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary">feed</span> Activity Log
+          </h3>
+          <div class="relative w-full sm:w-[300px]">
+            <span class="material-symbols-outlined absolute left-3 top-2.5 text-slate-400 text-[20px]">search</span>
+            <input type="text" id="searchInput" placeholder="Search notes or staff name..." class="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl shadow-sm outline-none focus:ring-2 focus:ring-primary font-bold text-sm">
+          </div>
+        </div>
+
+        <div class="p-6 overflow-y-auto flex-1 bg-slate-50/30">
+          <div id="summariesFeed" class="space-y-4">
+            <div class="text-center py-20">
+              <span class="material-symbols-outlined text-4xl text-slate-300 mb-2 animate-spin">sync</span>
+              <p class="text-slate-400 font-bold italic">Fetching summaries from local storage...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="demo-db.js"></script>
+  <script>
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+    let activeFilter = 'global';
+    let branchMap = {};
+    let allSummaries = [];
+    let currentDate = new Date().toISOString().split('T')[0];
+    document.getElementById('dateFilter').value = currentDate;
+
+    auth.onAuthStateChanged(async (user) => {
+      if (!user) window.location.href = "login.html";
+      else {
+        try {
+          const userDoc = await db.collection("users").doc(user.uid).get();
+          if (!userDoc.exists) {
+            await db.collection("users").doc(user.uid).set({
+              role: 'superadmin',
+              name: 'HQ Admin',
+              email: user.email,
+              branchId: 'global',
+              createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            });
+            document.body.style.display = "flex";
+            fetchDynamicBranches();
+          } else if (userDoc.data().role === 'superadmin') {
+            document.body.style.display = "flex";
+            if (userDoc.data().name) {
+              document.getElementById('adminAvatar').innerText = userDoc.data().name.substring(0, 2).toUpperCase();
+            }
+            fetchDynamicBranches();
+          } else {
+            alert("Access Denied.");
+            await auth.signOut();
+            window.location.href = "login.html";
+          }
+        } catch (e) {
+          console.error(e);
+        }
+      }
+    });
+
+    function fetchDynamicBranches() {
+      db.collection("branches").onSnapshot(snap => {
+        const selector = document.getElementById('branchSelector');
+        const currentVal = selector.value;
+        selector.innerHTML = '<option value="global">GLOBAL (ALL BRANCHES)</option>';
+        snap.forEach(doc => {
+          branchMap[doc.id] = doc.data().name;
+          selector.innerHTML += `<option value="${doc.id}" ${currentVal === doc.id ? 'selected' : ''}>${doc.data().name.toUpperCase()}</option>`;
+        });
+        loadSummaries();
+      });
+    }
+
+    document.getElementById('branchSelector').addEventListener('change', (e) => {
+      activeFilter = e.target.value;
+      loadSummaries();
+    });
+
+    document.getElementById('dateFilter').addEventListener('change', (e) => {
+      currentDate = e.target.value;
+      loadSummaries();
+    });
+
+    document.getElementById('todayBtn').addEventListener('click', () => {
+      currentDate = new Date().toISOString().split('T')[0];
+      document.getElementById('dateFilter').value = currentDate;
+      loadSummaries();
+    });
+
+    function loadSummaries() {
+      const ref = db.collection("daily_summaries").where("date", "==", currentDate);
+      ref.onSnapshot(snap => {
+        allSummaries = [];
+        snap.forEach(doc => {
+          const data = doc.data();
+          if (activeFilter === 'global' || data.branchId === activeFilter) {
+            allSummaries.push({ id: doc.id, ...data });
+          }
+        });
+        allSummaries.sort((a, b) => {
+          const ta = a.timestamp && a.timestamp.toMillis ? a.timestamp.toMillis() : (a.timestamp || 0);
+          const tb = b.timestamp && b.timestamp.toMillis ? b.timestamp.toMillis() : (b.timestamp || 0);
+          return tb - ta;
+        });
+        document.getElementById('metricSubmitted').innerText = allSummaries.length;
+        renderFeed(allSummaries);
+      });
+    }
+
+    function renderFeed(dataArray) {
+      const feed = document.getElementById('summariesFeed');
+      feed.innerHTML = '';
+      if (dataArray.length === 0) {
+        feed.innerHTML = `<div class="text-center py-20"><p class="text-slate-400 font-bold italic">No summaries found for this date.</p></div>`;
+        return;
+      }
+
+      dataArray.forEach(item => {
+        const branchName = branchMap[item.branchId] || item.branchId || 'Global';
+        let branchStyle = 'bg-slate-100 text-slate-600';
+        if (branchName.toLowerCase().includes('salem')) branchStyle = 'bg-blue-50 text-blue-600 border border-blue-100';
+        else if (branchName.toLowerCase().includes('chennai')) branchStyle = 'bg-orange-50 text-orange-600 border border-orange-100';
+
+        const staffName = item.staffName || 'Staff Member';
+        feed.innerHTML += `
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm mb-4">
+            <div class="flex justify-between items-start mb-4">
+              <div class="flex items-center gap-4">
+                <div class="w-12 h-12 bg-slate-100 rounded-full flex items-center justify-center font-black">${staffName.substring(0, 2).toUpperCase()}</div>
+                <div>
+                  <h4 class="font-black text-slate-800 text-lg">${staffName}</h4>
+                  <span class="px-2 py-0.5 rounded text-[10px] font-black uppercase ${branchStyle}">${branchName}</span>
+                </div>
+              </div>
+              <span class="text-xs font-bold text-slate-400">${item.date || ''}</span>
+            </div>
+            <div class="bg-slate-50 p-4 rounded-xl">
+              <p class="text-sm text-slate-700">${item.notes || 'No notes.'}</p>
+            </div>
+          </div>`;
+      });
+    }
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      const term = e.target.value.toLowerCase().trim();
+      const filtered = allSummaries.filter(s =>
+        (s.staffName && s.staffName.toLowerCase().includes(term)) ||
+        (s.notes && s.notes.toLowerCase().includes(term))
+      );
+      renderFeed(filtered);
+    });
+
+    document.getElementById('logoutBtn').onclick = () => auth.signOut().then(() => {
+      localStorage.removeItem('portalRole');
+      window.location.href = "index.html";
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Privacy &amp; Terms | Dr. VJ DENTAL STUDIO (Local Demo)</title>
+  <link rel="icon" type="image/x-icon" href="https://img.icons8.com/color/48/tooth.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { "primary": "#004d6a", "primary-container": "#00668b", "surface": "#f8f9fa" },
+          fontFamily: { "body": ["Manrope"] }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface font-body text-slate-900 min-h-screen flex flex-col">
+  <header class="bg-white border-b border-slate-200 px-6 md:px-10 py-4 flex items-center justify-between sticky top-0 z-20">
+    <div class="flex items-center gap-3">
+      <a href="javascript:history.back()" class="text-slate-400 hover:text-primary transition-all">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </a>
+      <h1 class="text-lg md:text-2xl font-black text-primary flex items-center gap-2">
+        <span class="material-symbols-outlined">policy</span> PRIVACY &amp; TERMS
+      </h1>
+    </div>
+    <a href="dashboard.html" class="text-xs font-extrabold text-primary hover:underline">Dashboard</a>
+  </header>
+
+  <main class="flex-1 max-w-4xl w-full mx-auto p-6 md:p-10 space-y-8">
+    <div class="text-center space-y-2">
+      <h2 class="text-3xl md:text-4xl font-black text-slate-800">Privacy Policy &amp; Terms of Demo Use</h2>
+      <p class="text-xs md:text-sm font-bold text-slate-500">Dr. VJ Dental Studio Management System • Local Portfolio Demo</p>
+    </div>
+
+    <section class="bg-white p-6 md:p-8 rounded-[2rem] border border-slate-200 shadow-sm space-y-3">
+      <h3 class="text-base font-black text-primary uppercase tracking-wider">1. Local Storage Demo Data</h3>
+      <p class="text-sm font-semibold text-slate-600 leading-relaxed">
+        In this local server portfolio demonstration, sample clinic records, leads, appointments, aligner trackers, invoices, expenses, and clinical notes are stored locally inside your browser's <code class="px-1.5 py-0.5 bg-slate-100 rounded text-xs">localStorage</code>. No live cloud database or external production clinic server is connected.
+      </p>
+    </section>
+
+    <section class="bg-white p-6 md:p-8 rounded-[2rem] border border-slate-200 shadow-sm space-y-3">
+      <h3 class="text-base font-black text-primary uppercase tracking-wider">2. Healthcare &amp; Patient Confidentiality</h3>
+      <p class="text-sm font-semibold text-slate-600 leading-relaxed">
+        Real patient identifiers, radiographs, and clinical records should never be uploaded to public demos or shared on unauthorized channels. Use only mock/sample data when demonstrating the application.
+      </p>
+    </section>
+
+    <section class="bg-white p-6 md:p-8 rounded-[2rem] border border-slate-200 shadow-sm space-y-3">
+      <h3 class="text-base font-black text-primary uppercase tracking-wider">3. Resetting or Clearing Local Data</h3>
+      <p class="text-sm font-semibold text-slate-600 leading-relaxed">
+        You can clear or reset local demo records at any time from <a href="hq_settings.html" class="text-primary font-extrabold underline">System Settings</a> or via your browser developer tools / site data settings.
+      </p>
+    </section>
+  </main>
+
+  <footer class="py-6 border-t border-slate-200 text-center bg-white/60">
+    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+      © 2026 VJ Dental Studio • Local Portfolio Demo
+    </p>
+  </footer>
+</body>
+</html>

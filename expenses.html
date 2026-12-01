@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Expenses | Dr. VJ DENTAL STUDIO (Local Demo)</title>
+  <link rel="icon" type="image/x-icon" href="https://img.icons8.com/color/48/tooth.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { "primary": "#004d6a", "danger": "#ef4444", "surface": "#f8f9fa" },
+          fontFamily: { "body": ["Manrope"] }
+        }
+      }
+    }
+  </script>
+  <style>
+    @media (max-width: 480px) { input, select, button { font-size: 16px !important; } }
+  </style>
+</head>
+<body class="bg-surface font-body text-slate-900 flex min-h-screen" style="display: none;">
+  <aside class="w-64 bg-white border-r border-slate-200 flex-col hidden md:flex shrink-0">
+    <div class="p-6 border-b border-slate-100 font-extrabold text-xl text-primary">
+      <span class="material-symbols-outlined align-middle">dentistry</span> VJ DENTAL
+    </div>
+    <nav class="flex-1 p-4 space-y-2 overflow-y-auto">
+      <a href="dashboard.html" class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 rounded-xl transition-all"><span class="material-symbols-outlined">dashboard</span> Dashboard</a>
+      <a href="calendar.html" class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 rounded-xl transition-all"><span class="material-symbols-outlined">calendar_month</span> Appointments</a>
+      <a href="aligner.html" class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 rounded-xl transition-all"><span class="material-symbols-outlined">auto_fix_high</span> Aligner Tracker</a>
+      <a href="billing.html" class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 rounded-xl transition-all"><span class="material-symbols-outlined">payments</span> Billing</a>
+      <a href="expenses.html" class="flex items-center gap-3 px-4 py-3 bg-primary text-white rounded-xl shadow-md transition-all"><span class="material-symbols-outlined">account_balance_wallet</span> Expenses</a>
+    </nav>
+    <div class="p-4 border-t border-slate-100">
+      <button id="logoutBtn" class="flex items-center gap-3 px-4 py-3 text-red-500 hover:bg-red-50 w-full rounded-xl font-bold transition-all">
+        <span class="material-symbols-outlined">logout</span> Logout
+      </button>
+    </div>
+  </aside>
+
+  <main class="flex-1 flex flex-col h-screen overflow-y-auto w-full relative">
+    <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-8 sticky top-0 z-20">
+      <div class="flex items-center gap-4">
+        <h1 class="text-xl font-bold uppercase tracking-tight">Expense Tracking</h1>
+        <div class="flex items-center gap-2 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-100">
+          <span class="material-symbols-outlined text-[18px] text-primary">location_on</span>
+          <select id="branchSelector" class="bg-transparent border-none outline-none text-xs font-bold text-slate-700 cursor-pointer">
+            <option value="all">Global</option>
+          </select>
+        </div>
+      </div>
+      <div class="flex items-center gap-6">
+        <div class="relative group">
+          <button id="profileBtn" class="w-10 h-10 bg-primary text-white rounded-full font-bold shadow-md hover:scale-105 transition-all">VJ</button>
+          <div id="profileMenu" class="absolute right-0 mt-3 w-48 bg-white rounded-2xl shadow-xl border border-slate-100 hidden py-2 z-30">
+            <button id="logoutBtnDropdown" class="w-full flex items-center gap-2 px-4 py-2 text-sm text-red-500 hover:bg-red-50 font-bold text-left">
+              <span class="material-symbols-outlined text-[18px]">logout</span> Logout
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="p-8">
+      <div class="flex flex-col xl:flex-row justify-between items-start xl:items-center gap-4 mb-8">
+        <div class="flex flex-wrap gap-3 items-center">
+          <div class="flex bg-white p-1 rounded-xl border border-slate-200 shadow-sm">
+            <button onclick="filterDate('yesterday')" id="btn-yesterday" class="px-4 py-2 text-xs font-bold rounded-lg transition-all text-slate-500 hover:bg-slate-50">Yesterday</button>
+            <button onclick="filterDate('today')" id="btn-today" class="px-4 py-2 text-xs font-bold rounded-lg transition-all bg-primary text-white">Today</button>
+            <button onclick="filterDate('all')" id="btn-all" class="px-4 py-2 text-xs font-bold rounded-lg transition-all text-slate-500 hover:bg-slate-50">All Time</button>
+          </div>
+          <input type="date" id="customDate" onchange="filterCustomDate()" class="px-4 py-2 bg-white border border-slate-200 rounded-xl outline-none font-bold text-xs text-primary shadow-sm">
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 w-full xl:w-auto">
+          <div class="bg-red-50 text-danger px-5 py-2.5 rounded-xl border border-red-100 shadow-sm flex items-center gap-2 flex-1 xl:flex-none justify-center">
+            <span class="text-xs font-extrabold uppercase opacity-80">Total Expense:</span>
+            <span class="text-xl font-black tracking-tight" id="totalCalcAmount">₹0</span>
+          </div>
+          <button onclick="printExpenses()" class="bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 px-4 py-3 rounded-xl font-bold flex items-center justify-center gap-2 shadow-sm transition-all flex-1 xl:flex-none">
+            <span class="material-symbols-outlined text-[18px]">print</span> Print
+          </button>
+          <button onclick="openExpenseModal()" class="bg-danger hover:bg-red-600 text-white px-6 py-3 rounded-xl font-bold flex items-center justify-center gap-2 shadow-md transition-all flex-1 xl:flex-none">
+            <span class="material-symbols-outlined text-[18px]">add_circle</span> Add Expense
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-[2rem] border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left min-w-[650px]">
+            <thead class="bg-slate-50 text-slate-400 text-[10px] uppercase font-bold border-b border-slate-100">
+              <tr>
+                <th class="p-5">Date</th>
+                <th class="p-5">Category / Branch</th>
+                <th class="p-5">Description</th>
+                <th class="p-5">Amount</th>
+                <th class="p-5 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="expenseTableBody" class="divide-y divide-slate-50">
+              <tr><td colspan="5" class="p-10 text-center text-slate-400">Loading expenses...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="addExpenseModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden">
+      <div class="flex items-center justify-center min-h-screen p-4">
+        <div class="bg-white rounded-[2.5rem] p-8 w-full max-w-md shadow-2xl">
+          <h3 class="text-2xl font-extrabold text-danger mb-6">New Expense</h3>
+          <form id="expenseForm" class="space-y-4">
+            <input type="date" id="expDate" class="w-full px-5 py-4 bg-slate-50 border border-slate-100 rounded-2xl outline-none focus:ring-2 focus:ring-danger" required>
+            <select id="expBranch" class="w-full px-5 py-4 bg-slate-50 border border-slate-100 rounded-2xl outline-none focus:ring-2 focus:ring-danger" required></select>
+            <select id="expCategory" class="w-full px-5 py-4 bg-slate-50 border border-slate-100 rounded-2xl outline-none focus:ring-2 focus:ring-danger" required>
+              <option value="" disabled selected>Select Category...</option>
+              <option value="Dental Supplies">Dental Supplies & Materials</option>
+              <option value="Lab Bills">Lab Bills</option>
+              <option value="Rent & Lease">Rent & Lease</option>
+              <option value="Utility Bills">Utility Bills (EB, Water, Internet)</option>
+              <option value="Salaries">Staff Salaries & Incentives</option>
+              <option value="Maintenance">Equipment Maintenance</option>
+              <option value="Marketing">Marketing & Ads</option>
+              <option value="Miscellaneous">Miscellaneous</option>
+            </select>
+            <input type="text" id="expDesc" placeholder="Description (e.g., EB Bill, Composite resin)" class="w-full px-5 py-4 bg-slate-50 border border-slate-100 rounded-2xl outline-none focus:ring-2 focus:ring-danger" required>
+            <input type="number" id="expAmount" placeholder="Amount (₹)" class="w-full px-5 py-4 bg-slate-50 border border-slate-100 rounded-2xl outline-none font-bold focus:ring-2 focus:ring-danger" required>
+            <div class="flex gap-3 pt-4">
+              <button type="button" onclick="closeExpenseModal()" class="flex-1 py-4 border-2 border-slate-100 font-bold rounded-2xl text-slate-500 hover:bg-slate-50">Cancel</button>
+              <button type="submit" class="flex-1 bg-danger text-white font-bold py-4 rounded-2xl shadow-md">Save</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="demo-db.js"></script>
+  <script>
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+
+    auth.onAuthStateChanged((user) => {
+      if (!user) window.location.href = "login.html";
+      else { document.body.style.display = "flex"; initApp(); }
+    });
+
+    function initApp() {
+      const profileBtn = document.getElementById('profileBtn');
+      if (profileBtn) {
+        profileBtn.addEventListener('click', () => document.getElementById('profileMenu').classList.toggle('hidden'));
+      }
+
+      const getFormattedDate = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+      window.openExpenseModal = function () {
+        document.getElementById('addExpenseModal').classList.remove('hidden');
+        document.getElementById('expDate').value = getFormattedDate(new Date());
+      };
+
+      window.closeExpenseModal = function () {
+        document.getElementById('addExpenseModal').classList.add('hidden');
+      };
+
+      let activeBranchId = localStorage.getItem('activeBranchId') || 'all';
+      let branchMap = {};
+      let allExpensesData = [];
+      let activeDateMode = 'today';
+      let activeDateStr = getFormattedDate(new Date());
+      let currentPrintData = [];
+      let currentTotal = 0;
+
+      db.collection("branches").onSnapshot(snap => {
+        const sel = document.getElementById('branchSelector');
+        const eSel = document.getElementById('expBranch');
+        sel.innerHTML = '<option value="all">Global</option>';
+        eSel.innerHTML = '<option value="" disabled selected>Select Branch...</option>';
+        snap.forEach(doc => {
+          branchMap[doc.id] = doc.data().name;
+          sel.innerHTML += `<option value="${doc.id}" ${activeBranchId === doc.id ? 'selected' : ''}>${doc.data().name}</option>`;
+          eSel.innerHTML += `<option value="${doc.id}">${doc.data().name}</option>`;
+        });
+        if (activeBranchId !== 'all') eSel.value = activeBranchId;
+        renderExpenses();
+      });
+
+      db.collection("expenses").orderBy("timestamp", "desc").onSnapshot(snap => {
+        allExpensesData = [];
+        snap.forEach(doc => allExpensesData.push({ id: doc.id, ...doc.data() }));
+        renderExpenses();
+      });
+
+      document.getElementById('branchSelector').addEventListener('change', (e) => {
+        activeBranchId = e.target.value;
+        localStorage.setItem('activeBranchId', activeBranchId);
+        const eSel = document.getElementById('expBranch');
+        if (eSel && activeBranchId !== 'all') eSel.value = activeBranchId;
+        renderExpenses();
+      });
+
+      window.filterDate = function (mode) {
+        activeDateMode = mode;
+        const d = new Date();
+        if (mode === 'yesterday') d.setDate(d.getDate() - 1);
+        activeDateStr = getFormattedDate(d);
+        ['yesterday', 'today', 'all'].forEach(id => {
+          const btn = document.getElementById('btn-' + id);
+          if (btn) {
+            btn.className = (id === mode)
+              ? "px-4 py-2 text-xs font-bold rounded-lg transition-all bg-primary text-white"
+              : "px-4 py-2 text-xs font-bold rounded-lg transition-all text-slate-500 hover:bg-slate-50";
+          }
+        });
+        document.getElementById('customDate').value = '';
+        renderExpenses();
+      };
+
+      window.filterCustomDate = function () {
+        activeDateMode = 'custom';
+        activeDateStr = document.getElementById('customDate').value;
+        ['yesterday', 'today', 'all'].forEach(id => {
+          const btn = document.getElementById('btn-' + id);
+          if (btn) btn.className = "px-4 py-2 text-xs font-bold rounded-lg transition-all text-slate-500 hover:bg-slate-50";
+        });
+        renderExpenses();
+      };
+
+      window.renderExpenses = function () {
+        const tbody = document.getElementById('expenseTableBody');
+        if (!tbody) return;
+        tbody.innerHTML = '';
+        currentPrintData = [];
+        currentTotal = 0;
+        let hasData = false;
+
+        allExpensesData.forEach(e => {
+          if (activeDateMode !== 'all' && e.date !== activeDateStr) return;
+          if (activeBranchId !== 'all' && e.branchId !== activeBranchId) return;
+          hasData = true;
+
+          const bName = branchMap[e.branchId] || 'Global';
+          const amount = parseFloat(e.amount || 0);
+          currentTotal += amount;
+          currentPrintData.push({ date: e.date, category: e.category, desc: e.description, amount, branch: bName });
+
+          let badgeColor = "bg-slate-100 text-slate-600";
+          if (e.category === "Dental Supplies" || e.category === "Lab Bills") badgeColor = "bg-blue-50 text-blue-600";
+          if (e.category === "Rent & Lease" || e.category === "Utility Bills") badgeColor = "bg-orange-50 text-orange-600";
+          if (e.category === "Salaries") badgeColor = "bg-purple-50 text-purple-600";
+          if (e.category === "Maintenance") badgeColor = "bg-yellow-50 text-yellow-600";
+
+          tbody.innerHTML += `
+            <tr class="hover:bg-slate-50 transition-colors">
+              <td class="p-5 text-slate-400 font-bold text-xs uppercase">${e.date || ''}</td>
+              <td class="p-5 font-bold">
+                <span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase ${badgeColor}">${e.category || ''}</span>
+                <br><span class="text-[9px] text-primary uppercase ml-1">${bName}</span>
+              </td>
+              <td class="p-5 text-slate-800 font-bold">${e.description || ''}</td>
+              <td class="p-5 font-extrabold text-danger">₹${amount}</td>
+              <td class="p-5 text-right">
+                <button onclick="deleteExpense('${e.id}')" class="text-red-300 hover:text-red-500 p-2 transition-all">
+                  <span class="material-symbols-outlined text-[18px]">delete</span>
+                </button>
+              </td>
+            </tr>`;
+        });
+
+        if (!hasData) {
+          tbody.innerHTML = '<tr><td colspan="5" class="p-10 text-center text-slate-400">No expenses found for this filter.</td></tr>';
+        }
+        document.getElementById('totalCalcAmount').innerText = '₹' + currentTotal.toLocaleString();
+      };
+
+      document.getElementById('expenseForm').onsubmit = async (e) => {
+        e.preventDefault();
+        await db.collection("expenses").add({
+          category: document.getElementById('expCategory').value,
+          description: document.getElementById('expDesc').value,
+          amount: parseFloat(document.getElementById('expAmount').value) || 0,
+          date: document.getElementById('expDate').value,
+          branchId: document.getElementById('expBranch').value,
+          timestamp: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        closeExpenseModal();
+        document.getElementById('expenseForm').reset();
+      };
+
+      window.deleteExpense = async (id) => {
+        if (confirm("Delete this expense record?")) await db.collection("expenses").doc(id).delete();
+      };
+
+      window.printExpenses = function () {
+        if (currentPrintData.length === 0) return alert("No data available to print!");
+        const bName = activeBranchId === 'all' ? 'All Branches' : (branchMap[activeBranchId] || 'Branch');
+        const dRange = activeDateMode === 'all' ? 'All Time' : (activeDateMode === 'custom' ? activeDateStr : activeDateMode.toUpperCase());
+        const printWin = window.open('', '_blank');
+        let html = `<html><head><title>Expense Report</title></head><body style='font-family:Arial,sans-serif;padding:40px;'>`;
+        html += `<h1 style='text-align:center;color:#004d6a;border-bottom:2px solid #004d6a;padding-bottom:10px;'>DR. VJ DENTAL STUDIO</h1>`;
+        html += `<h2 style='text-align:center;color:#ef4444;'>EXPENSE REPORT</h2>`;
+        html += `<p><strong>Branch:</strong> ${bName} &nbsp;&nbsp;&nbsp; <strong>Date Filter:</strong> ${dRange}</p><br/>`;
+        html += `<table border='1' style='width:100%;border-collapse:collapse;text-align:left;font-size:14px;'>`;
+        html += `<tr style='background:#f8f9fa;'><th style='padding:10px;'>Date</th><th style='padding:10px;'>Branch</th><th style='padding:10px;'>Category</th><th style='padding:10px;'>Description</th><th style='padding:10px;'>Amount</th></tr>`;
+        currentPrintData.forEach(item => {
+          html += `<tr><td style='padding:10px;'>${item.date}</td><td style='padding:10px;'>${item.branch}</td><td style='padding:10px;'>${item.category}</td><td style='padding:10px;'>${item.desc}</td><td style='padding:10px;'>Rs.${item.amount}</td></tr>`;
+        });
+        html += `</table><h3 style='text-align:right;margin-top:30px;color:#ef4444;'>Total Expense: Rs.${currentTotal.toLocaleString()}</h3></body></html>`;
+        printWin.document.write(html);
+        printWin.document.close();
+        printWin.focus();
+        setTimeout(() => { printWin.print(); }, 500);
+      };
+
+      const logout = () => auth.signOut().then(() => window.location.href = "login.html");
+      if (document.getElementById('logoutBtn')) document.getElementById('logoutBtn').onclick = logout;
+      if (document.getElementById('logoutBtnDropdown')) document.getElementById('logoutBtnDropdown').onclick = logout;
+    }
+  </script>
+</body>
+</html>
